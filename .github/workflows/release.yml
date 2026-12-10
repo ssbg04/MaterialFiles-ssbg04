@@ -115,3 +115,17 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prune Old Releases (Keep Latest 5)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RELEASES=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100")
+          echo "$RELEASES" | jq -s 'add | sort_by(.created_at) | reverse | .[5:] | .[] | "\(.id)\t\(.tag_name)"' -r | while IFS=$'\t' read -r release_id tag_name; do
+            [ -z "$release_id" ] && continue
+            echo "Deleting old release $tag_name (id: $release_id)"
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${release_id}"
+            if [ -n "$tag_name" ]; then
+              gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag_name}" || true
+            fi
+          done
