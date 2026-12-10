@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  ~ Native One UI hardware blur behind popup dropdown menus on Android 12+ (API 31+).
+  -->
+
+<resources>
+    <style name="ThemeOverlay.MaterialFiles.ActionBarPopup" parent="">
+        <item name="colorControlNormal">?android:textColorSecondary</item>
+        <item name="searchViewStyle">@style/Widget.AppCompat.SearchView</item>
+        <item name="dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
+        <item name="popupMenuBackground">@drawable/one_ui_popup_bg</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/soft_solid_press_selector</item>
+        <item name="android:selectableItemBackground">@drawable/soft_solid_press_selector</item>
+        <item name="selectableItemBackground">@drawable/soft_solid_press_selector</item>
+        <item name="android:windowBackgroundBlurRadius">48dp</item>
+    </style>
+</resources>

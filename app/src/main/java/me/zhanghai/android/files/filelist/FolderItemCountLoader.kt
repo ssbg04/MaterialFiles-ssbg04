@@ -15,9 +15,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.file.FileItem
+import me.zhanghai.android.files.provider.cloud.CloudPath
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 
 object FolderItemCountLoader {
@@ -26,6 +29,7 @@ object FolderItemCountLoader {
 
     private val cache = LruCache<String, Int>(CACHE_MAX_ENTRIES)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val cloudCountSemaphore = Semaphore(3)
 
     /** Pure entry counter for deterministic JVM tests and consistent hidden-file rules. */
     fun countEntryNames(entryNames: Sequence<String>, showHiddenFiles: Boolean): Int =
@@ -39,7 +43,8 @@ object FolderItemCountLoader {
 
     fun bind(textView: TextView, file: FileItem, showHiddenFiles: Boolean) {
         val previousJob = textView.getTag(R.id.folder_count_job_tag) as? Job
-        if (!file.attributes.isDirectory || !file.path.isLinuxPath) {
+        val isSupportedPath = file.path.isLinuxPath || file.path is CloudPath
+        if (!file.attributes.isDirectory || !isSupportedPath) {
             previousJob?.cancel()
             textView.setTag(R.id.folder_count_job_tag, null)
             textView.setTag(R.id.folder_count_key_tag, null)
@@ -66,9 +71,16 @@ object FolderItemCountLoader {
         textView.text = null
 
         val path = file.path
+        val isCloud = path is CloudPath
         val job = scope.launch {
-            val count = countDirectoryItems(path, showHiddenFiles)
-            cache.put(cacheKey, count)
+            val count = if (isCloud) {
+                cloudCountSemaphore.withPermit { countDirectoryItems(path, showHiddenFiles) }
+            } else {
+                countDirectoryItems(path, showHiddenFiles)
+            }
+            if (count >= 0) {
+                cache.put(cacheKey, count)
+            }
             val currentJob = coroutineContext[Job]
             withContext(Dispatchers.Main) {
                 if (textView.getTag(R.id.folder_count_job_tag) == currentJob) {
@@ -96,17 +108,17 @@ object FolderItemCountLoader {
 
     private fun countDirectoryItems(path: Path, showHiddenFiles: Boolean): Int =
         try {
-            val javaFile = path.toFile()
-            val names = javaFile.list()
-            if (names != null) {
-                countEntryNames(names.asSequence(), showHiddenFiles)
-            } else {
-                Files.newDirectoryStream(path).use { stream ->
-                    countEntryNames(
-                        stream.asSequence().map { it.fileName?.toString().orEmpty() },
-                        showHiddenFiles
-                    )
+            if (path.isLinuxPath) {
+                val names = path.toFile().list()
+                if (names != null) {
+                    return countEntryNames(names.asSequence(), showHiddenFiles)
                 }
+            }
+            Files.newDirectoryStream(path).use { stream ->
+                countEntryNames(
+                    stream.asSequence().map { it.fileName?.toString().orEmpty() },
+                    showHiddenFiles
+                )
             }
         } catch (e: CancellationException) {
             throw e

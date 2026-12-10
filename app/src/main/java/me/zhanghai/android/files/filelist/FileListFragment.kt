@@ -233,6 +233,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private val progressHandler = Handler(Looper.getMainLooper())
     private var showProgressRunnable: Runnable? = null
     private var transferModalController: TransferProgressModalController? = null
+    private var bottomDockContainer: View? = null
+    private var syncBottomDockAndFab: (() -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -332,6 +334,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val bottomNavBlurView = binding.root.findViewById<BlurView>(R.id.bottomNavBlurView)
         binding.bottomNavigationView?.let { bottomNav ->
             val dockContainer: View = bottomNavBlurView ?: bottomNav
+            bottomDockContainer = dockContainer
             if (bottomNavBlurView != null) {
                 FrostedGlassHelper.setupOneUiBlur(
                     blurView = bottomNavBlurView,
@@ -353,6 +356,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
             var currentNavInsetBottom = 0
             fun syncDockAndListClearance() {
+                val isBottomBarActive = bottomActionMode.isActive
+                dockContainer.isVisible = !isBottomBarActive
                 val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
                 val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
                 (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
@@ -362,7 +367,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     }
                 }
                 (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    val fabBottom = dockBottomMargin + ((navHeight - requireContext().dpToDimensionPixelSize(56)) / 2).coerceAtLeast(0)
+                    val fabBottom = if (isBottomBarActive) {
+                        val barHeight = binding.bottomBarLayout.height.takeIf { it > 0 }
+                            ?: requireContext().dpToDimensionPixelSize(56)
+                        barHeight + currentNavInsetBottom + requireContext().dpToDimensionPixelSize(16)
+                    } else {
+                        dockBottomMargin + ((navHeight - requireContext().dpToDimensionPixelSize(56)) / 2).coerceAtLeast(0)
+                    }
                     if (lp.bottomMargin != fabBottom) {
                         lp.bottomMargin = fabBottom
                         binding.speedDialView.layoutParams = lp
@@ -378,6 +389,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     )
                 }
             }
+            syncBottomDockAndFab = ::syncDockAndListClearance
             ViewCompat.setOnApplyWindowInsetsListener(dockContainer) { _, insets ->
                 currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
                 syncDockAndListClearance()
@@ -385,6 +397,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
             dockContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
                 syncDockAndListClearance()
+            }
+            binding.bottomBarLayout.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                if (bottomActionMode.isActive) {
+                    syncDockAndListClearance()
+                }
             }
             syncDockAndListClearance()
         }
@@ -433,6 +450,19 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         }
         binding.speedDialView.inflate(R.menu.file_list_speed_dial)
+        binding.speedDialView.setOnChangeListener(object : SpeedDialView.OnChangeListener {
+            override fun onMainActionSelected(): Boolean = false
+
+            override fun onToggleChanged(isOpen: Boolean) {
+                if (isOpen) {
+                    FrostedGlassHelper.applySoftBlur(binding.contentLayout, 24f)
+                    FrostedGlassHelper.applySoftBlur(bottomDockContainer, 20f)
+                } else {
+                    FrostedGlassHelper.clearBlur(binding.contentLayout)
+                    FrostedGlassHelper.clearBlur(bottomDockContainer)
+                }
+            }
+        })
         binding.speedDialView.setOnActionSelectedListener {
             when (it.id) {
                 R.id.action_create_file -> showCreateFileDialog()
@@ -1415,6 +1445,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 if (bottomActionMode.isActive) {
                     bottomActionMode.finish()
                 }
+                syncBottomDockAndFab?.invoke()
                 return
             }
             val areAllFilesArchivePaths = files.all { it.path.isArchivePath }
@@ -1451,8 +1482,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
                 override fun onToolbarActionModeFinished(toolbarActionMode: ToolbarActionMode) {
                     onBottomActionModeFinished()
+                    syncBottomDockAndFab?.invoke()
                 }
             })
+            syncBottomDockAndFab?.invoke()
         }
     }
 

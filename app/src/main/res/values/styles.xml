@@ -27,6 +27,7 @@
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">8dp</item>
         <item name="android:clipToPadding">false</item>
+        <item name="android:listSelector">@drawable/soft_solid_press_selector</item>
     </style>
 
     <style name="Widget.MaterialFiles.NavigationView" parent="Widget.MaterialComponents.NavigationView">
@@ -66,5 +67,12 @@
     <style name="ThemeOverlay.MaterialFiles.ActionBarPopup" parent="">
         <item name="colorControlNormal">?android:textColorSecondary</item>
         <item name="searchViewStyle">@style/Widget.AppCompat.SearchView</item>
+        <item name="dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
+        <item name="popupMenuBackground">@drawable/one_ui_popup_bg</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/soft_solid_press_selector</item>
+        <item name="android:selectableItemBackground">@drawable/soft_solid_press_selector</item>
+        <item name="selectableItemBackground">@drawable/soft_solid_press_selector</item>
     </style>
 </resources>

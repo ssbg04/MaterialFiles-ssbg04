@@ -16,6 +16,8 @@ import me.zhanghai.android.files.app.application
 fun initializeCoil() {
     Coil.setImageLoader(
         ImageLoader.Builder(application)
+            // Software/BlurView rendering cannot draw Hardware bitmaps; disable hardware config.
+            .allowHardware(false)
             .components {
                 add(AppIconApplicationInfoKeyer())
                 add(AppIconApplicationInfoFetcherFactory(application))
