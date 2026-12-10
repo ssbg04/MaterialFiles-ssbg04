@@ -115,4 +115,44 @@ object FrostedGlassHelper {
             )
         }
     }
+
+    /**
+     * M3 Expressive segmented list row container: 24dp outer corners for first/last items,
+     * 8dp inner corners, morphing to 22dp pill with secondaryContainer fill when selected.
+     */
+    fun createExpressiveListRowDrawable(
+        context: Context,
+        isFirst: Boolean,
+        isLast: Boolean,
+        isSelected: Boolean
+    ): GradientDrawable {
+        val outer = context.dpToDimension(24f)
+        val inner = context.dpToDimension(8f)
+        val selectedRadius = context.dpToDimension(22f)
+        val topRadius = if (isSelected) selectedRadius else if (isFirst) outer else inner
+        val bottomRadius = if (isSelected) selectedRadius else if (isLast) outer else inner
+        val fillColor = if (isSelected) {
+            MaterialColors.getColor(
+                context,
+                com.google.android.material.R.attr.colorSecondaryContainer,
+                Color.parseColor("#2A3548")
+            )
+        } else {
+            MaterialColors.getColor(
+                context,
+                com.google.android.material.R.attr.colorSurfaceContainerLow,
+                Color.parseColor("#181C24")
+            )
+        }
+        return GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setColor(fillColor)
+            cornerRadii = floatArrayOf(
+                topRadius, topRadius,
+                topRadius, topRadius,
+                bottomRadius, bottomRadius,
+                bottomRadius, bottomRadius
+            )
+        }
+    }
 }

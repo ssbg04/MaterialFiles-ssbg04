@@ -39,6 +39,7 @@ import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
 import me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
 import me.zhanghai.android.files.ui.CheckableItemBackground
+import me.zhanghai.android.files.util.FrostedGlassHelper
 import me.zhanghai.android.files.util.MotionHelper
 import me.zhanghai.android.files.util.isMaterial3Theme
 import me.zhanghai.android.files.util.layoutInflater
@@ -232,6 +233,15 @@ class FileListAdapter(
         menu.findItem(R.id.action_copy).isVisible = !hasPickOptions
         val checked = file in selectedFiles
         holder.itemLayout.isChecked = checked
+        if (viewType == FileViewType.LIST) {
+            holder.itemLayout.background = FrostedGlassHelper.createExpressiveListRowDrawable(
+                holder.itemLayout.context,
+                isFirst = position == 0,
+                isLast = position == itemCount - 1,
+                isSelected = checked
+            )
+            holder.itemLayout.clipToOutline = true
+        }
         holder.nameText.apply {
             if (isSingleLineCompat) {
                 val nameEllipsize = nameEllipsize

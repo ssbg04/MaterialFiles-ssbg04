@@ -296,6 +296,13 @@ class RecycleBinActivity : AppActivity() {
                 }
             }
 
+            binding.itemLayout.background = FrostedGlassHelper.createExpressiveListRowDrawable(
+                context,
+                isFirst = position == 0,
+                isLast = position == itemCount - 1,
+                isSelected = false
+            )
+            binding.itemLayout.clipToOutline = true
             binding.itemLayout.setOnClickListener { onItemClick(item) }
             binding.menuButton.setOnClickListener { anchor ->
                 PopupMenu(context, anchor).apply {

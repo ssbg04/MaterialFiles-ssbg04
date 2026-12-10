@@ -8,8 +8,12 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import android.view.View
 import android.view.animation.Interpolator
 import android.view.animation.PathInterpolator
+import androidx.dynamicanimation.animation.DynamicAnimation
+import androidx.dynamicanimation.animation.SpringAnimation
+import androidx.dynamicanimation.animation.SpringForce
 
 /**
  * Material 3 Motion tokens and Android Reduced Motion helpers aligned with cross-plat-design.
@@ -48,4 +52,21 @@ object MotionHelper {
         } else {
             normalDurationMs
         }
+
+    /** M3 Expressive Spatial Spring bounce (slight overshoot) for tactile control feedback. */
+    fun animateExpressiveSpringPop(view: View, startScale: Float = 0.92f) {
+        if (isReducedMotionEnabled(view.context)) {
+            view.scaleX = 1f
+            view.scaleY = 1f
+            return
+        }
+        view.scaleX = startScale
+        view.scaleY = startScale
+        val spring = SpringForce(1f).apply {
+            dampingRatio = SpringForce.DAMPING_RATIO_LOW_BOUNCY
+            stiffness = SpringForce.STIFFNESS_MEDIUM
+        }
+        SpringAnimation(view, DynamicAnimation.SCALE_X).setSpring(spring).start()
+        SpringAnimation(view, DynamicAnimation.SCALE_Y).setSpring(spring).start()
+    }
 }

@@ -337,14 +337,41 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             )
             bottomNav.clipToOutline = true
             val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
+            val fabGap = requireContext().dpToDimensionPixelSize(16)
+            val defaultNavHeight = requireContext().dpToDimensionPixelSize(80)
+            var currentNavInsetBottom = 0
+            fun syncFabAndListClearance() {
+                val navHeight = bottomNav.height.takeIf { it > 0 } ?: defaultNavHeight
+                val clearance = navHeight + baseBottomMargin + currentNavInsetBottom + fabGap
+                (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                    if (lp.bottomMargin != clearance) {
+                        lp.bottomMargin = clearance
+                        binding.speedDialView.layoutParams = lp
+                    }
+                }
+                val listBottomPad = clearance + requireContext().dpToDimensionPixelSize(76)
+                if (binding.recyclerView.paddingBottom != listBottomPad) {
+                    binding.recyclerView.setPaddingRelative(
+                        binding.recyclerView.paddingStart,
+                        binding.recyclerView.paddingTop,
+                        binding.recyclerView.paddingEnd,
+                        listBottomPad
+                    )
+                }
+            }
             ViewCompat.setOnApplyWindowInsetsListener(bottomNav) { v, insets ->
-                val navBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
                 (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    lp.bottomMargin = baseBottomMargin + navBottom
+                    lp.bottomMargin = baseBottomMargin + currentNavInsetBottom
                     v.layoutParams = lp
                 }
+                syncFabAndListClearance()
                 insets
             }
+            bottomNav.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                syncFabAndListClearance()
+            }
+            syncFabAndListClearance()
         }
         binding.root.findViewById<View>(R.id.navigationFragment)?.let { navContainer ->
             navContainer.background = FrostedGlassHelper.createFrostedDrawerDrawable(requireContext())
@@ -361,7 +388,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         })
         binding.bottomNavigationView?.setOnItemSelectedListener { item ->
-            binding.bottomNavigationView?.performSubtleTick()
+            binding.bottomNavigationView?.let {
+                it.performSubtleTick()
+                MotionHelper.animateExpressiveSpringPop(it, 0.98f)
+            }
             when (item.itemId) {
                 R.id.nav_browse -> {
                     navigateToDefaultRoot()
