@@ -479,7 +479,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         Settings.FILE_LIST_SHOW_HIDDEN_FILES.observe(viewLifecycleOwner) {
             onShowHiddenFilesChanged(it)
         }
-        TabManager.ensureInitialTab(currentPath)
         viewModel.currentPathLiveData.observe(viewLifecycleOwner) {
             TabManager.updateActiveTabPath(it)
             updateAutoSortBadge()
