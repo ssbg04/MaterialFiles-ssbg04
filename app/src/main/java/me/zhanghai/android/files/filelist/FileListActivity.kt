@@ -16,6 +16,8 @@ import java8.nio.file.Path
 import me.zhanghai.android.files.app.AppActivity
 import me.zhanghai.android.files.app.GitHubUpdater
 import me.zhanghai.android.files.file.MimeType
+import me.zhanghai.android.files.filejob.ACTION_SHOW_TRANSFER_MODAL
+import me.zhanghai.android.files.filejob.FileJobProgressBus
 import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.extraPath
 import me.zhanghai.android.files.util.putArgs
@@ -36,6 +38,16 @@ class FileListActivity : AppActivity() {
                 as FileListFragment
         }
         GitHubUpdater.checkForUpdates(this, manual = false)
+        if (intent?.action == ACTION_SHOW_TRANSFER_MODAL) {
+            FileJobProgressBus.unhideAll()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == ACTION_SHOW_TRANSFER_MODAL) {
+            FileJobProgressBus.unhideAll()
+        }
     }
 
     override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {

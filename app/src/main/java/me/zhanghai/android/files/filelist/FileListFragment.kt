@@ -50,7 +50,17 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.button.MaterialButton
+import android.widget.LinearLayout
+import me.zhanghai.android.files.filejob.FileJobProgressBus
+import me.zhanghai.android.files.filejob.TransferProgressModalController
+import me.zhanghai.android.files.recyclebin.RecycleBinManager
+import me.zhanghai.android.files.util.dpToDimensionPixelSize
+import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.fileautomation.EditFileRuleActivity
 import me.zhanghai.android.files.fileautomation.EditFileRuleFragment
 import me.zhanghai.android.files.fileautomation.FileRuleEngine
@@ -220,6 +230,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private val progressHandler = Handler(Looper.getMainLooper())
     private var showProgressRunnable: Runnable? = null
+    private var transferModalController: TransferProgressModalController? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -287,8 +298,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 getFileAt = { position ->
                     if (position in 0 until adapter.itemCount) adapter.getItem(position) else null
                 },
-                onSwipeLeft = { file -> scheduleSwipeDeleteWithUndo(file) },
-                onSwipeRight = { file -> shareFile(file) }
+                onSwipeLeftActions = { file -> showSwipeQuickActionsSheet(file) }
             )
         ).attachToRecyclerView(binding.recyclerView)
         binding.errorText.setOnClickListener { refresh() }
@@ -487,9 +497,21 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         Settings.FILE_RULES.observe(viewLifecycleOwner) {
             updateAutoSortBadge()
         }
+        val modalController = TransferProgressModalController(requireContext()) {
+            if (isAdded) binding.contentLayout else null
+        }
+        transferModalController = modalController
+        FileJobProgressBus.activeJobsLiveData.observe(viewLifecycleOwner) { states ->
+            modalController.render(states)
+        }
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            RecycleBinManager.refreshCount()
+        }
     }
 
     override fun onDestroyView() {
+        transferModalController?.dismiss()
+        transferModalController = null
         showProgressRunnable?.let { progressHandler.removeCallbacks(it) }
         showProgressRunnable = null
         super.onDestroyView()
@@ -501,24 +523,59 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.contentLayout.alpha = 1f
     }
 
-    private fun scheduleSwipeDeleteWithUndo(file: FileItem) {
-        var undone = false
-        Snackbar.make(
-            binding.root,
-            getString(R.string.file_delete_scheduled_snackbar, file.name),
-            Snackbar.LENGTH_LONG
-        )
-            .setAction(R.string.file_delete_undo) {
-                undone = true
+    private fun showSwipeQuickActionsSheet(file: FileItem) {
+        val context = requireContext()
+        val sheet = BottomSheetDialog(context)
+        val pad = context.dpToDimensionPixelSize(20)
+        val container = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, pad)
+        }
+        val title = TextView(context).apply {
+            text = file.name
+            textSize = 16f
+            setTextColor(context.getColorByAttr(android.R.attr.textColorPrimary))
+            setPadding(0, 0, 0, context.dpToDimensionPixelSize(16))
+        }
+        container.addView(title)
+
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+        }
+        val btnHeight = context.dpToDimensionPixelSize(52)
+        val btnCorner = context.dpToDimensionPixelSize(24)
+
+        val shareBtn = MaterialButton(context).apply {
+            text = context.getString(R.string.file_item_a11y_swipe_share)
+            minHeight = btnHeight
+            cornerRadius = btnCorner
+            layoutParams = LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
+            ).apply { marginEnd = context.dpToDimensionPixelSize(8) }
+            setOnClickListener {
+                sheet.dismiss()
+                shareFile(file)
             }
-            .addCallback(object : Snackbar.Callback() {
-                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
-                    if (!undone && isAdded) {
-                        deleteFiles(fileItemSetOf(file))
-                    }
-                }
-            })
-            .show()
+        }
+        val deleteBtn = MaterialButton(
+            context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle
+        ).apply {
+            text = context.getString(R.string.file_item_a11y_swipe_delete)
+            minHeight = btnHeight
+            cornerRadius = btnCorner
+            layoutParams = LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
+            ).apply { marginStart = context.dpToDimensionPixelSize(8) }
+            setOnClickListener {
+                sheet.dismiss()
+                confirmDeleteFile(file)
+            }
+        }
+        row.addView(shareBtn)
+        row.addView(deleteBtn)
+        container.addView(row)
+        sheet.setContentView(container)
+        sheet.show()
     }
 
     override fun onResume() {
@@ -1163,9 +1220,28 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         ConfirmDeleteFilesDialogFragment.show(files, this)
     }
 
-    override fun deleteFiles(files: FileItemSet) {
-        FileJobService.delete(makePathListForJob(files), requireContext())
+    override fun deleteFiles(files: FileItemSet, permanently: Boolean) {
+        val paths = makePathListForJob(files)
         viewModel.selectFiles(files, false)
+        if (permanently) {
+            FileJobService.delete(paths, requireContext())
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val fallbackPaths = withContext(Dispatchers.IO) {
+                RecycleBinManager.moveToTrash(paths)
+            }
+            if (isAdded) {
+                val movedCount = paths.size - fallbackPaths.size
+                if (movedCount > 0) {
+                    showToast(R.string.recycle_bin_moved_toast)
+                    refresh()
+                }
+                if (fallbackPaths.isNotEmpty()) {
+                    FileJobService.delete(fallbackPaths, requireContext())
+                }
+            }
+        }
     }
 
     private fun extractFiles(files: FileItemSet) {
@@ -1436,6 +1512,16 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun openFileWithIntent(file: FileItem, withChooser: Boolean) {
         val path = file.path
         val mimeType = file.mimeType
+        if (mimeType.isImage && !withChooser) {
+            val intent = ImageViewerActivity::class.createIntent()
+                .setAction(Intent.ACTION_VIEW)
+                .apply {
+                    extraPath = path
+                    maybeAddImageViewerActivityExtras(this, path, mimeType)
+                }
+            startActivitySafe(intent)
+            return
+        }
         if (path.isArchivePath) {
             FileJobService.open(path, mimeType, withChooser, requireContext())
         } else {

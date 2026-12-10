@@ -7,13 +7,17 @@ package me.zhanghai.android.files.filelist
 
 import android.app.Dialog
 import android.os.Bundle
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatDialogFragment
 import androidx.fragment.app.Fragment
+import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.parcelize.Parcelize
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.util.ParcelableArgs
 import me.zhanghai.android.files.util.args
+import me.zhanghai.android.files.util.dpToDimensionPixelSize
 import me.zhanghai.android.files.util.getQuantityString
 import me.zhanghai.android.files.util.putArgs
 import me.zhanghai.android.files.util.show
@@ -44,9 +48,28 @@ class ConfirmDeleteFilesDialogFragment : AppCompatDialogFragment() {
             }
             getQuantityString(messageRes, files.size, files.size)
         }
-        return MaterialAlertDialogBuilder(requireContext(), theme)
+        val context = requireContext()
+        val supportsTrash = files.any { it.path.isLinuxPath }
+        val permanentCheckBox = MaterialCheckBox(context).apply {
+            text = getString(R.string.file_delete_permanently_checkbox)
+            isChecked = !supportsTrash
+        }
+        val builder = MaterialAlertDialogBuilder(context, theme)
             .setMessage(message)
-            .setPositiveButton(R.string.file_delete_confirm_button) { _, _ -> listener.deleteFiles(files) }
+        if (supportsTrash) {
+            val padH = context.dpToDimensionPixelSize(20)
+            val padTop = context.dpToDimensionPixelSize(8)
+            val container = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(padH, padTop, padH, 0)
+                addView(permanentCheckBox)
+            }
+            builder.setView(container)
+        }
+        return builder
+            .setPositiveButton(R.string.file_delete_confirm_button) { _, _ ->
+                listener.deleteFiles(files, permanentCheckBox.isChecked)
+            }
             .setNegativeButton(android.R.string.cancel, null)
             .create()
     }
@@ -61,6 +84,6 @@ class ConfirmDeleteFilesDialogFragment : AppCompatDialogFragment() {
     class Args(val files: FileItemSet) : ParcelableArgs
 
     interface Listener {
-        fun deleteFiles(files: FileItemSet)
+        fun deleteFiles(files: FileItemSet, permanently: Boolean = true)
     }
 }

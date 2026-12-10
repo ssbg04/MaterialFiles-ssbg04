@@ -52,8 +52,11 @@
                     android:id="@+id/bottomNavigationView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?colorSurface"
-                    app:elevation="8dp"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/frosted_glass_bar"
+                    app:elevation="0dp"
                     app:labelVisibilityMode="labeled"
                     app:menu="@menu/file_list_bottom_nav" />
             </me.zhanghai.android.files.ui.InsetsSplitLinearLayout>
@@ -68,7 +71,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_gravity="start"
-            android:background="?colorSurface"
+            android:background="@color/frosted_surface"
             android:fitsSystemWindows="true" />
     </androidx.drawerlayout.widget.DrawerLayout>
 </merge>

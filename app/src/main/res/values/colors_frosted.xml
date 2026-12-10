@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  -->
+
+<resources>
+    <color name="frosted_surface">#D9F6F8FC</color>
+    <color name="frosted_surface_elevated">#E8FFFFFF</color>
+    <color name="frosted_border">#5990A4AE</color>
+    <color name="frosted_pill_fill">#CCEEF2F9</color>
+    <color name="frosted_backdrop_scrim">#4D0F172A</color>
+</resources>

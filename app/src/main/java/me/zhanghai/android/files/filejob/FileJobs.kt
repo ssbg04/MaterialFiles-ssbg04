@@ -10,6 +10,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.SystemClock
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.annotation.AnyRes
 import androidx.annotation.PluralsRes
@@ -43,6 +45,7 @@ import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.file.asFileSize
 import me.zhanghai.android.files.file.fileProviderUri
 import me.zhanghai.android.files.file.loadFileItem
+import me.zhanghai.android.files.filelist.FileListActivity
 import me.zhanghai.android.files.filelist.OpenFileAsDialogActivity
 import me.zhanghai.android.files.filelist.OpenFileAsDialogFragment
 import me.zhanghai.android.files.provider.archive.archiveFile
@@ -133,8 +136,15 @@ private fun FileJob.postNotification(
         setSubText(subText)
         setContentInfo(info)
         setProgress(max, progress, indeterminate)
-        // TODO
-        //setContentIntent()
+        val openIntent = Intent(service, FileListActivity::class.java).apply {
+            action = ACTION_SHOW_TRANSFER_MODAL
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val contentPendingIntent = PendingIntent.getActivity(
+            service, id + 2, openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        setContentIntent(contentPendingIntent)
         if (showCancel) {
             val intent = FileJobReceiver.createIntent(id)
             val pendingIntent = PendingIntent.getBroadcast(
@@ -148,6 +158,8 @@ private fun FileJob.postNotification(
     }.build()
     service.notificationManager.notify(id, notification)
 }
+
+const val ACTION_SHOW_TRANSFER_MODAL = "me.zhanghai.android.files.action.SHOW_TRANSFER_MODAL"
 
 private const val PROGRESS_INTERVAL_MILLIS = 200L
 
@@ -352,23 +364,45 @@ private fun FileJob.postTransferSizeNotification(
     val target = transferInfo.target!!
     val size = transferInfo.size
     val transferredSize = transferInfo.transferredSize
-    if (fileCount == 1) {
-        title = getString(titleOneRes, getFileName(currentSource), getFileName(target))
-        val sizeString = size.asFileSize().formatHumanReadable(service)
-        val transferredSizeString = transferredSize.asFileSize().formatHumanReadable(service)
-        text = getString(
-            R.string.file_job_transfer_size_notification_text_one_format, transferredSizeString,
-            sizeString
+    val metrics = transferInfo.updateSpeedMetrics()
+    val currentFileIndex = (transferInfo.transferredFileCount + 1)
+        .coerceAtMost(fileCount.coerceAtLeast(1))
+    val sizeString = size.asFileSize().formatHumanReadable(service)
+    val transferredSizeString = transferredSize.asFileSize().formatHumanReadable(service)
+    val speedPart = if (metrics.bytesPerSecond > 0L) {
+        "${Formatter.formatShortFileSize(service, metrics.bytesPerSecond)}/s"
+    } else {
+        null
+    }
+    val etaPart = if (metrics.etaSeconds >= 0L) {
+        getString(
+            R.string.transfer_modal_eta_remaining,
+            TransferSpeedEstimator.formatEtaShort(metrics.etaSeconds)
         )
     } else {
-        title = getQuantityString(titleMultipleRes, fileCount, fileCount, getFileName(target))
-        val currentFileIndex = (transferInfo.transferredFileCount + 1)
-            .coerceAtMost(fileCount)
-        text = getString(
-            R.string.file_job_transfer_size_notification_text_multiple_format, currentFileIndex,
-            fileCount
-        )
+        null
     }
+    val subText = listOfNotNull(speedPart, etaPart).joinToString(" • ").ifEmpty { null }
+    if (fileCount == 1) {
+        title = getString(titleOneRes, getFileName(currentSource), getFileName(target))
+        text = "$transferredSizeString / $sizeString"
+    } else {
+        title = getQuantityString(titleMultipleRes, fileCount, fileCount, getFileName(target))
+        text = "$currentFileIndex/$fileCount • $transferredSizeString / $sizeString"
+    }
+    FileJobProgressBus.publish(
+        TransferProgressState(
+            jobId = id,
+            title = title,
+            completedFiles = transferInfo.transferredFileCount,
+            totalFiles = fileCount,
+            transferredBytes = transferredSize,
+            totalBytes = size,
+            bytesPerSecond = metrics.bytesPerSecond,
+            etaSeconds = metrics.etaSeconds,
+            indeterminate = size <= 0L
+        )
+    )
     val max: Int
     val progress: Int
     if (size <= Int.MAX_VALUE) {
@@ -384,7 +418,7 @@ private fun FileJob.postTransferSizeNotification(
         max = maxLong.toInt()
         progress = progressLong.toInt()
     }
-    postNotification(title, text, null, null, max, progress, false, true)
+    postNotification(title, text, subText, null, max, progress, false, true)
 }
 
 private fun FileJob.postTransferCountNotification(
@@ -434,6 +468,10 @@ private class TransferInfo(scanInfo: ScanInfo, val target: Path?) {
         private set
 
     private var lastNotificationTimeMillis = 0L
+    private val speedEstimator = TransferSpeedEstimator()
+
+    fun updateSpeedMetrics(): TransferSpeedEstimator.Metrics =
+        speedEstimator.update(transferredSize, size, SystemClock.elapsedRealtime())
 
     fun incrementTransferredFileCount() {
         ++transferredFileCount

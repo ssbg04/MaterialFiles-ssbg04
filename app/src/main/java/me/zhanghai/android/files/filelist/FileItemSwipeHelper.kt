@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Material Files Fork
+ */
+
 package me.zhanghai.android.files.filelist
 
 import android.content.Context
@@ -21,14 +25,19 @@ import me.zhanghai.android.files.util.performSelectionHaptic
 import me.zhanghai.android.files.util.withModulatedAlpha
 import kotlin.math.abs
 
+/**
+ * End-to-start (swipe-left in LTR) only helper so right-swipe never conflicts with opening the
+ * side navigation drawer. Reveals both Share and Delete frosted pills simultaneously.
+ */
 class FileItemSwipeHelper(
     private val isSwipeEnabled: () -> Boolean,
     private val getFileAt: (Int) -> FileItem?,
-    private val onSwipeLeft: (FileItem) -> Unit,
-    private val onSwipeRight: (FileItem) -> Unit
-) : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.START or ItemTouchHelper.END) {
-    private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val backgroundRect = RectF()
+    private val onSwipeLeftActions: (FileItem) -> Unit
+) : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.START) {
+    private val sharePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val deletePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val shareRect = RectF()
+    private val deleteRect = RectF()
     private var deleteIcon: Drawable? = null
     private var shareIcon: Drawable? = null
 
@@ -60,9 +69,8 @@ class FileItemSwipeHelper(
         viewHolder.bindingAdapter?.notifyItemChanged(position)
         val file = getFileAt(position) ?: return
         viewHolder.itemView.performSelectionHaptic()
-        when (direction) {
-            ItemTouchHelper.START -> onSwipeLeft(file)
-            ItemTouchHelper.END -> onSwipeRight(file)
+        if (direction == ItemTouchHelper.START) {
+            onSwipeLeftActions(file)
         }
     }
 
@@ -76,12 +84,12 @@ class FileItemSwipeHelper(
         isCurrentlyActive: Boolean
     ) {
         if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && dX != 0f) {
-            drawSwipeBackgroundAndIcon(c, recyclerView.context, viewHolder, dX)
+            drawDualActionPills(c, recyclerView.context, viewHolder, dX)
         }
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
     }
 
-    private fun drawSwipeBackgroundAndIcon(
+    private fun drawDualActionPills(
         canvas: Canvas,
         context: Context,
         viewHolder: RecyclerView.ViewHolder,
@@ -89,73 +97,75 @@ class FileItemSwipeHelper(
     ) {
         val itemView = viewHolder.itemView
         val isRtl = ViewCompat.getLayoutDirection(itemView) == ViewCompat.LAYOUT_DIRECTION_RTL
-        val isSwipeLeft = dX < 0f
-        val isDeleteDirection = if (isRtl) !isSwipeLeft else isSwipeLeft
-        val baseColor = if (isDeleteDirection) {
-            MaterialColors.getColor(
-                itemView,
-                androidx.appcompat.R.attr.colorError,
-                DEFAULT_DELETE_COLOR
-            )
-        } else {
-            MaterialColors.getColor(
-                itemView,
-                androidx.appcompat.R.attr.colorPrimary,
-                DEFAULT_SHARE_COLOR
-            )
-        }
-        backgroundPaint.color = baseColor.asColor().withModulatedAlpha(BACKGROUND_ALPHA).value
-
-        val horizontalInset = context.dpToDimension(4f)
-        val verticalInset = context.dpToDimension(2f)
-        val cornerRadius = context.dpToDimension(12f)
-        val bgTop = itemView.top + verticalInset
-        val bgBottom = itemView.bottom - verticalInset
-        if (bgBottom <= bgTop) {
+        val revealWidth = abs(dX)
+        val gap = context.dpToDimension(6f)
+        val verticalInset = context.dpToDimension(4f)
+        val cornerRadius = context.dpToDimension(18f)
+        val top = itemView.top + verticalInset
+        val bottom = itemView.bottom - verticalInset
+        if (bottom <= top || revealWidth <= gap * 3f) {
             return
         }
 
-        val bgLeft: Float
-        val bgRight: Float
-        if (isSwipeLeft) {
-            val exposedLeft = (itemView.right + dX).coerceAtLeast(itemView.left.toFloat())
-            bgRight = itemView.right - horizontalInset
-            bgLeft = (exposedLeft + horizontalInset).coerceAtMost(bgRight)
-        } else {
-            val exposedRight = (itemView.left + dX).coerceAtMost(itemView.right.toFloat())
-            bgLeft = itemView.left + horizontalInset
-            bgRight = (exposedRight - horizontalInset).coerceAtLeast(bgLeft)
-        }
-        if (bgRight <= bgLeft) {
+        val shareColor = MaterialColors.getColor(
+            itemView,
+            androidx.appcompat.R.attr.colorPrimary,
+            DEFAULT_SHARE_COLOR
+        )
+        val deleteColor = MaterialColors.getColor(
+            itemView,
+            androidx.appcompat.R.attr.colorError,
+            DEFAULT_DELETE_COLOR
+        )
+        sharePaint.color = shareColor.asColor().withModulatedAlpha(BACKGROUND_ALPHA).value
+        deletePaint.color = deleteColor.asColor().withModulatedAlpha(BACKGROUND_ALPHA).value
+
+        val usableWidth = (revealWidth - gap * 3f).coerceAtLeast(0f)
+        val pillWidth = (usableWidth / 2f).coerceAtMost(context.dpToDimension(76f))
+        if (pillWidth <= 0f) {
             return
         }
 
-        backgroundRect.set(bgLeft, bgTop, bgRight, bgBottom)
-        canvas.drawRoundRect(backgroundRect, cornerRadius, cornerRadius, backgroundPaint)
-
-        val icon = if (isDeleteDirection) getDeleteIcon(context) else getShareIcon(context)
-        val defaultIconSize = context.dpToDimensionPixelSize(24)
-        val iconWidth = icon.intrinsicWidth.takeIf { it > 0 } ?: defaultIconSize
-        val iconHeight = icon.intrinsicHeight.takeIf { it > 0 } ?: defaultIconSize
-        val iconMargin = context.dpToDimensionPixelSize(24)
-        val iconTop = itemView.top + (itemView.height - iconHeight) / 2
-        val iconBottom = iconTop + iconHeight
-        val iconLeft: Int
-        val iconRight: Int
-        if (isSwipeLeft) {
-            iconRight = itemView.right - iconMargin
-            iconLeft = iconRight - iconWidth
+        if (!isRtl) {
+            val deleteRight = itemView.right - gap
+            val deleteLeft = deleteRight - pillWidth
+            val shareRight = deleteLeft - gap
+            val shareLeft = shareRight - pillWidth
+            deleteRect.set(deleteLeft, top, deleteRight, bottom)
+            shareRect.set(shareLeft, top, shareRight, bottom)
         } else {
-            iconLeft = itemView.left + iconMargin
-            iconRight = iconLeft + iconWidth
+            val deleteLeft = itemView.left + gap
+            val deleteRight = deleteLeft + pillWidth
+            val shareLeft = deleteRight + gap
+            val shareRight = shareLeft + pillWidth
+            deleteRect.set(deleteLeft, top, deleteRight, bottom)
+            shareRect.set(shareLeft, top, shareRight, bottom)
         }
 
-        val revealFraction = (abs(dX) / (iconMargin + iconWidth).coerceAtLeast(1)).coerceIn(0f, 1f)
-        icon.alpha = (revealFraction * 255).toInt()
-        icon.setBounds(iconLeft, iconTop, iconRight, iconBottom)
+        val alpha = ((revealWidth / context.dpToDimension(120f)).coerceIn(0f, 1f) * 255).toInt()
+        canvas.drawRoundRect(shareRect, cornerRadius, cornerRadius, sharePaint)
+        canvas.drawRoundRect(deleteRect, cornerRadius, cornerRadius, deletePaint)
 
+        drawCenteredIcon(canvas, context, getShareIcon(context), shareRect, alpha)
+        drawCenteredIcon(canvas, context, getDeleteIcon(context), deleteRect, alpha)
+    }
+
+    private fun drawCenteredIcon(
+        canvas: Canvas,
+        context: Context,
+        icon: Drawable,
+        rect: RectF,
+        alpha: Int
+    ) {
+        val defaultSize = context.dpToDimensionPixelSize(22)
+        val width = icon.intrinsicWidth.takeIf { it > 0 } ?: defaultSize
+        val height = icon.intrinsicHeight.takeIf { it > 0 } ?: defaultSize
+        val left = (rect.centerX() - width / 2f).toInt()
+        val top = (rect.centerY() - height / 2f).toInt()
+        icon.alpha = alpha
+        icon.setBounds(left, top, left + width, top + height)
         val saveCount = canvas.save()
-        canvas.clipRect(backgroundRect)
+        canvas.clipRect(rect)
         icon.draw(canvas)
         canvas.restoreToCount(saveCount)
     }
@@ -173,7 +183,7 @@ class FileItemSwipeHelper(
             .also { shareIcon = it }
 
     companion object {
-        private const val BACKGROUND_ALPHA = 0.9f
+        private const val BACKGROUND_ALPHA = 0.88f
         private val DEFAULT_DELETE_COLOR = 0xFFB3261E.toInt()
         private val DEFAULT_SHARE_COLOR = 0xFF1976D2.toInt()
     }
