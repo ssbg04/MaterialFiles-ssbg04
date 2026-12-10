@@ -28,6 +28,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +40,9 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsAnimationCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePaddingRelative
 import androidx.drawerlayout.widget.DrawerLayout
@@ -93,6 +97,8 @@ import me.zhanghai.android.files.navigation.BookmarkDirectories
 import me.zhanghai.android.files.navigation.BookmarkDirectory
 import me.zhanghai.android.files.navigation.NavigationFragment
 import me.zhanghai.android.files.navigation.NavigationRootMapLiveData
+import me.zhanghai.android.files.navigation.TabItem
+import me.zhanghai.android.files.navigation.TabManager
 import me.zhanghai.android.files.provider.archive.createArchiveRootPath
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.provider.linux.isLinuxPath
@@ -115,6 +121,7 @@ import me.zhanghai.android.files.ui.SpringOverscrollEdgeEffectFactory
 import me.zhanghai.android.files.ui.ThemedFastScroller
 import me.zhanghai.android.files.ui.ToolbarActionMode
 import me.zhanghai.android.files.util.DebouncedRunnable
+import me.zhanghai.android.files.util.MotionHelper
 import me.zhanghai.android.files.util.Failure
 import me.zhanghai.android.files.util.Loading
 import me.zhanghai.android.files.util.ParcelableArgs
@@ -211,6 +218,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         viewModel.search(query)
     }
 
+    private val progressHandler = Handler(Looper.getMainLooper())
+    private var showProgressRunnable: Runnable? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -277,10 +287,32 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 getFileAt = { position ->
                     if (position in 0 until adapter.itemCount) adapter.getItem(position) else null
                 },
-                onSwipeLeft = { file -> confirmDeleteFile(file) },
+                onSwipeLeft = { file -> scheduleSwipeDeleteWithUndo(file) },
                 onSwipeRight = { file -> shareFile(file) }
             )
         ).attachToRecyclerView(binding.recyclerView)
+        binding.errorText.setOnClickListener { refresh() }
+        ViewCompat.setWindowInsetsAnimationCallback(
+            binding.root,
+            object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                override fun onProgress(
+                    insets: WindowInsetsCompat,
+                    runningAnimations: MutableList<WindowInsetsAnimationCompat>
+                ): WindowInsetsCompat {
+                    val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+                    val navBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                    val shift = -(imeBottom - navBottom).coerceAtLeast(0).toFloat()
+                    binding.bottomBarLayout.translationY = shift
+                    binding.speedDialView.translationY = shift
+                    return insets
+                }
+
+                override fun onEnd(animation: WindowInsetsAnimationCompat) {
+                    binding.bottomBarLayout.translationY = 0f
+                    binding.speedDialView.translationY = 0f
+                }
+            }
+        )
         val fastScroller = ThemedFastScroller.create(binding.recyclerView)
         binding.recyclerView.setOnApplyWindowInsetsListener(
             ScrollingViewOnApplyWindowInsetsListener(binding.recyclerView, fastScroller)
@@ -293,27 +325,20 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     true
                 }
                 R.id.nav_cloud -> {
-                    val cloudServer = Settings.STORAGES.valueCompat
+                    val cloudServers = Settings.STORAGES.valueCompat
                         .filterIsInstance<CloudServer>()
-                        .firstOrNull()
-                    if (cloudServer != null) {
-                        navigateToRoot(cloudServer.path)
-                        true
-                    } else {
-                        startActivitySafe(AddStorageDialogActivity::class.createIntent())
-                        false
-                    }
+                    CloudStoragePickerBottomSheet.show(
+                        context = requireContext(),
+                        cloudServers = cloudServers,
+                        onSelectServer = { server -> navigateToRoot(server.path) },
+                        onAddCloud = {
+                            startActivitySafe(AddStorageDialogActivity::class.createIntent())
+                        }
+                    )
+                    false
                 }
                 R.id.nav_rules -> {
                     startActivitySafe(FileRuleListActivity::class.createIntent())
-                    false
-                }
-                R.id.nav_bookmarks -> {
-                    binding.drawerLayout?.openDrawer(GravityCompat.START)
-                    false
-                }
-                R.id.nav_settings -> {
-                    startActivitySafe(SettingsActivity::class.createIntent())
                     false
                 }
                 else -> false
@@ -334,7 +359,22 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val viewLifecycleOwner = viewLifecycleOwner
         addOnBackPressedCallback(
             object : OnBackPressedCallback(false) {
+                override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+                    if (MotionHelper.isReducedMotionEnabled(requireContext())) {
+                        return
+                    }
+                    val scale = 1f - (backEvent.progress * 0.05f)
+                    binding.contentLayout.scaleX = scale
+                    binding.contentLayout.scaleY = scale
+                    binding.contentLayout.alpha = 1f - (backEvent.progress * 0.15f)
+                }
+
+                override fun handleOnBackCancelled() {
+                    resetPredictiveBackTransform()
+                }
+
                 override fun handleOnBackPressed() {
+                    resetPredictiveBackTransform()
                     viewModel.navigateUp()
                 }
             }
@@ -439,21 +479,47 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         Settings.FILE_LIST_SHOW_HIDDEN_FILES.observe(viewLifecycleOwner) {
             onShowHiddenFilesChanged(it)
         }
+        TabManager.ensureInitialTab(currentPath)
         viewModel.currentPathLiveData.observe(viewLifecycleOwner) {
+            TabManager.updateActiveTabPath(it)
             updateAutoSortBadge()
             checkAutoRunRules(it)
         }
         Settings.FILE_RULES.observe(viewLifecycleOwner) {
             updateAutoSortBadge()
         }
-        GitHubUpdater.availableUpdateLiveData.observe(viewLifecycleOwner) { release ->
-            val bottomNav = binding.bottomNavigationView ?: return@observe
-            if (release != null) {
-                bottomNav.getOrCreateBadge(R.id.nav_settings).isVisible = true
-            } else {
-                bottomNav.removeBadge(R.id.nav_settings)
+    }
+
+    override fun onDestroyView() {
+        showProgressRunnable?.let { progressHandler.removeCallbacks(it) }
+        showProgressRunnable = null
+        super.onDestroyView()
+    }
+
+    private fun resetPredictiveBackTransform() {
+        binding.contentLayout.scaleX = 1f
+        binding.contentLayout.scaleY = 1f
+        binding.contentLayout.alpha = 1f
+    }
+
+    private fun scheduleSwipeDeleteWithUndo(file: FileItem) {
+        var undone = false
+        Snackbar.make(
+            binding.root,
+            getString(R.string.file_delete_scheduled_snackbar, file.name),
+            Snackbar.LENGTH_LONG
+        )
+            .setAction(R.string.file_delete_undo) {
+                undone = true
             }
-        }
+            .addCallback(object : Snackbar.Callback() {
+                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                    if (!undone && isAdded) {
+                        deleteFiles(fileItemSetOf(file))
+                    }
+                }
+            })
+            .show()
     }
 
     override fun onResume() {
@@ -690,14 +756,30 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         val hasFiles = !files.isNullOrEmpty()
         binding.swipeRefreshLayout.isRefreshing = stateful is Loading && (hasFiles || isSearching)
-        binding.progress.fadeToVisibilityUnsafe(stateful is Loading && !(hasFiles || isSearching))
+        val shouldShowBlockingProgress = stateful is Loading && !(hasFiles || isSearching)
+        showProgressRunnable?.let { progressHandler.removeCallbacks(it) }
+        showProgressRunnable = null
+        if (shouldShowBlockingProgress) {
+            val runnable = Runnable {
+                if (isAdded) {
+                    binding.progress.fadeToVisibilityUnsafe(true)
+                }
+            }
+            showProgressRunnable = runnable
+            progressHandler.postDelayed(runnable, MotionHelper.LOADER_DELAY_MS)
+        } else {
+            binding.progress.fadeToVisibilityUnsafe(false)
+        }
         binding.errorText.fadeToVisibilityUnsafe(stateful is Failure && !hasFiles)
         val throwable = (stateful as? Failure)?.throwable
         if (throwable != null) {
             throwable.printStackTrace()
-            val error = throwable.toString()
+            val error = throwable.localizedMessage?.takeIf { it.isNotBlank() }
+                ?: throwable.toString()
             if (hasFiles) {
-                showToast(error)
+                Snackbar.make(binding.root, error, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.file_list_error_retry) { refresh() }
+                    .show()
             } else {
                 binding.errorText.text = error
             }
@@ -822,6 +904,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private fun onShowHiddenFilesChanged(showHiddenFiles: Boolean) {
         updateAdapterFileList()
+        adapter.notifyShowHiddenFilesChanged()
         updateShowHiddenFilesMenuItem()
     }
 
@@ -869,9 +952,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun openInNewTask(path: Path) {
-        val intent = FileListActivity.createViewIntent(path)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
-        startActivitySafe(intent)
+        TabManager.openNewTab(path)
+        navigateToRoot(path)
+        showToast(R.string.navigation_tab_opened)
     }
 
     private fun onPickOptionsChanged(pickOptions: PickOptions?) {
@@ -1629,6 +1712,27 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override fun observeCurrentPath(owner: LifecycleOwner, observer: (Path) -> Unit) {
         viewModel.currentPathLiveData.observe(owner, observer)
+    }
+
+    override fun openTab(tab: TabItem) {
+        TabManager.switchToTab(tab)
+        if (currentPath != tab.path) {
+            navigateToRoot(tab.path)
+        }
+    }
+
+    override fun closeTab(tab: TabItem) {
+        val wasActive = TabManager.activeTabId == tab.id
+        val nextTab = TabManager.closeTab(tab)
+        if (wasActive && nextTab != null && currentPath != nextTab.path) {
+            navigateToRoot(nextTab.path)
+        }
+    }
+
+    override fun openNewTab() {
+        val defaultPath = Settings.FILE_LIST_DEFAULT_DIRECTORY.valueCompat
+        TabManager.openNewTab(defaultPath)
+        navigateToRoot(defaultPath)
     }
 
     override fun closeNavigationDrawer() {

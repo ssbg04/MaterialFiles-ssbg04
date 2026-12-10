@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  -->
+
+<resources>
+    <color name="media_badge_scrim">#B3000000</color>
+</resources>

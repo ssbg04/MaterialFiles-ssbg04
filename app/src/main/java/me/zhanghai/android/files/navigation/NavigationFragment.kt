@@ -70,6 +70,18 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
         listener.navigateToRoot(path)
     }
 
+    override fun openTab(tab: TabItem) {
+        listener.openTab(tab)
+    }
+
+    override fun closeTab(tab: TabItem) {
+        listener.closeTab(tab)
+    }
+
+    override fun openNewTab() {
+        listener.openNewTab()
+    }
+
     override fun launchIntent(intent: Intent) {
         startActivitySafe(intent)
     }
@@ -83,6 +95,9 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
         fun navigateTo(path: Path)
         fun navigateToRoot(path: Path)
         fun navigateToDefaultRoot()
+        fun openTab(tab: TabItem)
+        fun closeTab(tab: TabItem)
+        fun openNewTab()
         fun observeCurrentPath(owner: LifecycleOwner, observer: (Path) -> Unit)
         fun closeNavigationDrawer()
     }

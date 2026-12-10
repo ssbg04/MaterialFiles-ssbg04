@@ -42,12 +42,9 @@ enum class CloudProvider(
             DROPBOX -> BuildConfig.DROPBOX_CLIENT_ID
         }
 
+    // Public-client OAuth (PKCE): never embed client secrets in the APK bundle.
     val defaultClientSecret: String
-        get() = when (this) {
-            GDRIVE -> BuildConfig.GDRIVE_CLIENT_SECRET
-            ONEDRIVE -> BuildConfig.ONEDRIVE_CLIENT_SECRET
-            DROPBOX -> BuildConfig.DROPBOX_CLIENT_SECRET
-        }
+        get() = ""
 
     companion object {
         val SCHEMES = entries.map { it.scheme }

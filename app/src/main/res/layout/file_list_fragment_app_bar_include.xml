@@ -63,6 +63,8 @@
             android:layout_marginBottom="4dp"
             android:visibility="gone"
             app:chipIcon="@drawable/filter_icon_control_normal_24dp"
-            app:chipMinHeight="28dp" />
+            app:chipMinHeight="32dp"
+            app:chipMinTouchTargetSize="48dp"
+            app:ensureMinTouchTargetSize="true" />
     </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
 </merge>

@@ -12,6 +12,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -20,6 +21,7 @@ import coil.load
 import java8.nio.file.Path
 import me.zhanghai.android.fastscroll.PopupTextProvider
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.app.application
 import me.zhanghai.android.files.coil.AppIconPackageName
 import me.zhanghai.android.files.compat.foregroundCompat
 import me.zhanghai.android.files.compat.getDrawableCompat
@@ -37,6 +39,7 @@ import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
 import me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
 import me.zhanghai.android.files.ui.CheckableItemBackground
+import me.zhanghai.android.files.util.MotionHelper
 import me.zhanghai.android.files.util.isMaterial3Theme
 import me.zhanghai.android.files.util.layoutInflater
 import me.zhanghai.android.files.util.performSelectionHaptic
@@ -87,6 +90,10 @@ class FileListAdapter(
             _nameEllipsize = value
             notifyItemRangeChanged(0, itemCount, PAYLOAD_STATE_CHANGED)
         }
+
+    fun notifyShowHiddenFilesChanged() {
+        notifyItemRangeChanged(0, itemCount)
+    }
 
     fun replaceSelectedFiles(files: FileItemSet) {
         val changedFiles = fileItemSetOf()
@@ -320,16 +327,52 @@ class FileListAdapter(
         }
         holder.mediaBadgeText?.let { MediaBadgeLoader.bind(it, file) }
         holder.nameText.text = file.name
-        holder.descriptionText?.text = if (isDirectory) {
-            null
-        } else {
-            val context = holder.descriptionText!!.context
-            val lastModificationTime = attributes.lastModifiedTime().toInstant()
-                .formatShort(context)
-            val size = attributes.fileSize.formatHumanReadable(context)
-            val descriptionSeparator = context.getString(R.string.file_item_description_separator)
-            listOf(lastModificationTime, size).joinToString(descriptionSeparator)
+        val descriptionText = holder.descriptionText
+        if (descriptionText != null) {
+            if (isDirectory) {
+                FolderItemCountLoader.bind(
+                    descriptionText,
+                    file,
+                    Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat
+                )
+            } else {
+                FolderItemCountLoader.clear(descriptionText)
+                val context = descriptionText.context
+                val lastModificationTime = attributes.lastModifiedTime().toInstant()
+                    .formatShort(context)
+                val size = attributes.fileSize.formatHumanReadable(context)
+                val descriptionSeparator = context.getString(R.string.file_item_description_separator)
+                descriptionText.text = listOf(lastModificationTime, size)
+                    .joinToString(descriptionSeparator)
+            }
         }
+        val itemView = holder.itemLayout
+        (itemView.getTag(R.id.a11y_action_delete_tag) as? Int)?.let {
+            ViewCompat.removeAccessibilityAction(itemView, it)
+        }
+        (itemView.getTag(R.id.a11y_action_share_tag) as? Int)?.let {
+            ViewCompat.removeAccessibilityAction(itemView, it)
+        }
+        if (!isReadOnly) {
+            val deleteActionId = ViewCompat.addAccessibilityAction(
+                itemView,
+                itemView.context.getString(R.string.file_item_a11y_swipe_delete)
+            ) { _, _ ->
+                listener.confirmDeleteFile(file)
+                true
+            }
+            itemView.setTag(R.id.a11y_action_delete_tag, deleteActionId)
+        } else {
+            itemView.setTag(R.id.a11y_action_delete_tag, null)
+        }
+        val shareActionId = ViewCompat.addAccessibilityAction(
+            itemView,
+            itemView.context.getString(R.string.file_item_a11y_swipe_share)
+        ) { _, _ ->
+            listener.shareFile(file)
+            true
+        }
+        itemView.setTag(R.id.a11y_action_share_tag, shareActionId)
         val isArchivePath = path.isArchivePath
         menu.findItem(R.id.action_copy)
             .setTitle(if (isArchivePath) R.string.file_item_action_extract else R.string.copy)
@@ -405,7 +448,8 @@ class FileListAdapter(
     }
 
     override val isAnimationEnabled: Boolean
-        get() = Settings.FILE_LIST_ANIMATION.valueCompat
+        get() = Settings.FILE_LIST_ANIMATION.valueCompat &&
+            !MotionHelper.isReducedMotionEnabled(application)
 
     companion object {
         private val PAYLOAD_STATE_CHANGED = Any()

@@ -265,10 +265,19 @@
                 android:orientation="vertical">
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/saveButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/file_rule_action_add_rule"
+                    app:icon="@drawable/check_icon_control_normal_24dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/previewButton"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:text="@string/file_rule_preview_matches"
                     app:icon="@drawable/search_icon_control_normal_24dp" />
 

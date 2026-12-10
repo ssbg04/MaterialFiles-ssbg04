@@ -26,6 +26,13 @@ abstract class NavigationItem {
 
     open fun getQuotaProgress(): Int? = null
 
+    @get:DrawableRes
+    open val trailingActionIconRes: Int? = null
+
+    open fun getTrailingActionContentDescription(context: Context): String? = null
+
+    open fun onTrailingActionClick(listener: Listener) {}
+
     open fun isChecked(listener: Listener): Boolean = false
 
     abstract fun onClick(listener: Listener)
@@ -36,6 +43,9 @@ abstract class NavigationItem {
         val currentPath: Path
         fun navigateTo(path: Path)
         fun navigateToRoot(path: Path)
+        fun openTab(tab: TabItem) {}
+        fun closeTab(tab: TabItem) {}
+        fun openNewTab() {}
         fun launchIntent(intent: Intent)
         fun closeNavigationDrawer()
     }

@@ -6,12 +6,17 @@ package me.zhanghai.android.files.fileautomation
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.MenuProvider
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -46,6 +51,21 @@ class EditFileRuleFragment : Fragment() {
     private var sourceDirectory: Path? = null
     private var targetDirectory: Path? = null
     private var isSyncingExtensions = false
+    private var initialSnapshot: RuleFormSnapshot? = null
+    private var isSavedOrDeleted = false
+
+    private data class RuleFormSnapshot(
+        val name: String,
+        val enabled: Boolean,
+        val autoRunOnOpen: Boolean,
+        val includeSubdirectories: Boolean,
+        val sourceDirectory: Path?,
+        val targetDirectory: Path?,
+        val extensions: String,
+        val namePattern: String,
+        val isRegex: Boolean,
+        val action: RuleAction
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -66,9 +86,42 @@ class EditFileRuleFragment : Fragment() {
         activity.setTitle(
             if (isEditing) R.string.file_rule_edit_title_edit else R.string.file_rule_edit_title_add
         )
+        binding.saveButton.setText(
+            if (isEditing) R.string.file_rule_action_save_rule else R.string.file_rule_action_add_rule
+        )
+        binding.saveButton.setOnClickListener { save() }
 
-        binding.toolbar.inflateMenu(R.menu.edit_file_rule)
-        binding.toolbar.setOnMenuItemClickListener { onMenuItemClick(it) }
+        activity.addMenuProvider(
+            object : MenuProvider {
+                override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                    menuInflater.inflate(R.menu.edit_file_rule, menu)
+                }
+
+                override fun onMenuItemSelected(menuItem: MenuItem): Boolean =
+                    when (menuItem.itemId) {
+                        android.R.id.home -> {
+                            handleNavigateBack()
+                            true
+                        }
+                        R.id.action_save -> {
+                            save()
+                            true
+                        }
+                        else -> false
+                    }
+            },
+            viewLifecycleOwner,
+            Lifecycle.State.RESUMED
+        )
+
+        activity.onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    handleNavigateBack()
+                }
+            }
+        )
 
         val existingRule = args.rule
         if (existingRule != null) {
@@ -104,6 +157,39 @@ class EditFileRuleFragment : Fragment() {
 
         binding.previewButton.setOnClickListener { onPreviewMatches() }
         binding.runNowButton.setOnClickListener { onRunNow() }
+        initialSnapshot = captureSnapshot()
+    }
+
+    private fun captureSnapshot(): RuleFormSnapshot = RuleFormSnapshot(
+        name = binding.nameEdit.text?.toString()?.trim().orEmpty(),
+        enabled = binding.enabledSwitch.isChecked,
+        autoRunOnOpen = binding.autoRunOnOpenSwitch.isChecked,
+        includeSubdirectories = binding.includeSubdirectoriesSwitch.isChecked,
+        sourceDirectory = sourceDirectory,
+        targetDirectory = targetDirectory,
+        extensions = binding.extensionsEdit.text?.toString()?.trim().orEmpty(),
+        namePattern = binding.namePatternEdit.text?.toString()?.trim().orEmpty(),
+        isRegex = binding.isRegexCheckBox.isChecked,
+        action = if (binding.actionMoveRadio.isChecked) RuleAction.MOVE else RuleAction.COPY
+    )
+
+    private fun hasUnsavedChanges(): Boolean =
+        !isSavedOrDeleted && initialSnapshot != null && captureSnapshot() != initialSnapshot
+
+    private fun handleNavigateBack() {
+        if (!hasUnsavedChanges()) {
+            finish()
+            return
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.file_rule_discard_title)
+            .setMessage(R.string.file_rule_discard_message)
+            .setPositiveButton(R.string.file_rule_discard_positive) { _, _ ->
+                isSavedOrDeleted = true
+                finish()
+            }
+            .setNegativeButton(R.string.file_rule_discard_negative, null)
+            .show()
     }
 
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
@@ -273,6 +359,7 @@ class EditFileRuleFragment : Fragment() {
 
     private fun save() {
         val rule = buildRule() ?: return
+        isSavedOrDeleted = true
         FileRules.replace(rule)
         showToast(R.string.file_rule_saved)
         finish()
@@ -280,6 +367,7 @@ class EditFileRuleFragment : Fragment() {
 
     private fun onDelete() {
         val existingRule = args.rule ?: return
+        isSavedOrDeleted = true
         FileRules.remove(existingRule)
         showToast(R.string.file_rule_deleted)
         finish()

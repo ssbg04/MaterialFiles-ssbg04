@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  -->
+
+<resources>
+    <!-- In-app tabs / windows -->
+    <string name="navigation_new_tab">New tab</string>
+    <string name="navigation_tab_close">Close tab</string>
+    <string name="navigation_tab_opened">Opened in new tab</string>
+    <string name="navigation_tab_active_subtitle">Active • %1$s</string>
+
+    <!-- Folder item count -->
+    <plurals name="file_item_directory_item_count_format">
+        <item quantity="zero">0 items</item>
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+
+    <!-- Cloud picker bottom sheet / dialog -->
+    <string name="cloud_picker_title">Connected cloud storage</string>
+    <string name="cloud_picker_empty">No cloud storage connected yet.</string>
+    <string name="cloud_picker_add_cloud">Add cloud storage</string>
+
+    <!-- Auto-sort rule editor add/save & unsaved changes -->
+    <string name="file_rule_action_add_rule">Add rule</string>
+    <string name="file_rule_action_save_rule">Save changes</string>
+    <string name="file_rule_discard_title">Discard changes?</string>
+    <string name="file_rule_discard_message">You have unsaved changes to this rule. Discard them?</string>
+    <string name="file_rule_discard_positive">Discard</string>
+    <string name="file_rule_discard_negative">Keep editing</string>
+
+    <!-- Delete confirmation explicit verb & undo snackbar -->
+    <string name="file_delete_confirm_button">Delete</string>
+    <string name="file_delete_scheduled_snackbar">Deleting %1$s</string>
+    <string name="file_delete_undo">Undo</string>
+
+    <!-- Accessibility custom actions for file swipe -->
+    <string name="file_item_a11y_swipe_delete">Delete</string>
+    <string name="file_item_a11y_swipe_share">Share</string>
+
+    <!-- Dynamic Color setting -->
+    <string name="settings_dynamic_color_title">Dynamic color</string>
+    <string name="settings_dynamic_color_summary">Use wallpaper colors on Android 12+</string>
+
+    <!-- Recoverable error retry -->
+    <string name="file_list_error_retry">Retry</string>
+</resources>

@@ -6,4 +6,8 @@
 
 <resources>
     <item name="media_badge_job_tag" type="id" />
+    <item name="folder_count_job_tag" type="id" />
+    <item name="folder_count_key_tag" type="id" />
+    <item name="a11y_action_delete_tag" type="id" />
+    <item name="a11y_action_share_tag" type="id" />
 </resources>

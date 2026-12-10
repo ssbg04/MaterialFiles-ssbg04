@@ -6,6 +6,7 @@
 package me.zhanghai.android.files.navigation
 
 import androidx.lifecycle.MediatorLiveData
+import me.zhanghai.android.files.app.GitHubUpdater
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.storage.StorageVolumeListLiveData
 
@@ -17,6 +18,9 @@ object NavigationItemListLiveData : MediatorLiveData<List<NavigationItem?>>() {
         addSource(StorageVolumeListLiveData) { loadValue() }
         addSource(StandardDirectoriesLiveData) { loadValue() }
         addSource(Settings.BOOKMARK_DIRECTORIES) { loadValue() }
+        addSource(Settings.OPEN_TABS) { loadValue() }
+        addSource(TabManager.activeTabIdLiveData) { loadValue() }
+        addSource(GitHubUpdater.availableUpdateLiveData) { loadValue() }
     }
 
     private fun loadValue() {

@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import me.zhanghai.android.files.util.RetryBackoff
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
@@ -41,7 +42,9 @@ object CloudQuotaCache {
         }
         scope.launch {
             try {
-                val quota = fetchQuota(authority)
+                val quota = RetryBackoff.execute(maxAttempts = 3, baseDelayMs = 400L) {
+                    fetchQuota(authority)
+                }
                 if (quota != null && quota.usedBytes >= 0L) {
                     cache[authority] = quota
                     withContext(Dispatchers.Main) {
@@ -79,6 +82,9 @@ object CloudQuotaCache {
         val client = Client.getHttpClient(authority)
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {
+                if (RetryBackoff.isRetryableHttpStatus(response.code)) {
+                    throw java.io.IOException("Transient HTTP ${response.code}")
+                }
                 return null
             }
             val body = response.body.string()

@@ -30,6 +30,7 @@ import me.zhanghai.android.files.BuildConfig
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.file.fileProviderUri
+import me.zhanghai.android.files.util.RetryBackoff
 import me.zhanghai.android.files.util.createViewIntent
 import me.zhanghai.android.files.util.showToast
 import me.zhanghai.android.files.util.startActivitySafe
@@ -96,7 +97,11 @@ object GitHubUpdater {
     }
 
     private suspend fun fetchAndPublishAvailableUpdate(): ReleaseInfo? {
-        val release = withContext(Dispatchers.IO) { fetchLatestRelease() }
+        val release = withContext(Dispatchers.IO) {
+            RetryBackoff.execute(maxAttempts = 3, baseDelayMs = 400L) {
+                fetchLatestRelease()
+            }
+        }
         val updateRelease = release?.takeIf {
             compareVersions(it.versionName, BuildConfig.VERSION_NAME) > 0
         }

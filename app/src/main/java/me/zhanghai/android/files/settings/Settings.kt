@@ -18,6 +18,7 @@ import me.zhanghai.android.files.filelist.FileViewType
 import me.zhanghai.android.files.filelist.OpenApkDefaultAction
 import me.zhanghai.android.files.navigation.BookmarkDirectory
 import me.zhanghai.android.files.navigation.StandardDirectorySettings
+import me.zhanghai.android.files.navigation.TabItem
 import me.zhanghai.android.files.provider.root.RootStrategy
 import me.zhanghai.android.files.storage.FileSystemRoot
 import me.zhanghai.android.files.storage.PrimaryStorageVolume
@@ -111,6 +112,11 @@ object Settings {
             R.string.pref_key_material_design_3, R.bool.pref_default_value_material_design_3
         )
 
+    val DYNAMIC_COLOR: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_dynamic_color, R.bool.pref_default_value_dynamic_color
+        )
+
     val NIGHT_MODE: SettingLiveData<NightMode> =
         EnumSettingLiveData(
             R.string.pref_key_night_mode, R.string.pref_default_value_night_mode,
@@ -155,6 +161,9 @@ object Settings {
 
     val FILE_RULES: SettingLiveData<List<FileRule>> =
         ParcelValueSettingLiveData(R.string.pref_key_file_rules, emptyList())
+
+    val OPEN_TABS: SettingLiveData<List<TabItem>> =
+        ParcelValueSettingLiveData(R.string.pref_key_open_tabs, emptyList())
 
     val ROOT_STRATEGY: SettingLiveData<RootStrategy> =
         EnumSettingLiveData(

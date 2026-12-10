@@ -18,6 +18,8 @@ import java8.nio.file.Path
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.about.AboutActivity
+import me.zhanghai.android.files.app.GitHubUpdater
+import me.zhanghai.android.files.filelist.toUserFriendlyString
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
 import me.zhanghai.android.files.compat.pathCompat
@@ -42,6 +44,12 @@ import me.zhanghai.android.files.util.valueCompat
 val navigationItems: List<NavigationItem?>
     get() =
         mutableListOf<NavigationItem?>().apply {
+            val openTabItems = tabNavigationItems
+            if (openTabItems.isNotEmpty()) {
+                addAll(openTabItems)
+                add(NewTabNavigationItem())
+                add(null)
+            }
             addAll(storageItems)
             if (Environment::class.supportsExternalStorageManager()) {
                 // Starting with R, we can get read/write access to non-primary storage volumes with
@@ -393,9 +401,81 @@ private val menuItems: List<NavigationItem>
         ),
         IntentMenuItem(
             R.drawable.about_icon_white_24dp, R.string.navigation_about,
-            AboutActivity::class.createIntent()
+            AboutActivity::class.createIntent(),
+            subtitleProvider = { context ->
+                GitHubUpdater.availableUpdateLiveData.value?.let {
+                    context.getString(R.string.update_badge_format, it.versionName)
+                }
+            }
         )
     )
+
+private val tabNavigationItems: List<NavigationItem>
+    @Size(min = 0)
+    get() {
+        val tabs = Settings.OPEN_TABS.valueCompat
+        val canClose = tabs.size > 1
+        return tabs.map { TabNavigationItem(it, canClose) }
+    }
+
+private class TabNavigationItem(
+    private val tab: TabItem,
+    private val canClose: Boolean
+) : NavigationItem() {
+    override val id: Long
+        get() = TAB_ID_SALT xor tab.id
+
+    @DrawableRes
+    override val iconRes: Int = R.drawable.directory_icon_white_24dp
+
+    override fun getTitle(context: Context): String = tab.title
+
+    override fun getSubtitle(context: Context): String {
+        val pathText = tab.path.toUserFriendlyString()
+        return if (TabManager.activeTabId == tab.id) {
+            context.getString(R.string.navigation_tab_active_subtitle, pathText)
+        } else {
+            pathText
+        }
+    }
+
+    override val trailingActionIconRes: Int?
+        get() = if (canClose) R.drawable.close_icon_control_normal_24dp else null
+
+    override fun getTrailingActionContentDescription(context: Context): String? =
+        if (canClose) context.getString(R.string.navigation_tab_close) else null
+
+    override fun onTrailingActionClick(listener: Listener) {
+        if (canClose) {
+            listener.closeTab(tab)
+        }
+    }
+
+    override fun isChecked(listener: Listener): Boolean = TabManager.activeTabId == tab.id
+
+    override fun onClick(listener: Listener) {
+        listener.openTab(tab)
+        listener.closeNavigationDrawer()
+    }
+
+    companion object {
+        private const val TAB_ID_SALT = 0x54414253L
+    }
+}
+
+private class NewTabNavigationItem : NavigationItem() {
+    override val id: Long = NewTabNavigationItem::class.java.hashCode().toLong()
+
+    @DrawableRes
+    override val iconRes: Int = R.drawable.add_icon_white_24dp
+
+    override fun getTitle(context: Context): String = context.getString(R.string.navigation_new_tab)
+
+    override fun onClick(listener: Listener) {
+        listener.openNewTab()
+        listener.closeNavigationDrawer()
+    }
+}
 
 private abstract class MenuItem(
     @DrawableRes override val iconRes: Int,
@@ -407,10 +487,13 @@ private abstract class MenuItem(
 private class IntentMenuItem(
     @DrawableRes iconRes: Int,
     @StringRes titleRes: Int,
-    private val intent: Intent
+    private val intent: Intent,
+    private val subtitleProvider: ((Context) -> String?)? = null
 ) : MenuItem(iconRes, titleRes) {
     override val id: Long
         get() = intent.component.hashCode().toLong()
+
+    override fun getSubtitle(context: Context): String? = subtitleProvider?.invoke(context)
 
     override fun onClick(listener: Listener) {
         listener.launchIntent(intent)

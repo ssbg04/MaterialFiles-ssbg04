@@ -241,6 +241,19 @@ class NavigationListAdapter(
                 if (quotaProgress != null) {
                     binding.quotaProgress.progress = quotaProgress
                 }
+                val trailingIconRes = item.trailingActionIconRes
+                binding.trailingActionButton.isVisible = trailingIconRes != null
+                if (trailingIconRes != null) {
+                    binding.trailingActionButton.setImageResource(trailingIconRes)
+                    binding.trailingActionButton.contentDescription =
+                        item.getTrailingActionContentDescription(binding.trailingActionButton.context)
+                    binding.trailingActionButton.setOnClickListener {
+                        item.onTrailingActionClick(listener)
+                    }
+                } else {
+                    binding.trailingActionButton.setImageDrawable(null)
+                    binding.trailingActionButton.setOnClickListener(null)
+                }
             }
             ViewType.DIVIDER -> {}
         }

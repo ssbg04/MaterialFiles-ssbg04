@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
@@ -25,7 +26,7 @@ class FileItemSwipeHelper(
     private val getFileAt: (Int) -> FileItem?,
     private val onSwipeLeft: (FileItem) -> Unit,
     private val onSwipeRight: (FileItem) -> Unit
-) : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
+) : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.START or ItemTouchHelper.END) {
     private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val backgroundRect = RectF()
     private var deleteIcon: Drawable? = null
@@ -60,8 +61,8 @@ class FileItemSwipeHelper(
         val file = getFileAt(position) ?: return
         viewHolder.itemView.performSelectionHaptic()
         when (direction) {
-            ItemTouchHelper.LEFT -> onSwipeLeft(file)
-            ItemTouchHelper.RIGHT -> onSwipeRight(file)
+            ItemTouchHelper.START -> onSwipeLeft(file)
+            ItemTouchHelper.END -> onSwipeRight(file)
         }
     }
 
@@ -87,8 +88,10 @@ class FileItemSwipeHelper(
         dX: Float
     ) {
         val itemView = viewHolder.itemView
+        val isRtl = ViewCompat.getLayoutDirection(itemView) == ViewCompat.LAYOUT_DIRECTION_RTL
         val isSwipeLeft = dX < 0f
-        val baseColor = if (isSwipeLeft) {
+        val isDeleteDirection = if (isRtl) !isSwipeLeft else isSwipeLeft
+        val baseColor = if (isDeleteDirection) {
             MaterialColors.getColor(
                 itemView,
                 androidx.appcompat.R.attr.colorError,
@@ -130,7 +133,7 @@ class FileItemSwipeHelper(
         backgroundRect.set(bgLeft, bgTop, bgRight, bgBottom)
         canvas.drawRoundRect(backgroundRect, cornerRadius, cornerRadius, backgroundPaint)
 
-        val icon = if (isSwipeLeft) getDeleteIcon(context) else getShareIcon(context)
+        val icon = if (isDeleteDirection) getDeleteIcon(context) else getShareIcon(context)
         val defaultIconSize = context.dpToDimensionPixelSize(24)
         val iconWidth = icon.intrinsicWidth.takeIf { it > 0 } ?: defaultIconSize
         val iconHeight = icon.intrinsicHeight.takeIf { it > 0 } ?: defaultIconSize

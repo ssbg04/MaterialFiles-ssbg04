@@ -48,11 +48,8 @@ android {
         }
         buildConfigField 'String', 'FILE_PROVIDIER_AUTHORITY', 'APPLICATION_ID + ".file_provider"'
         buildConfigField 'String', 'GDRIVE_CLIENT_ID', "\"${getSecret('GDRIVE_CLIENT_ID')}\""
-        buildConfigField 'String', 'GDRIVE_CLIENT_SECRET', "\"${getSecret('GDRIVE_CLIENT_SECRET')}\""
         buildConfigField 'String', 'ONEDRIVE_CLIENT_ID', "\"${getSecret('ONEDRIVE_CLIENT_ID')}\""
-        buildConfigField 'String', 'ONEDRIVE_CLIENT_SECRET', "\"${getSecret('ONEDRIVE_CLIENT_SECRET')}\""
         buildConfigField 'String', 'DROPBOX_CLIENT_ID', "\"${getSecret('DROPBOX_CLIENT_ID')}\""
-        buildConfigField 'String', 'DROPBOX_CLIENT_SECRET', "\"${getSecret('DROPBOX_CLIENT_SECRET')}\""
         resValue 'string', 'app_provider_authority', applicationId + '.app_provider'
         resValue 'string', 'file_provider_authority', applicationId + '.file_provider'
         externalNativeBuild {
@@ -242,6 +239,9 @@ dependencies {
     }
     // Also a dependency of jCIFS-NG.
     implementation 'org.slf4j:slf4j-android:1.7.36'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$kotlinx_coroutines_version"
 
 //#ifdef NONFREE
     implementation platform('com.google.firebase:firebase-bom:34.19.0')

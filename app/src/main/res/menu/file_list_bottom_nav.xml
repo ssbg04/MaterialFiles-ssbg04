@@ -13,16 +13,6 @@
         android:title="@string/file_list_bottom_nav_cloud" />
 
     <item
-        android:id="@+id/nav_bookmarks"
-        android:icon="@drawable/directory_icon_white_24dp"
-        android:title="@string/file_list_bottom_nav_bookmarks" />
-
-    <item
-        android:id="@+id/nav_settings"
-        android:icon="@drawable/settings_icon_white_24dp"
-        android:title="@string/file_list_bottom_nav_settings" />
-
-    <item
         android:id="@+id/nav_rules"
         android:icon="@drawable/filter_icon_control_normal_24dp"
         android:title="@string/file_list_bottom_nav_rules" />
