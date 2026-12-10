@@ -33,6 +33,8 @@ class RecycleBinStore(private val rootDir: File) {
     private val indexFile: File
         get() = File(rootDir, "index.tsv")
 
+    fun getTrashedFile(item: RecycleBinItem): File = File(itemsDir, item.trashedName)
+
     @Synchronized
     fun listItems(): List<RecycleBinItem> {
         val entries = readIndex().filter { File(itemsDir, it.trashedName).exists() }
@@ -242,6 +244,8 @@ object RecycleBinManager {
     fun refreshCount() {
         _itemCountLiveData.postValue(store.listItems().size)
     }
+
+    fun getTrashedFile(item: RecycleBinItem): File = store.getTrashedFile(item)
 
     fun listItems(): List<RecycleBinItem> {
         val items = store.listItems()

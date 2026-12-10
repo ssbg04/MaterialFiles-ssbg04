@@ -59,6 +59,7 @@ import android.widget.LinearLayout
 import me.zhanghai.android.files.filejob.FileJobProgressBus
 import me.zhanghai.android.files.filejob.TransferProgressModalController
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
+import me.zhanghai.android.files.util.FrostedGlassHelper
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
 import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.fileautomation.EditFileRuleActivity
@@ -327,6 +328,38 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.recyclerView.setOnApplyWindowInsetsListener(
             ScrollingViewOnApplyWindowInsetsListener(binding.recyclerView, fastScroller)
         )
+        binding.bottomNavigationView?.let { bottomNav ->
+            bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
+                requireContext(),
+                cornerRadiusDp = 28f,
+                fillAlpha = 185,
+                strokeAlpha = 56
+            )
+            bottomNav.clipToOutline = true
+            val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
+            ViewCompat.setOnApplyWindowInsetsListener(bottomNav) { v, insets ->
+                val navBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                    lp.bottomMargin = baseBottomMargin + navBottom
+                    v.layoutParams = lp
+                }
+                insets
+            }
+        }
+        binding.root.findViewById<View>(R.id.navigationFragment)?.let { navContainer ->
+            navContainer.background = FrostedGlassHelper.createFrostedDrawerDrawable(requireContext())
+            navContainer.clipToOutline = true
+        }
+        val drawerContent = binding.root.findViewById<View>(R.id.drawerContentLayout)
+        binding.drawerLayout?.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                FrostedGlassHelper.applySoftBlur(drawerContent, slideOffset * 28f)
+            }
+
+            override fun onDrawerClosed(drawerView: View) {
+                FrostedGlassHelper.clearBlur(drawerContent)
+            }
+        })
         binding.bottomNavigationView?.setOnItemSelectedListener { item ->
             binding.bottomNavigationView?.performSubtleTick()
             when (item.itemId) {
@@ -530,6 +563,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val container = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
+            background = FrostedGlassHelper.createFrostedGlassDrawable(
+                context,
+                cornerRadiusDp = 28f,
+                fillAlpha = 195,
+                strokeAlpha = 56
+            )
         }
         val title = TextView(context).apply {
             text = file.name
@@ -575,6 +614,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         row.addView(deleteBtn)
         container.addView(row)
         sheet.setContentView(container)
+        FrostedGlassHelper.applyBottomSheetBlur(sheet)
         sheet.show()
     }
 

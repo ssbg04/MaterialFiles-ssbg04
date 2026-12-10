@@ -112,7 +112,12 @@ class TransferProgressModalController(
         val container = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
-            setBackgroundResource(R.drawable.frosted_glass_card)
+            background = FrostedGlassHelper.createFrostedGlassDrawable(
+                context,
+                cornerRadiusDp = 28f,
+                fillAlpha = 185,
+                strokeAlpha = 56
+            )
         }
         val title = TextView(context).apply {
             textSize = 18f
@@ -123,7 +128,7 @@ class TransferProgressModalController(
         val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                context.dpToDimensionPixelSize(8)
+                context.dpToDimensionPixelSize(12)
             ).apply {
                 topMargin = context.dpToDimensionPixelSize(16)
                 bottomMargin = context.dpToDimensionPixelSize(12)
@@ -226,6 +231,7 @@ class TransferProgressModalController(
             setContentView(container)
             setCancelable(false)
             window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            FrostedGlassHelper.applyWindowBlur(window)
             window?.setLayout(
                 (context.resources.displayMetrics.widthPixels * 0.90f).toInt(),
                 ViewGroup.LayoutParams.WRAP_CONTENT

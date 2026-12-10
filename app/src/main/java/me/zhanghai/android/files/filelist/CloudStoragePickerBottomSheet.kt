@@ -18,6 +18,7 @@ import com.google.android.material.divider.MaterialDivider
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.provider.cloud.client.CloudQuotaCache
 import me.zhanghai.android.files.storage.CloudServer
+import me.zhanghai.android.files.util.FrostedGlassHelper
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
 import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.util.getResourceIdByAttr
@@ -35,6 +36,12 @@ object CloudStoragePickerBottomSheet {
             val padH = context.dpToDimensionPixelSize(20)
             val padV = context.dpToDimensionPixelSize(16)
             setPadding(padH, padV, padH, padV)
+            background = FrostedGlassHelper.createFrostedGlassDrawable(
+                context,
+                cornerRadiusDp = 28f,
+                fillAlpha = 195,
+                strokeAlpha = 56
+            )
         }
 
         val titleView = TextView(context).apply {
@@ -140,6 +147,7 @@ object CloudStoragePickerBottomSheet {
         container.addView(addButton)
 
         dialog.setContentView(container)
+        FrostedGlassHelper.applyBottomSheetBlur(dialog)
         dialog.show()
     }
 }
