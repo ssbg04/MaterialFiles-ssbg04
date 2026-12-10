@@ -151,6 +151,12 @@ object Settings {
     val OPEN_TABS: SettingLiveData<List<TabItem>> =
         ParcelValueSettingLiveData(R.string.pref_key_open_tabs, emptyList())
 
+    val LOCAL_SHARE_RELAY_URL: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_local_share_relay_url,
+            R.string.pref_default_value_local_share_relay_url
+        )
+
     val ROOT_STRATEGY: SettingLiveData<RootStrategy> =
         EnumSettingLiveData(
             R.string.pref_key_root_strategy, R.string.pref_default_value_root_strategy,

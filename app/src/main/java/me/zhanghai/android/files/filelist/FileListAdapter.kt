@@ -37,6 +37,7 @@ import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.provider.cloud.isCloudPath
 import me.zhanghai.android.files.provider.common.isEncrypted
+import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
 import me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
@@ -386,10 +387,10 @@ class FileListAdapter(
         }
         itemView.setTag(R.id.a11y_action_share_tag, shareActionId)
         val isArchivePath = path.isArchivePath
-        val isCloudPath = path.isCloudPath
+        val supportsLinkShare = path.isCloudPath || path.isLinuxPath
         menu.setGroupDividerEnabledCompat(true)
-        menu.findItem(R.id.action_copy_link).isVisible = isCloudPath
-        menu.findItem(R.id.action_manage_access).isVisible = isCloudPath
+        menu.findItem(R.id.action_copy_link).isVisible = supportsLinkShare
+        menu.findItem(R.id.action_manage_access).isVisible = supportsLinkShare
         menu.findItem(R.id.action_copy)
             .setTitle(if (isArchivePath) R.string.file_item_action_extract else R.string.copy)
         menu.findItem(R.id.action_delete).isVisible = !isReadOnly

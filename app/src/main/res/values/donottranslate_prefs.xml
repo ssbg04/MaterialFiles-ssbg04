@@ -41,6 +41,8 @@
     <string name="pref_key_dynamic_color">key_dynamic_color</string>
     <bool name="pref_default_value_dynamic_color">true</bool>
     <string name="pref_key_open_tabs">key_open_tabs</string>
+    <string name="pref_key_local_share_relay_url">key_local_share_relay_url</string>
+    <string name="pref_default_value_local_share_relay_url">https://filetalino.ssbg.cc.cd</string>
     <string name="pref_key_night_mode">key_night_mode</string>
     <string name="pref_default_value_night_mode">0</string>
     <string-array name="pref_entry_values_night_mode">

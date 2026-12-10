@@ -59,6 +59,9 @@ import android.widget.LinearLayout
 import me.zhanghai.android.files.filejob.FileJobProgressBus
 import me.zhanghai.android.files.filejob.TransferProgressModalController
 import eightbitlab.com.blurview.BlurView
+import me.zhanghai.android.files.localshare.LocalShareManageSheet
+import me.zhanghai.android.files.localshare.LocalShareManager
+import me.zhanghai.android.files.localshare.LocalShareService
 import me.zhanghai.android.files.provider.cloud.client.Client as CloudClient
 import me.zhanghai.android.files.provider.cloud.client.CloudSharingManager
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
@@ -1742,6 +1745,19 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun copyCloudLink(file: FileItem) {
+        if (file.path.isLinuxPath) {
+            val link = LocalShareManager.getOrCreateDefaultLink(file.path.toFile())
+            LocalShareService.sync(requireContext())
+            val url = if (link.publicRelayEnabled) {
+                LocalShareService.getPublicShareUrl(link.token)
+                    ?: LocalShareService.getLanShareUrl(link.token)
+            } else {
+                LocalShareService.getLanShareUrl(link.token)
+            }
+            clipboardManager.copyText(url, requireContext())
+            showToast(R.string.cloud_link_copied)
+            return
+        }
         val cloudPath = file.path as? CloudClient.Path ?: return
         showToast(R.string.cloud_link_copying)
         viewLifecycleOwner.lifecycleScope.launch {
@@ -1764,6 +1780,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun manageCloudAccess(file: FileItem) {
+        if (file.path.isLinuxPath) {
+            LocalShareManageSheet.show(requireContext(), file)
+            return
+        }
         CloudManageAccessBottomSheet.show(
             context = requireContext(),
             scope = viewLifecycleOwner.lifecycleScope,

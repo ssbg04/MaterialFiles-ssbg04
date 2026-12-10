@@ -420,6 +420,11 @@
         </service>
 
         <service
+            android:name="me.zhanghai.android.files.localshare.LocalShareService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
             android:name="me.zhanghai.android.files.provider.cloud.client.OAuthLoopbackService"
             android:foregroundServiceType="specialUse">
             <property

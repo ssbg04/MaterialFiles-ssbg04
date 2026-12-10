@@ -105,4 +105,26 @@
     <string name="ftp_lan_credentials_title">FTP Login (%1$s)</string>
     <string name="ftp_lan_username_hint">Username (blank for anonymous)</string>
     <string name="ftp_lan_password_hint">Password</string>
+
+    <!-- Local & Cloudflare Worker Link Sharing -->
+    <string name="local_share_notification_channel">Local Link Sharing</string>
+    <string name="local_share_notification_title">Local link sharing active</string>
+    <string name="local_share_notification_text">%1$d active link(s) on port %2$d</string>
+    <string name="local_share_role_label">Role</string>
+    <string name="local_share_role_viewer">Viewer</string>
+    <string name="local_share_role_commenter">Commenter</string>
+    <string name="local_share_role_editor">Editor</string>
+    <string name="local_share_access_anyone">Anyone with the link</string>
+    <string name="local_share_access_restricted">Restricted (PIN required)</string>
+    <string name="local_share_pin_format">PIN: %1$s</string>
+    <string name="local_share_expiry_label">Expiration</string>
+    <string name="local_share_expiry_15m">15 min</string>
+    <string name="local_share_expiry_1h">1 hour</string>
+    <string name="local_share_expiry_24h">24 hours</string>
+    <string name="local_share_expiry_7d">7 days</string>
+    <string name="local_share_expiry_never">Never</string>
+    <string name="local_share_relay_toggle">Enable outside network (Cloudflare Worker)</string>
+    <string name="local_share_relay_url_hint">Worker URL (https://….workers.dev)</string>
+    <string name="local_share_revoke">Revoke link</string>
+    <string name="local_share_revoked_toast">Share link revoked</string>
 </resources>
