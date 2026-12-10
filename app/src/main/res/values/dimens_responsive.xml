@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  ~ Responsive corner radii (phone compact defaults — clean, not overly rounded).
+  -->
+
+<resources>
+    <dimen name="corner_small">10dp</dimen>
+    <dimen name="corner_row_outer">14dp</dimen>
+    <dimen name="corner_row_inner">6dp</dimen>
+    <dimen name="corner_medium">16dp</dimen>
+    <dimen name="corner_large">18dp</dimen>
+    <dimen name="corner_dock">20dp</dimen>
+</resources>

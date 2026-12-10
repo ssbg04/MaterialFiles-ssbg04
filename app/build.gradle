@@ -137,6 +137,7 @@ dependencies {
         exclude group: 'org.ogce', module: 'xpp3'
     }
     implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+    implementation 'com.github.Dimezis:BlurView:version-2.0.5'
     implementation 'com.github.topjohnwu.libsu:service:5.2.2'
 }
 

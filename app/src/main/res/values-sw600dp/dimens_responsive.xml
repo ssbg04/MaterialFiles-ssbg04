@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 Material Files Fork
+  ~ Responsive corner radii (tablet/foldable sw600dp+ scale).
+  -->
+
+<resources>
+    <dimen name="corner_small">12dp</dimen>
+    <dimen name="corner_row_outer">16dp</dimen>
+    <dimen name="corner_row_inner">8dp</dimen>
+    <dimen name="corner_medium">18dp</dimen>
+    <dimen name="corner_large">22dp</dimen>
+    <dimen name="corner_dock">22dp</dimen>
+</resources>

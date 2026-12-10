@@ -58,6 +58,7 @@ import com.google.android.material.button.MaterialButton
 import android.widget.LinearLayout
 import me.zhanghai.android.files.filejob.FileJobProgressBus
 import me.zhanghai.android.files.filejob.TransferProgressModalController
+import eightbitlab.com.blurview.BlurView
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
 import me.zhanghai.android.files.util.FrostedGlassHelper
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
@@ -328,28 +329,46 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.recyclerView.setOnApplyWindowInsetsListener(
             ScrollingViewOnApplyWindowInsetsListener(binding.recyclerView, fastScroller)
         )
+        val bottomNavBlurView = binding.root.findViewById<BlurView>(R.id.bottomNavBlurView)
         binding.bottomNavigationView?.let { bottomNav ->
-            bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
-                requireContext(),
-                cornerRadiusDp = 28f,
-                fillAlpha = 185,
-                strokeAlpha = 56
-            )
-            bottomNav.clipToOutline = true
+            val dockContainer: View = bottomNavBlurView ?: bottomNav
+            if (bottomNavBlurView != null) {
+                FrostedGlassHelper.setupOneUiBlur(
+                    blurView = bottomNavBlurView,
+                    blurRoot = binding.persistentBarLayout,
+                    cornerRadiusPx = resources.getDimension(R.dimen.corner_dock),
+                    blurRadius = 22f,
+                    overlayAlpha = 165
+                )
+            } else {
+                bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
+                    requireContext(),
+                    cornerRadiusDp = -1f,
+                    fillAlpha = 200,
+                    strokeAlpha = 20
+                )
+                bottomNav.clipToOutline = true
+            }
             val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
-            val fabGap = requireContext().dpToDimensionPixelSize(16)
-            val defaultNavHeight = requireContext().dpToDimensionPixelSize(80)
+            val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
             var currentNavInsetBottom = 0
-            fun syncFabAndListClearance() {
-                val navHeight = bottomNav.height.takeIf { it > 0 } ?: defaultNavHeight
-                val clearance = navHeight + baseBottomMargin + currentNavInsetBottom + fabGap
+            fun syncDockAndListClearance() {
+                val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
+                val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
+                (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                    if (lp.bottomMargin != dockBottomMargin) {
+                        lp.bottomMargin = dockBottomMargin
+                        dockContainer.layoutParams = lp
+                    }
+                }
                 (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    if (lp.bottomMargin != clearance) {
-                        lp.bottomMargin = clearance
+                    val fabBottom = dockBottomMargin + ((navHeight - requireContext().dpToDimensionPixelSize(56)) / 2).coerceAtLeast(0)
+                    if (lp.bottomMargin != fabBottom) {
+                        lp.bottomMargin = fabBottom
                         binding.speedDialView.layoutParams = lp
                     }
                 }
-                val listBottomPad = clearance + requireContext().dpToDimensionPixelSize(76)
+                val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(24)
                 if (binding.recyclerView.paddingBottom != listBottomPad) {
                     binding.recyclerView.setPaddingRelative(
                         binding.recyclerView.paddingStart,
@@ -359,19 +378,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     )
                 }
             }
-            ViewCompat.setOnApplyWindowInsetsListener(bottomNav) { v, insets ->
+            ViewCompat.setOnApplyWindowInsetsListener(dockContainer) { _, insets ->
                 currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-                (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    lp.bottomMargin = baseBottomMargin + currentNavInsetBottom
-                    v.layoutParams = lp
-                }
-                syncFabAndListClearance()
+                syncDockAndListClearance()
                 insets
             }
-            bottomNav.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                syncFabAndListClearance()
+            dockContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                syncDockAndListClearance()
             }
-            syncFabAndListClearance()
+            syncDockAndListClearance()
         }
         binding.root.findViewById<View>(R.id.navigationFragment)?.let { navContainer ->
             navContainer.background = FrostedGlassHelper.createFrostedDrawerDrawable(requireContext())
@@ -663,6 +678,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         super.onCreateOptionsMenu(menu, inflater)
 
         menuBinding = MenuBinding.inflate(menu, inflater)
+        menu.setGroupDividerEnabledCompat(true)
         menuBinding.viewSortItem.subMenu!!.setGroupDividerEnabledCompat(true)
         setUpSearchView()
     }

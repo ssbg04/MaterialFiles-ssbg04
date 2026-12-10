@@ -25,6 +25,7 @@ import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compat.foregroundCompat
+import me.zhanghai.android.files.compat.getDrawableCompat
 import me.zhanghai.android.files.compat.obtainStyledAttributesCompat
 import me.zhanghai.android.files.compat.setTextAppearanceCompat
 import me.zhanghai.android.files.compat.use
@@ -70,15 +71,7 @@ class NavigationListAdapter(
             itemShapeAppearance, itemShapeAppearanceOverlay, itemShapeFillColor,
             itemShapeInsetStart, itemShapeInsetEnd, itemShapeInsetTop, itemShapeInsetBottom, context
         )
-        val controlHighlightColor = context.getColorStateListByAttr(
-            androidx.appcompat.R.attr.colorControlHighlight
-        )
-        val itemForegroundMaskFillColor = ColorStateList.valueOf(Color.WHITE)
-        val itemForegroundMask = createItemShapeDrawable(
-            itemShapeAppearance, itemShapeAppearanceOverlay, itemForegroundMaskFillColor,
-            itemShapeInsetStart, itemShapeInsetEnd, itemShapeInsetTop, itemShapeInsetBottom, context
-        )
-        val itemForeground = RippleDrawable(controlHighlightColor, null, itemForegroundMask)
+        val itemForeground = context.getDrawableCompat(R.drawable.soft_solid_press_selector)
         context.obtainStyledAttributesCompat(
             null, R.styleable.NavigationViewExtra,
             com.google.android.material.R.attr.navigationViewStyle, 0
