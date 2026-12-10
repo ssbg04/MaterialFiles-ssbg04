@@ -14,6 +14,12 @@
         <item
             android:id="@+id/action_share"
             android:title="@string/share" />
+        <item
+            android:id="@+id/action_copy_link"
+            android:title="@string/cloud_action_copy_link" />
+        <item
+            android:id="@+id/action_manage_access"
+            android:title="@string/cloud_action_manage_access" />
     </group>
 
     <group android:id="@+id/group_edit">

@@ -114,11 +114,18 @@ class FtpServerService : Service() {
             mainExecutorCompat.execute { onStartError(e) }
             return
         }
+        FtpLanDiscovery.registerService(
+            this,
+            port = port,
+            anonymous = Settings.FTP_SERVER_ANONYMOUS_LOGIN.valueCompat,
+            username = username
+        )
         postState(State.RUNNING)
     }
 
     @WorkerThread
     private fun doStop() {
+        FtpLanDiscovery.unregisterService(this)
         val server = server ?: return
         server.stop()
         this.server = null

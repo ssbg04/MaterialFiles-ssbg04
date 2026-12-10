@@ -7,6 +7,8 @@
 <resources>
     <color name="frosted_surface">#CC171C26</color>
     <color name="frosted_surface_elevated">#E01F2633</color>
+    <color name="frosted_popup_top">#F5242B38</color>
+    <color name="frosted_popup_bottom">#F01A202B</color>
     <color name="frosted_border">#33FFFFFF</color>
     <color name="frosted_pill_fill">#CC222A38</color>
     <color name="frosted_backdrop_scrim">#66000000</color>

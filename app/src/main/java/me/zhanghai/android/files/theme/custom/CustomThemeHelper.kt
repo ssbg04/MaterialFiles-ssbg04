@@ -22,6 +22,7 @@ import me.zhanghai.android.files.util.valueCompat
 
 object CustomThemeHelper {
     private val activityBaseThemes = mutableMapOf<Activity, Int>()
+    private val activityAccentColors = mutableMapOf<Activity, ThemeColor>()
 
     fun initialize(application: Application) {
         application.registerActivityLifecycleCallbacks(object : SimpleActivityLifecycleCallbacks {
@@ -33,6 +34,7 @@ object CustomThemeHelper {
 
             override fun onActivityDestroyed(activity: Activity) {
                 activityBaseThemes.remove(activity)
+                activityAccentColors.remove(activity)
             }
         })
     }
@@ -40,22 +42,24 @@ object CustomThemeHelper {
     fun apply(activity: Activity) {
         val baseThemeRes = activity.themeResIdCompat
         activityBaseThemes[activity] = baseThemeRes
+        activityAccentColors[activity] = Settings.THEME_COLOR.valueCompat
         val customThemeRes = getCustomThemeRes(baseThemeRes, activity)
         activity.setThemeCompat(customThemeRes)
         DynamicColorHelper.applyIfEnabled(activity)
     }
 
     fun sync() {
+        val currentAccent = Settings.THEME_COLOR.valueCompat
         for ((activity, baseThemeRes) in activityBaseThemes) {
             val currentThemeRes = activity.themeResIdCompat
             val customThemeRes = getCustomThemeRes(baseThemeRes, activity)
-            if (currentThemeRes != customThemeRes) {
-                // Ignore ".Black" theme changes when not in night mode.
-                if (!NightModeHelper.isInNightMode(activity as AppCompatActivity)
+            val accentChanged = activityAccentColors[activity] != currentAccent
+            if (currentThemeRes != customThemeRes || accentChanged) {
+                if (!accentChanged && !NightModeHelper.isInNightMode(activity as AppCompatActivity)
                     && isBlackThemeChange(currentThemeRes, customThemeRes, activity)) {
                     continue
                 }
-                if (activity is OnThemeChangedListener) {
+                if (!accentChanged && activity is OnThemeChangedListener) {
                     (activity as OnThemeChangedListener).onThemeChanged(customThemeRes)
                 } else {
                     activity.recreateCompat()

@@ -15,11 +15,11 @@
             android:key="@string/pref_key_locale"
             android:title="@string/settings_locale_title" />
 
-        <SwitchPreferenceCompat
-            android:key="@string/pref_key_dynamic_color"
-            android:title="@string/settings_dynamic_color_title"
-            android:summary="@string/settings_dynamic_color_summary"
-            android:defaultValue="@bool/pref_default_value_dynamic_color" />
+        <me.zhanghai.android.files.theme.custom.ThemeColorPreference
+            android:key="@string/pref_key_theme_color"
+            android:title="@string/settings_accent_color_title"
+            android:defaultValue="@string/pref_default_value_theme_color"
+            android:summary="@string/settings_theme_color_summary" />
 
         <rikka.preference.SimpleMenuPreference
             android:key="@string/pref_key_night_mode"

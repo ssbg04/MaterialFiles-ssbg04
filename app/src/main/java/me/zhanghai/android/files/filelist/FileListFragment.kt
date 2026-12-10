@@ -59,6 +59,8 @@ import android.widget.LinearLayout
 import me.zhanghai.android.files.filejob.FileJobProgressBus
 import me.zhanghai.android.files.filejob.TransferProgressModalController
 import eightbitlab.com.blurview.BlurView
+import me.zhanghai.android.files.provider.cloud.client.Client as CloudClient
+import me.zhanghai.android.files.provider.cloud.client.CloudSharingManager
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
 import me.zhanghai.android.files.util.FrostedGlassHelper
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
@@ -367,12 +369,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     }
                 }
                 (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                    // SpeedDialView parent already applies fitsSystemWindows bottom inset and
+                    // SpeedDialView has 16dp internal shadow padding around its 56dp main FAB.
+                    val fabInternalPad = requireContext().dpToDimensionPixelSize(16)
+                    val fabSize = requireContext().dpToDimensionPixelSize(56)
                     val fabBottom = if (isBottomBarActive) {
-                        val barHeight = binding.bottomBarLayout.height.takeIf { it > 0 }
-                            ?: requireContext().dpToDimensionPixelSize(56)
-                        barHeight + currentNavInsetBottom + requireContext().dpToDimensionPixelSize(16)
+                        0
                     } else {
-                        dockBottomMargin + ((navHeight - requireContext().dpToDimensionPixelSize(56)) / 2).coerceAtLeast(0)
+                        (baseBottomMargin + ((navHeight - fabSize) / 2) - fabInternalPad)
+                            .coerceAtLeast(0)
                     }
                     if (lp.bottomMargin != fabBottom) {
                         lp.bottomMargin = fabBottom
@@ -1734,6 +1739,36 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override fun shareFile(file: FileItem) {
         shareFile(file.path, file.mimeType)
+    }
+
+    override fun copyCloudLink(file: FileItem) {
+        val cloudPath = file.path as? CloudClient.Path ?: return
+        showToast(R.string.cloud_link_copying)
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val link = withContext(Dispatchers.IO) {
+                    CloudSharingManager.getOrCreateShareLink(cloudPath)
+                }
+                if (isAdded) {
+                    clipboardManager.copyText(link, requireContext())
+                    showToast(R.string.cloud_link_copied)
+                }
+            } catch (e: Exception) {
+                if (isAdded) {
+                    showToast(
+                        getString(R.string.cloud_link_failed, e.localizedMessage ?: e.toString())
+                    )
+                }
+            }
+        }
+    }
+
+    override fun manageCloudAccess(file: FileItem) {
+        CloudManageAccessBottomSheet.show(
+            context = requireContext(),
+            scope = viewLifecycleOwner.lifecycleScope,
+            file = file
+        )
     }
 
     private fun shareFile(path: Path, mimeType: MimeType) {

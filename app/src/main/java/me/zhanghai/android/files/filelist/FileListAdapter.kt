@@ -35,6 +35,7 @@ import me.zhanghai.android.files.file.formatShort
 import me.zhanghai.android.files.file.iconRes
 import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.provider.archive.isArchivePath
+import me.zhanghai.android.files.provider.cloud.isCloudPath
 import me.zhanghai.android.files.provider.common.isEncrypted
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
@@ -385,7 +386,10 @@ class FileListAdapter(
         }
         itemView.setTag(R.id.a11y_action_share_tag, shareActionId)
         val isArchivePath = path.isArchivePath
+        val isCloudPath = path.isCloudPath
         menu.setGroupDividerEnabledCompat(true)
+        menu.findItem(R.id.action_copy_link).isVisible = isCloudPath
+        menu.findItem(R.id.action_manage_access).isVisible = isCloudPath
         menu.findItem(R.id.action_copy)
             .setTitle(if (isArchivePath) R.string.file_item_action_extract else R.string.copy)
         menu.findItem(R.id.action_delete).isVisible = !isReadOnly
@@ -425,6 +429,14 @@ class FileListAdapter(
                 }
                 R.id.action_share -> {
                     listener.shareFile(file)
+                    true
+                }
+                R.id.action_copy_link -> {
+                    listener.copyCloudLink(file)
+                    true
+                }
+                R.id.action_manage_access -> {
+                    listener.manageCloudAccess(file)
                     true
                 }
                 R.id.action_copy_path -> {
@@ -541,6 +553,8 @@ class FileListAdapter(
         fun extractFile(file: FileItem)
         fun showCreateArchiveDialog(file: FileItem)
         fun shareFile(file: FileItem)
+        fun copyCloudLink(file: FileItem)
+        fun manageCloudAccess(file: FileItem)
         fun copyPath(file: FileItem)
         fun addBookmark(file: FileItem)
         fun createShortcut(file: FileItem)

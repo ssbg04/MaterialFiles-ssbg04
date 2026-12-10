@@ -72,4 +72,37 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+
+    <!-- Cloud storage Copy Link & Manage Access -->
+    <string name="cloud_action_copy_link">Copy link</string>
+    <string name="cloud_action_manage_access">Manage access</string>
+    <string name="cloud_link_copying">Getting share link…</string>
+    <string name="cloud_link_copied">Link copied to clipboard</string>
+    <string name="cloud_link_failed">Could not get link: %1$s</string>
+    <string name="cloud_access_title">Manage access</string>
+    <string name="cloud_access_loading">Loading access settings…</string>
+    <string name="cloud_access_general_label">General access</string>
+    <string name="cloud_access_restricted">Restricted</string>
+    <string name="cloud_access_anyone_view">Anyone with link (Viewer)</string>
+    <string name="cloud_access_anyone_edit">Anyone with link (Editor)</string>
+    <string name="cloud_access_people_label">People &amp; active links</string>
+    <string name="cloud_access_people_empty">Only you have access</string>
+    <string name="cloud_access_revoke">Remove</string>
+    <string name="cloud_access_invite_hint">Add person by email</string>
+    <string name="cloud_access_invite_button">Share</string>
+    <string name="cloud_access_updated">Access updated</string>
+    <string name="cloud_access_failed">Access update failed: %1$s</string>
+
+    <!-- Accent Color & LAN FTP File Sharing -->
+    <string name="settings_accent_color_title">Accent color</string>
+    <string name="ftp_lan_nearby_title">Nearby devices (LAN)</string>
+    <string name="ftp_lan_scanning">Scanning Wi-Fi for nearby devices…</string>
+    <string name="ftp_lan_found_count">%1$d nearby device(s) found</string>
+    <string name="ftp_lan_connect">Connect</string>
+    <string name="ftp_lan_connect_ip">Connect via LAN IP</string>
+    <string name="ftp_lan_connect_ip_hint">IP address or IP:port (e.g. 192.168.1.5:2121)</string>
+    <string name="ftp_lan_invalid_address">Enter a valid LAN IP address</string>
+    <string name="ftp_lan_credentials_title">FTP Login (%1$s)</string>
+    <string name="ftp_lan_username_hint">Username (blank for anonymous)</string>
+    <string name="ftp_lan_password_hint">Password</string>
 </resources>
