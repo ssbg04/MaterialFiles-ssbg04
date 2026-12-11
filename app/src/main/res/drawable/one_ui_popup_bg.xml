@@ -2,15 +2,12 @@
 
 <!--
   ~ Copyright (c) 2026 Material Files Fork
-  ~ Rich frosted glass popup menu surface with subtle sheen and crisp glass rim.
+  ~ Accent-reactive Android 17 frosted glass popup menu surface with crisp 1dp inner glass rim.
   -->
 
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <gradient
-        android:angle="270"
-        android:startColor="@color/frosted_popup_top"
-        android:endColor="@color/frosted_popup_bottom" />
+    <solid android:color="?attr/colorSurfaceContainerHigh" />
     <stroke
         android:width="1dp"
         android:color="@color/frosted_border" />

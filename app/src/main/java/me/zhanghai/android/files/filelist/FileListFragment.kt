@@ -345,8 +345,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     blurView = bottomNavBlurView,
                     blurRoot = binding.persistentBarLayout,
                     cornerRadiusPx = resources.getDimension(R.dimen.corner_dock),
-                    blurRadius = 22f,
-                    overlayAlpha = 165
+                    blurRadius = 26f
                 )
             } else {
                 bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(

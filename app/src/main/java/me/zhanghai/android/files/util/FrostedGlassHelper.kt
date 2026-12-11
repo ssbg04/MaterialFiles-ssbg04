@@ -5,6 +5,7 @@
 package me.zhanghai.android.files.util
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Outline
 import android.graphics.RenderEffect
@@ -25,10 +26,23 @@ import eightbitlab.com.blurview.RenderScriptBlur
 import me.zhanghai.android.files.R
 
 /**
- * One UI-style smooth Blur & responsive M3 Expressive surface helpers.
+ * Android 17 Frosted Glass / Material 3 Expressive surface utilities:
+ * - High-contrast light/dark tinting blended with the user's active accent color
+ * - Crisp 1dp translucent inner glass border (0x33FFFFFF dark / 0x66FFFFFF light)
+ * - Native API 31+ window blur (80px) + live BlurView (26dp) behind floating chrome
  */
 object FrostedGlassHelper {
-    fun applySoftBlur(view: View?, radiusPx: Float = 26f) {
+    private fun isDarkMode(context: Context): Boolean =
+        (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
+    fun glassBorderColor(context: Context): Int =
+        if (isDarkMode(context)) 0x33FFFFFF else 0x66FFFFFF
+
+    fun recessedTrackColor(context: Context): Int =
+        if (isDarkMode(context)) 0xFF141820.toInt() else 0xFFF1F5F9.toInt()
+
+    fun applySoftBlur(view: View?, radiusPx: Float = 28f) {
         if (view == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             return
         }
@@ -52,20 +66,33 @@ object FrostedGlassHelper {
         blurView: BlurView,
         blurRoot: ViewGroup,
         cornerRadiusPx: Float,
-        blurRadius: Float = 22f,
-        overlayAlpha: Int = 165
+        blurRadius: Float = 26f,
+        overlayAlpha: Int = -1
     ) {
         val context = blurView.context
-        val tintColor = getOneUiBlurTintColor(context, overlayAlpha)
+        val resolvedAlpha = if (overlayAlpha >= 0) {
+            overlayAlpha
+        } else if (isDarkMode(context)) {
+            0xCC
+        } else {
+            0xB8
+        }
+        val tintColor = getOneUiBlurTintColor(context, resolvedAlpha)
         blurView.outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
                 outline.setRoundRect(0, 0, view.width, view.height, cornerRadiusPx)
             }
         }
         blurView.clipToOutline = true
+        blurView.foreground = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = cornerRadiusPx
+            setColor(Color.TRANSPARENT)
+            setStroke(context.dpToDimensionPixelSize(1).coerceAtLeast(1), glassBorderColor(context))
+        }
         if (MotionHelper.isReducedMotionEnabled(context)) {
             blurView.setBlurEnabled(false)
-            blurView.setBackgroundColor(ColorUtils.setAlphaComponent(tintColor, 235))
+            blurView.setBackgroundColor(ColorUtils.setAlphaComponent(tintColor, 240))
             return
         }
         val algorithm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -80,25 +107,29 @@ object FrostedGlassHelper {
             .setOverlayColor(tintColor)
     }
 
-    fun getOneUiBlurTintColor(context: Context, alpha: Int = 165): Int {
+    fun getOneUiBlurTintColor(context: Context, alpha: Int = -1): Int {
+        val dark = isDarkMode(context)
+        val defaultAlpha = if (dark) 0xCC else 0xB8
+        val resolvedAlpha = (if (alpha >= 0) alpha else defaultAlpha).coerceIn(0, 255)
+        val fallbackBase = if (dark) 0xFF1E2430.toInt() else 0xFFCBD5E1.toInt()
         val baseSurface = MaterialColors.getColor(
             context,
             com.google.android.material.R.attr.colorSurfaceContainerHigh,
-            Color.parseColor("#1D212B")
+            fallbackBase
         )
         val accentTint = MaterialColors.getColor(
             context,
             com.google.android.material.R.attr.colorPrimaryContainer,
             baseSurface
         )
-        val blended = ColorUtils.blendARGB(baseSurface, accentTint, 0.16f)
-        return ColorUtils.setAlphaComponent(blended, alpha.coerceIn(0, 255))
+        val blended = ColorUtils.blendARGB(baseSurface, accentTint, 0.24f)
+        return ColorUtils.setAlphaComponent(blended, resolvedAlpha)
     }
 
     fun applyWindowBlur(
         window: Window?,
-        backgroundBlurRadiusPx: Int = 64,
-        blurBehindRadiusPx: Int = 36
+        backgroundBlurRadiusPx: Int = 80,
+        blurBehindRadiusPx: Int = 40
     ) {
         if (window == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             return
@@ -123,16 +154,15 @@ object FrostedGlassHelper {
     fun createFrostedGlassDrawable(
         context: Context,
         cornerRadiusDp: Float = -1f,
-        fillAlpha: Int = 205,
-        strokeAlpha: Int = 20
+        fillAlpha: Int = -1,
+        strokeAlpha: Int = -1
     ): GradientDrawable {
         val fill = getOneUiBlurTintColor(context, fillAlpha)
-        val onSurface = MaterialColors.getColor(
-            context,
-            com.google.android.material.R.attr.colorOnSurface,
-            Color.WHITE
-        )
-        val stroke = ColorUtils.setAlphaComponent(onSurface, strokeAlpha.coerceIn(0, 255))
+        val borderColor = if (strokeAlpha >= 0) {
+            ColorUtils.setAlphaComponent(Color.WHITE, strokeAlpha.coerceIn(0, 255))
+        } else {
+            glassBorderColor(context)
+        }
         val radiusPx = if (cornerRadiusDp >= 0f) {
             context.dpToDimension(cornerRadiusDp)
         } else {
@@ -142,9 +172,7 @@ object FrostedGlassHelper {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = radiusPx
             setColor(fill)
-            if (strokeAlpha > 0) {
-                setStroke(context.dpToDimensionPixelSize(1).coerceAtLeast(1), stroke)
-            }
+            setStroke(context.dpToDimensionPixelSize(1).coerceAtLeast(1), borderColor)
         }
     }
 
@@ -153,8 +181,7 @@ object FrostedGlassHelper {
         return createFrostedGlassDrawable(
             context = context,
             cornerRadiusDp = 0f,
-            fillAlpha = 212,
-            strokeAlpha = 18
+            fillAlpha = if (isDarkMode(context)) 0xD4 else 0xC4
         ).apply {
             cornerRadii = floatArrayOf(
                 0f, 0f,

@@ -6,23 +6,85 @@ package me.zhanghai.android.files.filejob
 
 import android.app.Dialog
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.drawable.ColorDrawable
 import android.text.format.Formatter
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.util.FrostedGlassHelper
+import me.zhanghai.android.files.util.dpToDimension
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
 import me.zhanghai.android.files.util.getColorByAttr
 
 /**
- * Frosted-glass in-app progress modal for active copy/move/transfer jobs with Hide & Cancel actions.
+ * Android 17 Frosted Glass segmented-pill progress indicator: active accent fill, gap + thin
+ * vertical bar handle, and recessed dark/light inactive track.
+ */
+private class SegmentedPillProgressView(context: Context) : View(context) {
+    private val activePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val inactivePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val rect = RectF()
+    private val cornerRadius = context.dpToDimension(10f)
+    private val gapPx = context.dpToDimension(6f)
+    private val handleWidth = context.dpToDimension(3f)
+
+    var progressFraction: Float = 0f
+        set(value) {
+            field = value.coerceIn(0f, 1f)
+            invalidate()
+        }
+
+    init {
+        activePaint.color = MaterialColors.getColor(
+            context,
+            androidx.appcompat.R.attr.colorPrimary,
+            0xFFB4C5E4.toInt()
+        )
+        inactivePaint.color = FrostedGlassHelper.recessedTrackColor(context)
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+
+        val handleX = (w * progressFraction).coerceIn(handleWidth / 2f, w - handleWidth / 2f)
+        val activeRight = (handleX - gapPx / 2f - handleWidth / 2f).coerceAtLeast(0f)
+        val inactiveLeft = (handleX + gapPx / 2f + handleWidth / 2f).coerceAtMost(w)
+
+        if (activeRight > 2f) {
+            rect.set(0f, 0f, activeRight, h)
+            canvas.drawRoundRect(rect, cornerRadius, cornerRadius, activePaint)
+        }
+
+        // Thin vertical handle bar
+        val handleInsetY = h * 0.12f
+        rect.set(
+            handleX - handleWidth / 2f,
+            handleInsetY,
+            handleX + handleWidth / 2f,
+            h - handleInsetY
+        )
+        canvas.drawRoundRect(rect, handleWidth, handleWidth, activePaint)
+
+        if (w - inactiveLeft > 2f) {
+            rect.set(inactiveLeft, 0f, w, h)
+            canvas.drawRoundRect(rect, cornerRadius, cornerRadius, inactivePaint)
+        }
+    }
+}
+
+/**
+ * Android 17 Frosted Glass in-app progress modal for active copy/move/transfer jobs with Hide & Cancel.
  */
 class TransferProgressModalController(
     private val context: Context,
@@ -30,12 +92,10 @@ class TransferProgressModalController(
 ) {
     private var dialog: Dialog? = null
     private var titleText: TextView? = null
-    private var progressBar: ProgressBar? = null
+    private var progressView: SegmentedPillProgressView? = null
     private var filesText: TextView? = null
     private var speedEtaText: TextView? = null
     private var bytesText: TextView? = null
-    private var hideButton: MaterialButton? = null
-    private var cancelButton: MaterialButton? = null
     private var currentJobId: Int = -1
 
     fun render(states: List<TransferProgressState>) {
@@ -47,27 +107,22 @@ class TransferProgressModalController(
         currentJobId = visibleJob.jobId
         val activeDialog = dialog ?: createDialog().also { dialog = it }
         if (!activeDialog.isShowing) {
-            FrostedGlassHelper.applySoftBlur(backdropViewProvider())
+            FrostedGlassHelper.applySoftBlur(backdropViewProvider(), 28f)
             activeDialog.show()
         }
         titleText?.text = visibleJob.title
-        progressBar?.apply {
-            isIndeterminate = visibleJob.indeterminate
-            if (!visibleJob.indeterminate) {
-                max = 1000
-                progress = if (visibleJob.totalBytes > 0L) {
-                    ((visibleJob.transferredBytes * 1000L) / visibleJob.totalBytes)
-                        .toInt()
-                        .coerceIn(0, 1000)
-                } else if (visibleJob.totalFiles > 0) {
-                    ((visibleJob.completedFiles * 1000) / visibleJob.totalFiles)
-                        .coerceIn(0, 1000)
-                } else {
-                    0
-                }
-            }
+        val fraction = when {
+            visibleJob.indeterminate -> 0.25f
+            visibleJob.totalBytes > 0L ->
+                (visibleJob.transferredBytes.toFloat() / visibleJob.totalBytes.toFloat()).coerceIn(0f, 1f)
+            visibleJob.totalFiles > 0 ->
+                (visibleJob.completedFiles.toFloat() / visibleJob.totalFiles.toFloat()).coerceIn(0f, 1f)
+            else -> 0f
         }
-        val currentFileNum = (visibleJob.completedFiles + 1).coerceAtMost(visibleJob.totalFiles.coerceAtLeast(1))
+        progressView?.progressFraction = fraction
+
+        val currentFileNum = (visibleJob.completedFiles + 1)
+            .coerceAtMost(visibleJob.totalFiles.coerceAtLeast(1))
         filesText?.text = context.getString(
             R.string.transfer_modal_files_format,
             currentFileNum,
@@ -108,32 +163,27 @@ class TransferProgressModalController(
     }
 
     private fun createDialog(): Dialog {
-        val pad = context.dpToDimensionPixelSize(24)
+        val pad = context.dpToDimensionPixelSize(22)
         val container = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
-            background = FrostedGlassHelper.createFrostedGlassDrawable(
-                context,
-                cornerRadiusDp = 28f,
-                fillAlpha = 185,
-                strokeAlpha = 56
-            )
+            background = FrostedGlassHelper.createFrostedGlassDrawable(context)
         }
         val title = TextView(context).apply {
-            textSize = 18f
+            textSize = 17f
             setTextColor(context.getColorByAttr(android.R.attr.textColorPrimary))
         }.also { titleText = it }
         container.addView(title)
 
-        val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
+        val progress = SegmentedPillProgressView(context).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                context.dpToDimensionPixelSize(12)
+                context.dpToDimensionPixelSize(24)
             ).apply {
                 topMargin = context.dpToDimensionPixelSize(16)
-                bottomMargin = context.dpToDimensionPixelSize(12)
+                bottomMargin = context.dpToDimensionPixelSize(14)
             }
-        }.also { progressBar = it }
+        }.also { progressView = it }
         container.addView(progress)
 
         val files = TextView(context).apply {
@@ -177,7 +227,7 @@ class TransferProgressModalController(
             }
         }
         val btnHeight = context.dpToDimensionPixelSize(48)
-        val btnCorner = context.dpToDimensionPixelSize(24)
+        val btnCorner = context.resources.getDimensionPixelSize(R.dimen.corner_medium)
 
         val cancelBtn = MaterialButton(
             context,
@@ -201,7 +251,7 @@ class TransferProgressModalController(
                 }
                 dismiss()
             }
-        }.also { cancelButton = it }
+        }
 
         val hideBtn = MaterialButton(context).apply {
             text = context.getString(R.string.transfer_modal_hide)
@@ -221,7 +271,7 @@ class TransferProgressModalController(
                 }
                 dismiss()
             }
-        }.also { hideButton = it }
+        }
 
         buttonRow.addView(cancelBtn)
         buttonRow.addView(hideBtn)
@@ -231,7 +281,7 @@ class TransferProgressModalController(
             setContentView(container)
             setCancelable(false)
             window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            FrostedGlassHelper.applyWindowBlur(window)
+            FrostedGlassHelper.applyWindowBlur(window, backgroundBlurRadiusPx = 80, blurBehindRadiusPx = 40)
             window?.setLayout(
                 (context.resources.displayMetrics.widthPixels * 0.90f).toInt(),
                 ViewGroup.LayoutParams.WRAP_CONTENT

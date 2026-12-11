@@ -9,10 +9,12 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.util.Base64
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -100,7 +102,12 @@ class LocalShareService : Service() {
             .setContentText(getString(R.string.local_share_notification_text, linkCount, DEFAULT_PORT))
             .setOngoing(true)
             .build()
-        startForeground(NOTIFICATION_ID, notification)
+        val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgsType)
     }
 
     private fun startLanHttpServer() {
@@ -305,12 +312,16 @@ class LocalShareService : Service() {
         private const val MAX_BODY_BYTES = 25 * 1024 * 1024
 
         fun sync(context: Context) {
-            val active = LocalShareManager.listLinks()
-            val intent = Intent(context, LocalShareService::class.java)
-            if (active.isEmpty()) {
-                context.stopService(intent)
-            } else {
-                ContextCompat.startForegroundService(context, intent)
+            try {
+                val active = LocalShareManager.listLinks()
+                val intent = Intent(context, LocalShareService::class.java)
+                if (active.isEmpty()) {
+                    context.stopService(intent)
+                } else {
+                    ContextCompat.startForegroundService(context, intent)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
 
