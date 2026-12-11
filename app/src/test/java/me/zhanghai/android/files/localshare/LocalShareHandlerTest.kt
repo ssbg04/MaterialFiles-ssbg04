@@ -112,4 +112,51 @@ class LocalShareHandlerTest {
         assertEquals(410, resp.status)
         assertFalse(LocalShareSecurity.canPerform(LocalShareRole.VIEWER, ShareAction.COMMENT))
     }
+
+    @Test
+    fun mediaPreviewThumbnailAndVideoRangePlayback() {
+        val storeDir = tempFolder.newFolder("store3")
+        val mediaDir = tempFolder.newFolder("media")
+        File(mediaDir, "photo.jpg").writeBytes(ByteArray(128) { 1 })
+        File(mediaDir, "clip.mp4").writeBytes(ByteArray(1000) { (it % 251).toByte() })
+        val store = LocalShareStore(storeDir)
+        store.upsert(
+            LocalShareLink(
+                token = "med1234567890",
+                hostKey = "hostkey1234567890",
+                targetPath = mediaDir.absolutePath,
+                displayName = "media",
+                isDirectory = true,
+                role = LocalShareRole.VIEWER,
+                access = LocalShareAccess.ANYONE_WITH_LINK,
+                pin = "123456",
+                expiresAtMillis = 0L,
+                createdAtMillis = 1000L,
+                publicRelayEnabled = true
+            )
+        )
+        val fakeThumb = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte())
+        val handler = LocalShareRequestHandler(store) { _, _ -> fakeThumb }
+
+        val page = handler.handle(SimpleHttpRequest("GET", "/s/med1234567890", "", emptyMap(), ByteArray(0)))
+        val html = page.body.toString(Charsets.UTF_8)
+        assertEquals(200, page.status)
+        assertTrue(html.contains("/s/med1234567890/thumb?p=photo.jpg"))
+        assertTrue(html.contains("/s/med1234567890/thumb?p=clip.mp4"))
+        assertTrue(html.contains("openMedia('video'"))
+
+        val thumb = handler.handle(SimpleHttpRequest("GET", "/s/med1234567890/thumb", "p=clip.mp4", emptyMap(), ByteArray(0)))
+        assertEquals(200, thumb.status)
+        assertEquals("image/jpeg", thumb.headers["Content-Type"])
+        assertEquals(fakeThumb.size, thumb.body.size)
+
+        val rangeResp = handler.handle(
+            SimpleHttpRequest("GET", "/s/med1234567890/view", "p=clip.mp4", mapOf("range" to "bytes=0-"), ByteArray(0)),
+            maxRangeChunkBytes = 256L
+        )
+        assertEquals(206, rangeResp.status)
+        assertEquals("bytes 0-255/1000", rangeResp.headers["Content-Range"])
+        assertEquals("256", rangeResp.headers["Content-Length"])
+        assertEquals(0L..255L, rangeResp.bodyRange)
+    }
 }

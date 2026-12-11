@@ -1745,16 +1745,21 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override fun copyCloudLink(file: FileItem) {
         if (file.path.isLinuxPath) {
-            val link = LocalShareManager.getOrCreateDefaultLink(file.path.toFile())
-            LocalShareService.sync(requireContext())
-            val url = if (link.publicRelayEnabled) {
-                LocalShareService.getPublicShareUrl(link.token)
-                    ?: LocalShareService.getLanShareUrl(link.token)
-            } else {
-                LocalShareService.getLanShareUrl(link.token)
+            try {
+                val link = LocalShareManager.getOrCreateDefaultLink(file.path.toFile())
+                LocalShareService.sync(requireContext())
+                val url = if (link.publicRelayEnabled) {
+                    LocalShareService.getPublicShareUrl(link.token)
+                        ?: LocalShareService.getLanShareUrl(link.token)
+                } else {
+                    LocalShareService.getLanShareUrl(link.token)
+                }
+                clipboardManager.copyText(url, requireContext())
+                showToast(R.string.cloud_link_copied)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                showToast(getString(R.string.cloud_link_failed, e.message ?: e.javaClass.simpleName))
             }
-            clipboardManager.copyText(url, requireContext())
-            showToast(R.string.cloud_link_copied)
             return
         }
         val cloudPath = file.path as? CloudClient.Path ?: return

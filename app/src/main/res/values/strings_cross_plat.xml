@@ -126,6 +126,7 @@
     <string name="local_share_relay_toggle">Enable outside network (Cloudflare Worker)</string>
     <string name="local_share_relay_url_hint">Worker URL (https://….workers.dev)</string>
     <string name="local_share_revoke">Revoke link</string>
+    <string name="local_share_copy_lan">Copy LAN link</string>
     <string name="local_share_revoked_toast">Share link revoked</string>
     <string name="shared_links_title">Shared links</string>
     <string name="shared_links_empty">No active shared links</string>

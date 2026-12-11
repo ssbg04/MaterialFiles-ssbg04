@@ -208,7 +208,7 @@ object LocalShareManager {
             pin = LocalShareSecurity.generatePin(),
             expiresAtMillis = now + 24L * 60L * 60L * 1000L,
             createdAtMillis = now,
-            publicRelayEnabled = false
+            publicRelayEnabled = LocalShareService.getRelayBaseUrl().isNotEmpty()
         )
         store.upsert(link)
         _linksLiveData.postValue(store.listLinks())

@@ -70,7 +70,7 @@ export class ShareRelayDO extends DurableObject<Env> {
       );
     }
 
-    const hostSocket = hostSockets[0];
+    const hostSocket = hostSockets[hostSockets.length - 1];
     const requestId = crypto.randomUUID();
     const rawBody =
       request.method === "GET" || request.method === "HEAD"
@@ -80,7 +80,12 @@ export class ShareRelayDO extends DurableObject<Env> {
     const headersObj: Record<string, string> = {};
     request.headers.forEach((value, key) => {
       const lower = key.toLowerCase();
-      if (lower === "cookie" || lower === "content-type" || lower === "x-filename") {
+      if (
+        lower === "cookie" ||
+        lower === "content-type" ||
+        lower === "x-filename" ||
+        lower === "range"
+      ) {
         headersObj[lower] = value;
       }
     });
@@ -135,10 +140,27 @@ export class ShareRelayDO extends DurableObject<Env> {
   }
 
   async webSocketClose(ws: WebSocket): Promise<void> {
-    ws.close();
+    try {
+      ws.close();
+    } catch {
+      // Ignore close errors if already closed.
+    }
+    this.failAllPending("Host disconnected", 503);
+  }
+
+  async webSocketError(ws: WebSocket): Promise<void> {
+    try {
+      ws.close(1011, "WebSocket error");
+    } catch {
+      // Ignore close errors.
+    }
+    this.failAllPending("Host connection error", 502);
+  }
+
+  private failAllPending(message: string, status: number): void {
     for (const [id, entry] of this.pending.entries()) {
       clearTimeout(entry.timeoutId);
-      entry.resolve(new Response("Host disconnected", { status: 503 }));
+      entry.resolve(new Response(message, { status }));
       this.pending.delete(id);
     }
   }

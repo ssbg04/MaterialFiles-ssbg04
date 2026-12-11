@@ -6,13 +6,13 @@ package me.zhanghai.android.files.localshare
 
 import android.content.Context
 import android.view.View
-import java.io.File
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.divider.MaterialDivider
@@ -29,14 +29,32 @@ import me.zhanghai.android.files.util.copyText
 import me.zhanghai.android.files.util.dpToDimensionPixelSize
 import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.util.showToast
-import me.zhanghai.android.files.util.valueCompat
+import java.io.File
 
 object LocalShareManageSheet {
     fun show(context: Context, file: FileItem) {
-        showForFile(context, file.path.toFile(), file.name)
+        try {
+            showForFile(context, file.path.toFile(), file.name)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            context.showToast(
+                context.getString(R.string.cloud_access_failed, e.message ?: e.javaClass.simpleName)
+            )
+        }
     }
 
     fun showForFile(context: Context, javaFile: File, displayName: String) {
+        try {
+            showForFileInternal(context, javaFile, displayName)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            context.showToast(
+                context.getString(R.string.cloud_access_failed, e.message ?: e.javaClass.simpleName)
+            )
+        }
+    }
+
+    private fun showForFileInternal(context: Context, javaFile: File, displayName: String) {
         var currentLink = LocalShareManager.getOrCreateDefaultLink(javaFile)
         LocalShareService.sync(context)
 
@@ -44,6 +62,10 @@ object LocalShareManageSheet {
         val pad = context.dpToDimensionPixelSize(20)
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
             setPadding(pad, pad, pad, pad)
             background = FrostedGlassHelper.createFrostedGlassDrawable(
                 context,
@@ -60,15 +82,34 @@ object LocalShareManageSheet {
         }
         root.addView(titleView)
 
+        val statusView = TextView(context).apply {
+            textSize = 12f
+            setTextColor(context.getColorByAttr(androidx.appcompat.R.attr.colorPrimary))
+            setPadding(0, context.dpToDimensionPixelSize(4), 0, context.dpToDimensionPixelSize(2))
+        }
+        root.addView(statusView)
+
         val urlPreview = TextView(context).apply {
             textSize = 12f
             setTextColor(context.getColorByAttr(android.R.attr.textColorSecondary))
-            setPadding(0, context.dpToDimensionPixelSize(4), 0, context.dpToDimensionPixelSize(12))
+            setPadding(0, context.dpToDimensionPixelSize(2), 0, context.dpToDimensionPixelSize(12))
         }
         root.addView(urlPreview)
 
-        val content = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        val scroll = ScrollView(context).apply { addView(content) }
+        val content = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        val scroll = ScrollView(context).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            addView(content)
+        }
         root.addView(scroll)
 
         val pinText = TextView(context).apply {
@@ -77,6 +118,8 @@ object LocalShareManageSheet {
             setPadding(0, context.dpToDimensionPixelSize(4), 0, context.dpToDimensionPixelSize(8))
         }
 
+        var copyLanBtn: MaterialButton? = null
+
         fun updatePreview() {
             val lan = LocalShareService.getLanShareUrl(currentLink.token)
             val pub = if (currentLink.publicRelayEnabled) {
@@ -84,7 +127,21 @@ object LocalShareManageSheet {
             } else {
                 null
             }
-            urlPreview.text = if (pub != null) "LAN: $lan\nPublic: $pub" else "LAN: $lan"
+            val lanRunning = LocalShareService.lanRunningLiveData.value == true
+            val lanStateText = if (lanRunning) "LAN: Active" else "LAN: Starting…"
+            val relayStateText = if (!currentLink.publicRelayEnabled) {
+                "Worker: Off"
+            } else {
+                when (LocalShareService.relayStatesLiveData.value?.get(currentLink.token)) {
+                    RelayConnectionState.CONNECTED -> "Worker: Connected"
+                    RelayConnectionState.CONNECTING -> "Worker: Connecting…"
+                    RelayConnectionState.ERROR -> "Worker: Retrying…"
+                    else -> "Worker: Starting…"
+                }
+            }
+            statusView.text = "$lanStateText • $relayStateText"
+            urlPreview.text = if (pub != null) "Public: $pub\nLAN: $lan" else "LAN: $lan"
+            copyLanBtn?.visibility = if (pub != null) View.VISIBLE else View.GONE
             pinText.text = context.getString(R.string.local_share_pin_format, currentLink.pin)
             pinText.visibility = if (currentLink.access == LocalShareAccess.RESTRICTED) {
                 View.VISIBLE
@@ -199,16 +256,28 @@ object LocalShareManageSheet {
         // Outside network (Cloudflare Worker relay)
         content.addView(divider(context))
         val relaySwitch = MaterialSwitch(context).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
             text = context.getString(R.string.local_share_relay_toggle)
             isChecked = currentLink.publicRelayEnabled
         }
         val relayLayout = TextInputLayout(context).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = context.dpToDimensionPixelSize(6) }
             hint = context.getString(R.string.local_share_relay_url_hint)
             visibility = if (currentLink.publicRelayEnabled) View.VISIBLE else View.GONE
         }
-        val relayEdit = TextInputEditText(context).apply {
+        val relayEdit = TextInputEditText(relayLayout.context).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
             setSingleLine(true)
-            setText(Settings.LOCAL_SHARE_RELAY_URL.valueCompat)
+            setText(LocalShareService.getRelayBaseUrl())
         }
         relayLayout.addView(relayEdit)
         relaySwitch.setOnCheckedChangeListener { _, checked ->
@@ -224,19 +293,25 @@ object LocalShareManageSheet {
 
         // Action buttons
         content.addView(divider(context))
-        val btnRow = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        val btnRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
         val copyBtn = MaterialButton(context).apply {
             text = context.getString(R.string.cloud_action_copy_link)
             minHeight = context.dpToDimensionPixelSize(48)
             layoutParams = LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-            ).apply { marginEnd = context.dpToDimensionPixelSize(8) }
+            ).apply { marginEnd = context.dpToDimensionPixelSize(6) }
             setOnClickListener {
                 val urlInput = relayEdit.text?.toString()?.trim().orEmpty()
                 if (urlInput.isNotEmpty()) {
                     Settings.LOCAL_SHARE_RELAY_URL.putValue(urlInput)
-                    LocalShareService.sync(context)
                 }
+                LocalShareService.sync(context)
                 val linkToCopy = if (currentLink.publicRelayEnabled) {
                     LocalShareService.getPublicShareUrl(currentLink.token)
                         ?: LocalShareService.getLanShareUrl(currentLink.token)
@@ -245,6 +320,7 @@ object LocalShareManageSheet {
                 }
                 clipboardManager.copyText(linkToCopy, context)
                 context.showToast(R.string.cloud_link_copied)
+                updatePreview()
             }
         }
         val revokeBtn = MaterialButton(
@@ -254,7 +330,7 @@ object LocalShareManageSheet {
             minHeight = context.dpToDimensionPixelSize(48)
             layoutParams = LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-            ).apply { marginStart = context.dpToDimensionPixelSize(8) }
+            ).apply { marginStart = context.dpToDimensionPixelSize(6) }
             setOnClickListener {
                 LocalShareManager.revoke(currentLink.token)
                 LocalShareService.sync(context)
@@ -265,6 +341,37 @@ object LocalShareManageSheet {
         btnRow.addView(copyBtn)
         btnRow.addView(revokeBtn)
         content.addView(btnRow)
+
+        copyLanBtn = MaterialButton(
+            context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle
+        ).apply {
+            text = context.getString(R.string.local_share_copy_lan)
+            minHeight = context.dpToDimensionPixelSize(44)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = context.dpToDimensionPixelSize(8) }
+            setOnClickListener {
+                LocalShareService.sync(context)
+                clipboardManager.copyText(LocalShareService.getLanShareUrl(currentLink.token), context)
+                context.showToast(R.string.cloud_link_copied)
+            }
+        }
+        content.addView(copyLanBtn)
+
+        val lanObserver = Observer<Boolean> { updatePreview() }
+        val relayObserver = Observer<Map<String, RelayConnectionState>> { updatePreview() }
+        LocalShareService.lanRunningLiveData.observeForever(lanObserver)
+        LocalShareService.relayStatesLiveData.observeForever(relayObserver)
+        dialog.setOnDismissListener {
+            LocalShareService.lanRunningLiveData.removeObserver(lanObserver)
+            LocalShareService.relayStatesLiveData.removeObserver(relayObserver)
+            val urlInput = relayEdit.text?.toString()?.trim().orEmpty()
+            if (urlInput.isNotEmpty() && urlInput != LocalShareService.getRelayBaseUrl()) {
+                Settings.LOCAL_SHARE_RELAY_URL.putValue(urlInput)
+                LocalShareService.sync(context)
+            }
+        }
 
         updatePreview()
         dialog.setContentView(root)
