@@ -22,7 +22,7 @@
     <string name="hide">Sembunyikan</string>
     <string name="install">Pasang</string>
     <string name="keep_editing">Tetap mengedit</string>
-    <string name="loading">Memuatâ€¦</string>
+    <string name="loading">Memuat…</string>
     <string name="maybe_later">Mungkin nanti</string>
     <string name="merge">Gabung</string>
     <string name="none">Tidak ada</string>
@@ -72,43 +72,43 @@
     <string name="notification_channel_ftp_server_description">Tampilkan dan kontrol server FTP</string>
 
     <string name="file_action_archive_password_title">Membutuhkan sandi</string>
-    <string name="file_action_archive_password_message_format">â€œ%1$sâ€ dilindungi sandi.</string>
+    <string name="file_action_archive_password_message_format">“%1$s” dilindungi sandi.</string>
     <string name="file_action_archive_password_error_empty">Sandi tidak boleh kosong</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
         <item quantity="other">Mempersiapkan untuk mengompres %1$,d berkas (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Mengompres â€œ%1$sâ€ ke â€œ%2$sâ€</string>
+    <string name="file_job_archive_notification_title_one_format">Mengompres “%1$s” ke “%2$s”</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="other">Mengompres %1$,d berkas ke â€œ%2$sâ€</item>
+        <item quantity="other">Mengompres %1$,d berkas ke “%2$s”</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
         <item quantity="other">Mempersiapkan untuk menyalin %1$,d berkas (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Menyalin â€œ%1$sâ€ ke â€œ%2$sâ€</string>
+    <string name="file_job_copy_notification_title_one_format">Menyalin “%1$s” ke “%2$s”</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="other">Menyalin %1$,d berkas ke â€œ%2$sâ€</item>
+        <item quantity="other">Menyalin %1$,d berkas ke “%2$s”</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
         <item quantity="other">Mempersiapkan untuk mengekstrak %1$,d berkas (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Mengekstrak â€œ%1$sâ€ ke â€œ%2$sâ€</string>
+    <string name="file_job_extract_notification_title_one_format">Mengekstrak “%1$s” ke “%2$s”</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="other">Mengekstrak %1$,d berkas ke â€œ%2$sâ€</item>
+        <item quantity="other">Mengekstrak %1$,d berkas ke “%2$s”</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
         <item quantity="other">Mempersiapkan untuk memindahkan %1$,d berkas (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">Memindahkan â€œ%1$sâ€ ke â€œ%2$sâ€</string>
+    <string name="file_job_move_notification_title_one_format">Memindahkan “%1$s” ke “%2$s”</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="other">Memindahkan %1$,d berkas ke â€œ%2$sâ€</item>
+        <item quantity="other">Memindahkan %1$,d berkas ke “%2$s”</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
     <plurals name="file_job_delete_scan_notification_title_format">
         <item quantity="other">Mempersiapkan untuk menghapus %1$,d berkas</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Menghapus â€œ%1$sâ€</string>
+    <string name="file_job_delete_notification_title_one_format">Menghapus “%1$s”</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
         <item quantity="other">Menghapus %1$,d berkas</item>
     </plurals>
@@ -150,7 +150,7 @@
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
     <string name="file_job_write_notification_title_format">Menulis \"%1$s\"</string>
     <string name="file_job_create_error_title">Terjadi kesalahan saat membuat</string>
-    <string name="file_job_create_error_message_format">Telah terjadi kesalahan saat membuat â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_create_error_message_format">Telah terjadi kesalahan saat membuat “%1$s”.\n%2$s</string>
     <string name="file_job_cannot_copy_into_itself_title">Tidak bisa menyalin berkas ke dalam dirinya sendiri</string>
     <string name="file_job_cannot_extract_into_itself_title">Tidak bisa mengekstrak berkas ke dalam dirinya sendiri</string>
     <string name="file_job_cannot_move_into_itself_title">Tidak bisa memindahkan folder ke dalam dirinya sendiri</string>
@@ -159,11 +159,11 @@
     <string name="file_job_cannot_extract_over_itself_title">Tidak bisa mengekstrak berkas ke dirinya sendiri</string>
     <string name="file_job_cannot_move_over_itself_title">Tidak bisa memindahkan berkas ke dirinya sendiri</string>
     <string name="file_job_cannot_copy_move_over_itself_message">File sumber tujuan akan ditimpa</string>
-    <string name="file_job_replace_title_format">Ganti berkas â€œ%1$sâ€?</string>
-    <string name="file_job_replace_message_format">Sudah ada berkas dengan nama yang sama di dalam â€œ%1$sâ€.\nMenggantinya akan menimpa seluruh isinya.</string>
+    <string name="file_job_replace_title_format">Ganti berkas “%1$s”?</string>
+    <string name="file_job_replace_message_format">Sudah ada berkas dengan nama yang sama di dalam “%1$s”.\nMenggantinya akan menimpa seluruh isinya.</string>
     <string name="file_job_replace_target_name">Berkas asli</string>
     <string name="file_job_replace_source_name">Ganti dengan</string>
-    <string name="file_job_merge_title_format">Gabung folder â€œ%1$sâ€?</string>
+    <string name="file_job_merge_title_format">Gabung folder “%1$s”?</string>
     <string name="file_job_merge_copy_message_format">Menggabungkan akan meminta konfirmasi sebelum mengganti berkas di dalam folder yang sama dengan berkas yang akan disalin.</string>
     <string name="file_job_merge_extract_message_format">Menggabungkan akan meminta konfirmasi sebelum mengganti berkas di dalam folder yang sama dengan berkas yang akan diekstrak.</string>
     <string name="file_job_merge_move_message_format">Menggabungkan akan meminta konfirmasi sebelum mengganti berkas di dalam folder yang sama dengan berkas yang akan dipindahkan.</string>
@@ -171,55 +171,55 @@
     <string name="file_job_merge_source_name">Gabung dengan</string>
     <string name="file_job_conflict_show_name">Pilih nama baru</string>
     <string name="file_job_conflict_name_hint">Nama baru</string>
-    <string name="file_job_archive_error_title_format">Terjadi kesalahan saat mengompres â€œ%1$sâ€</string>
-    <string name="file_job_archive_error_message_format">Telah terjadi kesalahan saat mengompres berkas ke dalam â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_copy_error_title_format">Terjadi kesalahan saat menyalin â€œ%1$sâ€</string>
-    <string name="file_job_copy_error_message_format">Telah terjadi kesalahan saat menyalin berkas ke dalam â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_extract_error_title_format">Terjadi kesalahan saat mengekstrak â€œ%1$sâ€</string>
-    <string name="file_job_extract_error_message_format">Telah terjadi kesalahan saat mengekstrak berkas ke dalam â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_move_error_title_format">Terjadi kesalahan saat memindahkan â€œ%1$sâ€</string>
-    <string name="file_job_move_error_message_format">Telah terjadi kesalahan saat memindahkan berkas ke dalam â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_archive_error_title_format">Terjadi kesalahan saat mengompres “%1$s”</string>
+    <string name="file_job_archive_error_message_format">Telah terjadi kesalahan saat mengompres berkas ke dalam “%1$s”.\n%2$s</string>
+    <string name="file_job_copy_error_title_format">Terjadi kesalahan saat menyalin “%1$s”</string>
+    <string name="file_job_copy_error_message_format">Telah terjadi kesalahan saat menyalin berkas ke dalam “%1$s”.\n%2$s</string>
+    <string name="file_job_extract_error_title_format">Terjadi kesalahan saat mengekstrak “%1$s”</string>
+    <string name="file_job_extract_error_message_format">Telah terjadi kesalahan saat mengekstrak berkas ke dalam “%1$s”.\n%2$s</string>
+    <string name="file_job_move_error_title_format">Terjadi kesalahan saat memindahkan “%1$s”</string>
+    <string name="file_job_move_error_message_format">Telah terjadi kesalahan saat memindahkan berkas ke dalam “%1$s”.\n%2$s</string>
     <string name="file_job_delete_error_title">Terjadi kesalahan saat menghapus</string>
-    <string name="file_job_delete_error_message_format">Terjadi kesalahan saat menghapus â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_rename_error_title_format">Terjadi kesalahan saat mengubah nama â€œ%1$sâ€</string>
-    <string name="file_job_rename_error_message_format">Telah terjadi kesalahan saat mengubah nama berkas ke â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">Terjadi kesalahan saat mengubah pemilik untuk â€œ%1$sâ€</string>
-    <string name="file_job_set_owner_error_message_format">Telah terjadi kesalahan saat mengubah pemilik ke â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">Terjadi kesalahan saat mengubah grup untuk â€œ%1$sâ€</string>
-    <string name="file_job_set_group_error_message_format">Telah terjadi kesalahan saat mengubah grup ke â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_mode_error_title_format">Terjadi kesalahan saat mengubah mode untuk â€œ%1$sâ€</string>
-    <string name="file_job_set_mode_error_message_format">Telah terjadi kesalahan saat mengubah mode ke â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_selinux_context_error_title_format">Terjadi kesalahan saat mengubah konteks SELinux untuk â€œ%1$sâ€</string>
-    <string name="file_job_set_selinux_context_error_message_format">Telah terjadi kesalahan saat mengubah konteks SELinux ke â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_delete_error_message_format">Terjadi kesalahan saat menghapus “%1$s”.\n%2$s</string>
+    <string name="file_job_rename_error_title_format">Terjadi kesalahan saat mengubah nama “%1$s”</string>
+    <string name="file_job_rename_error_message_format">Telah terjadi kesalahan saat mengubah nama berkas ke “%1$s”.\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">Terjadi kesalahan saat mengubah pemilik untuk “%1$s”</string>
+    <string name="file_job_set_owner_error_message_format">Telah terjadi kesalahan saat mengubah pemilik ke “%1$s”.\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">Terjadi kesalahan saat mengubah grup untuk “%1$s”</string>
+    <string name="file_job_set_group_error_message_format">Telah terjadi kesalahan saat mengubah grup ke “%1$s”.\n%2$s</string>
+    <string name="file_job_set_mode_error_title_format">Terjadi kesalahan saat mengubah mode untuk “%1$s”</string>
+    <string name="file_job_set_mode_error_message_format">Telah terjadi kesalahan saat mengubah mode ke “%1$s”.\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_title_format">Terjadi kesalahan saat mengubah konteks SELinux untuk “%1$s”</string>
+    <string name="file_job_set_selinux_context_error_message_format">Telah terjadi kesalahan saat mengubah konteks SELinux ke “%1$s”.\n%2$s</string>
     <string name="file_job_restore_selinux_context_error_title">Terjadi kesalahan saat memulihkan konteks SELinux</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Telah terjadi kesalahan saat mengembalikan koteks SELinux untuk â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Telah terjadi kesalahan saat mengembalikan koteks SELinux untuk “%1$s”.\n%2$s</string>
     <string name="file_job_write_error_title">Terjadi kesalahan saat menyimpan</string>
-    <string name="file_job_write_error_message_format">Telah terjadi kesalahan saat menyimpan â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Telah terjadi kesalahan saat mengambil informasi tentang â€œ%1$sâ€.</string>
-    <string name="file_job_remount_format">Mount ulang â€œ%1$sâ€ sebagai read-write</string>
-    <string name="file_job_remount_loading_format">Mount ulang â€œ%1$sâ€ sebagai read-writeâ€¦</string>
-    <string name="file_job_remount_success_format">â€œ%1$sâ€ telah dimount sebagai read-write</string>
+    <string name="file_job_write_error_message_format">Telah terjadi kesalahan saat menyimpan “%1$s”.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Telah terjadi kesalahan saat mengambil informasi tentang “%1$s”.</string>
+    <string name="file_job_remount_format">Mount ulang “%1$s” sebagai read-write</string>
+    <string name="file_job_remount_loading_format">Mount ulang “%1$s” sebagai read-write…</string>
+    <string name="file_job_remount_success_format">“%1$s” telah dimount sebagai read-write</string>
     <string name="file_job_action_all">Terapkan untuk semua berkas</string>
 
     <string name="file_open_apk_message">Berkas ini adalah paket Android. Apakah Anda ingin memasangnya, atau melihat isinya?</string>
-    <string name="file_open_as_title">Buka sebagaiâ€¦</string>
-    <string name="file_open_as_title_format">Buka â€œ%1$sâ€ sebagai</string>
+    <string name="file_open_as_title">Buka sebagai…</string>
+    <string name="file_open_as_title_format">Buka “%1$s” sebagai</string>
     <string name="file_open_as_type_text">Teks</string>
     <string name="file_open_as_type_image">Gambar</string>
     <string name="file_open_as_type_audio">Audio</string>
     <string name="file_open_as_type_video">Video</string>
     <string name="file_open_as_type_directory">Folder</string>
     <string name="file_open_as_type_any">Lainnya</string>
-    <string name="file_install_apk_from_background_title_format">â€œ%1$sâ€ siap untuk dipasang</string>
+    <string name="file_install_apk_from_background_title_format">“%1$s” siap untuk dipasang</string>
     <string name="file_install_apk_from_background_text">Ketuk untuk memasang</string>
-    <string name="file_open_from_background_title_format">â€œ%1$sâ€ siap untuk dibuka</string>
+    <string name="file_open_from_background_title_format">“%1$s” siap untuk dibuka</string>
     <string name="file_open_from_background_text">Ketuk untuk membuka</string>
     <string name="file_name_error_empty">Nama berkas tidak boleh kosong</string>
     <string name="file_name_error_invalid">Nama berkas tidak valid</string>
     <string name="file_name_error_already_exists">Berkas dengan nama ini sudah ada</string>
-    <string name="file_replace_message_format">Ganti â€œ%1$sâ€?</string>
-    <string name="file_delete_message_file_format">Hapus â€œ%1$sâ€?</string>
-    <string name="file_delete_message_directory_format">Hapus folder â€œ%1$sâ€ dan isinya?</string>
+    <string name="file_replace_message_format">Ganti “%1$s”?</string>
+    <string name="file_delete_message_file_format">Hapus “%1$s”?</string>
+    <string name="file_delete_message_directory_format">Hapus folder “%1$s” dan isinya?</string>
     <plurals name="file_delete_message_multiple_files_format">
         <item quantity="other">Hapus %1$,d berkas?</item>
     </plurals>
@@ -276,7 +276,7 @@
     <string name="file_list_breadcrumb_action_open_in_new_task">Buka di jendela baru</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nama berkas</string>
-    <string name="file_list_open_current_directory_format">Pilih â€œ%1$sâ€</string>
+    <string name="file_list_open_current_directory_format">Pilih “%1$s”</string>
     <string name="file_list_paste_move_title_format">Memindahkan %1$,d</string>
     <string name="file_list_paste_copy_title_format">Menyalin %1$,d</string>
     <string name="file_list_paste_extract_title_format">Mengekstrak %1$,d</string>
@@ -291,7 +291,7 @@
     <string name="file_item_action_archive">Kompres</string>
     <string name="file_item_action_properties">Properti</string>
 
-    <string name="file_properties_title_format">Properti â€œ%1$sâ€</string>
+    <string name="file_properties_title_format">Properti “%1$s”</string>
     <string name="file_properties_basic">Dasar</string>
     <string name="file_properties_basic_name">Nama</string>
     <string name="file_properties_basic_type">Tipe</string>
@@ -477,7 +477,7 @@
     <string name="storage_edit_sftp_server_private_key_password_error_invalid">Sandi kunci privat tidak valid</string>
     <string name="storage_edit_sftp_server_connect_and_add">Sambung dan tambah</string>
     <string name="storage_edit_sftp_server_add">Tambah</string>
-    <string name="storage_add_lan_smb_server_loading">Mencari server SMBâ€¦</string>
+    <string name="storage_add_lan_smb_server_loading">Mencari server SMB…</string>
     <string name="storage_add_lan_smb_server_add">Tambah secara manual</string>
     <string name="storage_edit_smb_server_title_edit">Sunting server SMB</string>
     <string name="storage_edit_smb_server_title_add">Tambah server SMB</string>
@@ -529,7 +529,7 @@
     <string name="storage_edit_webdav_server_add">Tambahkan</string>
 
     <string name="navigation_storage_subtitle_format">%1$s kosong dari %2$s</string>
-    <string name="navigation_add_storage">Tambah penyimpananâ€¦</string>
+    <string name="navigation_add_storage">Tambah penyimpanan…</string>
     <string name="navigation_standard_directory_alarms">Alarm</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
     <string name="navigation_standard_directory_documents">Dokumen</string>
@@ -551,7 +551,7 @@
     <string name="image_viewer_subtitle_format">%1$,d/%2$,d</string>
     <string name="save_as_title">Simpan sebagai</string>
     <string name="save_as_error">Galat saat menyimpan berkas</string>
-    <string name="save_as_success_format">â€œ%1$sâ€ berhasil disimpan ke â€œ%2$sâ€</string>
+    <string name="save_as_success_format">“%1$s” berhasil disimpan ke “%2$s”</string>
     <string name="text_editor_title">Penyunting teks</string>
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
@@ -562,18 +562,18 @@
 
     <string name="ftp_server_title">Server FTP</string>
     <string name="ftp_server_state_title">Status</string>
-    <string name="ftp_server_state_summary_starting">Memulaiâ€¦</string>
+    <string name="ftp_server_state_summary_starting">Memulai…</string>
     <string name="ftp_server_state_summary_running">Berjalan</string>
-    <string name="ftp_server_state_summary_stopping">Menghentikanâ€¦</string>
+    <string name="ftp_server_state_summary_stopping">Menghentikan…</string>
     <string name="ftp_server_state_summary_stopped">Tidak berjalan</string>
     <string name="ftp_server_url_title">URL</string>
     <string name="ftp_server_url_summary_no_local_inet_address">Alamat IP lokal tidak diketahui</string>
     <string name="ftp_server_url_menu_copy_url">Salin URL</string>
     <string name="ftp_server_url_menu_copy_password">Salin sandi</string>
     <string name="ftp_server_add_tile_title">Tambahkan ke Pengaturan Cepat</string>
-    <string name="ftp_server_add_tile_result_added">â€œServer FTPâ€ telah ditambahkan ke Pengaturan Cepat</string>
-    <string name="ftp_server_add_tile_result_already_added">â€œServer FTPâ€ sudah ditambahkan ke Pengaturan Cepat</string>
-    <string name="ftp_server_add_tile_result_error">Terjadi kesalahan saat menambahkan â€œserver FTPâ€ ke Pengaturan Cepat</string>
+    <string name="ftp_server_add_tile_result_added">“Server FTP” telah ditambahkan ke Pengaturan Cepat</string>
+    <string name="ftp_server_add_tile_result_already_added">“Server FTP” sudah ditambahkan ke Pengaturan Cepat</string>
+    <string name="ftp_server_add_tile_result_error">Terjadi kesalahan saat menambahkan “server FTP” ke Pengaturan Cepat</string>
     <string name="ftp_server_configuration_title">Konfigurasi</string>
     <string name="ftp_server_anonymous_login_title">Masuk secara anonim</string>
     <string name="ftp_server_username_title">Nama pengguna</string>

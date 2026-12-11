@@ -14,39 +14,39 @@
     <string name="cut">Leikkaa</string>
     <string name="default_">Oletus</string>
     <string name="delete">Poista</string>
-    <string name="discard">HylkÃ¤Ã¤</string>
+    <string name="discard">Hylkää</string>
     <string name="edit">Muokkaa</string>
-    <string name="empty">TyhjennÃ¤</string>
-    <string name="empty_placeholder">(tyhjÃ¤)</string>
+    <string name="empty">Tyhjennä</string>
+    <string name="empty_placeholder">(tyhjä)</string>
     <string name="error">Virhe</string>
     <string name="hide">Piilota</string>
     <string name="install">Asenna</string>
     <string name="keep_editing">Jatka muokkaamista</string>
-    <string name="loading">Ladataanâ€¦</string>
-    <string name="maybe_later">EhkÃ¤ myÃ¶hemmin</string>
-    <string name="merge">YhdistÃ¤</string>
-    <string name="none">Ei mitÃ¤Ã¤n</string>
+    <string name="loading">Ladataan…</string>
+    <string name="maybe_later">Ehkä myöhemmin</string>
+    <string name="merge">Yhdistä</string>
+    <string name="none">Ei mitään</string>
     <string name="open_navigation_drawer">Avaa navigointipalkki</string>
-    <string name="paste">LiitÃ¤</string>
-    <string name="refresh">PÃ¤ivitÃ¤</string>
+    <string name="paste">Liitä</string>
+    <string name="refresh">Päivitä</string>
     <string name="reload">Lataa uudelleen</string>
     <string name="remove">Poista</string>
-    <string name="rename">NimeÃ¤ uudelleen</string>
+    <string name="rename">Nimeä uudelleen</string>
     <string name="replace">Korvaa</string>
     <string name="reset">Nollaa</string>
-    <string name="retry">YritÃ¤ uudelleen</string>
+    <string name="retry">Yritä uudelleen</string>
     <string name="save">Tallenna</string>
     <string name="search">Etsi</string>
     <string name="select">Valitse</string>
     <string name="select_all">Valitse kaikki</string>
     <string name="share">Jaa</string>
-    <string name="show">NÃ¤ytÃ¤</string>
+    <string name="show">Näytä</string>
     <string name="skip">Ohita</string>
-    <string name="stop">PysÃ¤ytÃ¤</string>
-    <string name="system_default">JÃ¤rjestelmÃ¤n oletus</string>
+    <string name="stop">Pysäytä</string>
+    <string name="system_default">Järjestelmän oletus</string>
     <string name="unknown">Tuntematon</string>
     <!-- android.R.string.app_not_found -->
-    <string name="activity_not_found">Toiminnalle ei lÃ¶ytynyt sovellusta</string>
+    <string name="activity_not_found">Toiminnalle ei löytynyt sovellusta</string>
     <string name="open_settings">Avaa asetukset</string>
     <string name="shortcut_created">Pikakuvake luotu</string>
 
@@ -55,52 +55,52 @@
         <item quantity="other">%1$,d tavua</item>
     </plurals>
 
-    <string name="all_files_access_rationale_message">Sovellus tarvitsee kaikkien tiedostojen kÃ¤yttÃ¶oikeuden. Anna kÃ¤yttÃ¶oikeus seuraavaksi avautuvissa jÃ¤rjestelmÃ¤n asetuksissa.</string>
+    <string name="all_files_access_rationale_message">Sovellus tarvitsee kaikkien tiedostojen käyttöoikeuden. Anna käyttöoikeus seuraavaksi avautuvissa järjestelmän asetuksissa.</string>
     <!-- The allow button before Android 10 was in all-caps. -->
-    <string name="storage_permission_rationale_message">Sovellus tarvitsee tiedostojen kÃ¤yttÃ¶oikeuden. Klikkaa â€œHYVÃ„KSYâ€ seuraavassa jÃ¤rjestelmÃ¤n ikkunassa.</string>
-    <string name="storage_permission_permanently_denied_message">Sovellus tarvitsee tiedostojen kÃ¤yttÃ¶oikeuden. Anna kÃ¤yttÃ¶oikeus tallennustilan kÃ¤yttÃ¶Ã¶n jÃ¤rjestelmÃ¤n asetuksista.</string>
+    <string name="storage_permission_rationale_message">Sovellus tarvitsee tiedostojen käyttöoikeuden. Klikkaa “HYVÄKSY” seuraavassa järjestelmän ikkunassa.</string>
+    <string name="storage_permission_permanently_denied_message">Sovellus tarvitsee tiedostojen käyttöoikeuden. Anna käyttöoikeus tallennustilan käyttöön järjestelmän asetuksista.</string>
     <string name="notification_channel_background_activity_start_name">Toiminnot taustalla</string>
     <string name="notification_channel_background_activity_start_description">Suorita toimintoja sovelluksen ollessa taustalla</string>
     <string name="notification_channel_file_job_name">Tiedostotoiminnot</string>
-    <string name="notification_channel_file_job_description">NÃ¤ytÃ¤ ja hallinnoi tiedostotoimintoja</string>
+    <string name="notification_channel_file_job_description">Näytä ja hallinnoi tiedostotoimintoja</string>
     <string name="notification_channel_ftp_server_name">FTP-palvelin</string>
-    <string name="notification_channel_ftp_server_description">NÃ¤ytÃ¤ ja hallinnoi FTP-palvelinta</string>
+    <string name="notification_channel_ftp_server_description">Näytä ja hallinnoi FTP-palvelinta</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
         <item quantity="one">Valmistaudutaan pakkaamaan %1$,d tiedosto (%2$s)</item>
         <item quantity="other">Valmistaudutaan pakkaamaan %1$,d tiedostoa (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Pakataan â€œ%1$sâ€ kohteeseen â€œ%2$sâ€</string>
+    <string name="file_job_archive_notification_title_one_format">Pakataan “%1$s” kohteeseen “%2$s”</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="one">Pakataan %1$,d tiedosto kohteeseen â€œ%2$sâ€</item>
-        <item quantity="other">Pakataan %1$,d tiedostoa kohteeseen â€œ%2$sâ€</item>
+        <item quantity="one">Pakataan %1$,d tiedosto kohteeseen “%2$s”</item>
+        <item quantity="other">Pakataan %1$,d tiedostoa kohteeseen “%2$s”</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
         <item quantity="one">Valmistaudutaan kopioimaan %1$,d tiedosto (%2$s)</item>
         <item quantity="other">Valmistaudutaan kopioimaan %1$,d tiedostoa (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Kopioidaan â€œ%1$sâ€ kohteeseen â€œ%2$sâ€</string>
+    <string name="file_job_copy_notification_title_one_format">Kopioidaan “%1$s” kohteeseen “%2$s”</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="one">Kopioidaan tiedosto %1$,d kohteeseen â€œ%2$sâ€</item>
-        <item quantity="other">Kopioidaan %1$,d tiedostoa kohteeseen â€œ%2$sâ€</item>
+        <item quantity="one">Kopioidaan tiedosto %1$,d kohteeseen “%2$s”</item>
+        <item quantity="other">Kopioidaan %1$,d tiedostoa kohteeseen “%2$s”</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
         <item quantity="one">Valmistaudutaan purkamaan %1$,d tiedosto (%2$s)</item>
         <item quantity="other">Valmistaudutaan purkamaan %1$,d tiedostoa (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Puretaan â€œ%1$sâ€ kohteeseen â€œ%2$sâ€</string>
+    <string name="file_job_extract_notification_title_one_format">Puretaan “%1$s” kohteeseen “%2$s”</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="one">Puretaan %1$,d tiedosto kohteeseen â€œ%2$sâ€</item>
-        <item quantity="other">Puretaan %1$,d tiedostoa kohteeseen â€œ%2$sâ€</item>
+        <item quantity="one">Puretaan %1$,d tiedosto kohteeseen “%2$s”</item>
+        <item quantity="other">Puretaan %1$,d tiedostoa kohteeseen “%2$s”</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
-        <item quantity="one">Valmistaudutaan siirtÃ¤mÃ¤Ã¤n %1$,d tiedosto (%2$s)</item>
-        <item quantity="other">Valmistaudutaan siirtÃ¤mÃ¤Ã¤n %1$,d tiedostoa (%2$s)</item>
+        <item quantity="one">Valmistaudutaan siirtämään %1$,d tiedosto (%2$s)</item>
+        <item quantity="other">Valmistaudutaan siirtämään %1$,d tiedostoa (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">SiirretÃ¤Ã¤n â€œ%1$sâ€ kohteeseen â€œ%2$sâ€</string>
+    <string name="file_job_move_notification_title_one_format">Siirretään “%1$s” kohteeseen “%2$s”</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="one">SiirretÃ¤Ã¤n %1$,d tiedosto kohteeseen â€œ%2$sâ€</item>
-        <item quantity="other">SiirretÃ¤Ã¤n %1$,d tiedostoa kohteeseen â€œ%2$sâ€</item>
+        <item quantity="one">Siirretään %1$,d tiedosto kohteeseen “%2$s”</item>
+        <item quantity="other">Siirretään %1$,d tiedostoa kohteeseen “%2$s”</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
@@ -108,7 +108,7 @@
         <item quantity="one">Valmistaudutaan poistamaan %1$,d tiedosto</item>
         <item quantity="other">Valmistaudutaan poistamaan %1$,d tiedostoa</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Poistetaan â€œ%1$sâ€</string>
+    <string name="file_job_delete_notification_title_one_format">Poistetaan “%1$s”</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
         <item quantity="one">Poistetaan %1$,d tiedosto</item>
         <item quantity="other">Poistetaan %1$,d tiedostoa</item>
@@ -117,25 +117,25 @@
         <item quantity="one">Valmistaudutaan vaihtamaan %1$,d tiedoston omistajaa</item>
         <item quantity="other">Valmistaudutaan vaihtamaan %1$,d tiedoston omistajaa</item>
     </plurals>
-    <string name="file_job_set_owner_notification_title_one_format">Vaihdetaan kohteen â€œ%1$sâ€ omistajaa</string>
+    <string name="file_job_set_owner_notification_title_one_format">Vaihdetaan kohteen “%1$s” omistajaa</string>
     <plurals name="file_job_set_owner_notification_title_multiple_format">
         <item quantity="one">Vaihdetaan %1$,d tiedoston omistajaa</item>
         <item quantity="other">Vaihdetaan %1$,d tiedoston omistajaa</item>
     </plurals>
     <plurals name="file_job_set_group_scan_notification_title_format">
-        <item quantity="one">Valmistaudutaan vaihtamaan %1$,d tiedoston ryhmÃ¤Ã¤</item>
-        <item quantity="other">Valmistaudutaan vaihtamaan %1$,d tiedoston ryhmÃ¤Ã¤</item>
+        <item quantity="one">Valmistaudutaan vaihtamaan %1$,d tiedoston ryhmää</item>
+        <item quantity="other">Valmistaudutaan vaihtamaan %1$,d tiedoston ryhmää</item>
     </plurals>
-    <string name="file_job_set_group_notification_title_one_format">Vaihdetaan kohteen â€œ%1$sâ€ ryhmÃ¤Ã¤</string>
+    <string name="file_job_set_group_notification_title_one_format">Vaihdetaan kohteen “%1$s” ryhmää</string>
     <plurals name="file_job_set_group_notification_title_multiple_format">
-        <item quantity="one">Vaihdetaan %1$,d tiedoston ryhmÃ¤Ã¤</item>
-        <item quantity="other">Vaihdetaan %1$,d tiedoston ryhmÃ¤Ã¤</item>
+        <item quantity="one">Vaihdetaan %1$,d tiedoston ryhmää</item>
+        <item quantity="other">Vaihdetaan %1$,d tiedoston ryhmää</item>
     </plurals>
     <plurals name="file_job_set_mode_scan_notification_title_format">
         <item quantity="one">Valmistaudutaan vaihtamaan %1$,d tiedoston tilaa</item>
         <item quantity="other">Valmistaudutaan vaihtamaan %1$,d tiedoston tilaa</item>
     </plurals>
-    <string name="file_job_set_mode_notification_title_one_format">Vaihdetaan kohteen â€œ%1$sâ€ tilaa</string>
+    <string name="file_job_set_mode_notification_title_one_format">Vaihdetaan kohteen “%1$s” tilaa</string>
     <plurals name="file_job_set_mode_notification_title_multiple_format">
         <item quantity="one">Vaihdetaan %1$,d tiedoston tilaa</item>
         <item quantity="other">Vaihdetaan %1$,d tiedoston tilaa</item>
@@ -144,7 +144,7 @@
         <item quantity="one">Valmistaudutaan muuttamaan SELinux-konteksti %1$,d:lle tiedostolle</item>
         <item quantity="other">Valmistaudutaan muuttamaan SELinux-konteksti %1$,d:lle tiedostolle</item>
     </plurals>
-    <string name="file_job_set_selinux_context_notification_title_one_format">Muutetaan SELinux-konteksti kohteelle â€œ%1$sâ€</string>
+    <string name="file_job_set_selinux_context_notification_title_one_format">Muutetaan SELinux-konteksti kohteelle “%1$s”</string>
     <plurals name="file_job_set_selinux_context_notification_title_multiple_format">
         <item quantity="one">Muutetaan SELinux-konteksti %1$,d:lle tiedostolle</item>
         <item quantity="other">Muutetaan SELinux-konteksti %1$,d:lle tiedostolle</item>
@@ -153,80 +153,80 @@
         <item quantity="one">Valmistaudutaan palauttamaan SELinux-konteksti %1$,d:lle tiedostolle</item>
         <item quantity="other">Valmistaudutaan palauttamaan SELinux-konteksti %1$,d:lle tiedostolle</item>
     </plurals>
-    <string name="file_job_restore_selinux_context_notification_title_one_format">Palautetaan SELinux-konteksti kohteelle â€œ%1$sâ€</string>
+    <string name="file_job_restore_selinux_context_notification_title_one_format">Palautetaan SELinux-konteksti kohteelle “%1$s”</string>
     <plurals name="file_job_restore_selinux_context_notification_title_multiple_format">
         <item quantity="one">Palautetaan SELinux-konteksti %1$,d:lle tiedostolle</item>
         <item quantity="other">Palautetaan SELinux-konteksti %1$,d:lle tiedostolle</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
-    <string name="file_job_write_notification_title_format">Tallennetaan â€œ%1$sâ€</string>
+    <string name="file_job_write_notification_title_format">Tallennetaan “%1$s”</string>
     <string name="file_job_create_error_title">Virhe tiedoston luomisessa</string>
-    <string name="file_job_create_error_message_format">Tapahtui virhe luotaessa â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_cannot_copy_into_itself_title">Kansiota ei voida kopioida itsensÃ¤ sisÃ¤lle</string>
-    <string name="file_job_cannot_extract_into_itself_title">Kansiota ei voida purkaa itsensÃ¤ sisÃ¤lle</string>
-    <string name="file_job_cannot_move_into_itself_title">Kansiota ei voida siirtÃ¤Ã¤ itsensÃ¤ sisÃ¤lle</string>
-    <string name="file_job_cannot_copy_move_into_itself_message">Kohdehakemisto on lÃ¤hdehakemiston sisÃ¤llÃ¤</string>
-    <string name="file_job_cannot_copy_over_itself_title">Tiedostoa ei voida kopioida itsensÃ¤ pÃ¤Ã¤lle</string>
-    <string name="file_job_cannot_extract_over_itself_title">Tiedostoa ei voida purkaa itsensÃ¤ pÃ¤Ã¤lle</string>
-    <string name="file_job_cannot_move_over_itself_title">Tiedostoa ei voida siirtÃ¤Ã¤ itsensÃ¤ pÃ¤Ã¤lle</string>
-    <string name="file_job_cannot_copy_move_over_itself_message">Kohdetiedosto korvaisi lÃ¤hdetiedoston</string>
-    <string name="file_job_replace_title_format">Korvataanko tiedosto â€œ%1$sâ€?</string>
-    <string name="file_job_replace_message_format">Samanniminen tiedosto on jo olemassa hakemistossa â€œ%1$sâ€.\nKorvaaminen hÃ¤vittÃ¤Ã¤ sen sisÃ¤llÃ¶n.</string>
-    <string name="file_job_replace_target_name">AlkuperÃ¤inen tiedosto</string>
+    <string name="file_job_create_error_message_format">Tapahtui virhe luotaessa “%1$s”.\n%2$s</string>
+    <string name="file_job_cannot_copy_into_itself_title">Kansiota ei voida kopioida itsensä sisälle</string>
+    <string name="file_job_cannot_extract_into_itself_title">Kansiota ei voida purkaa itsensä sisälle</string>
+    <string name="file_job_cannot_move_into_itself_title">Kansiota ei voida siirtää itsensä sisälle</string>
+    <string name="file_job_cannot_copy_move_into_itself_message">Kohdehakemisto on lähdehakemiston sisällä</string>
+    <string name="file_job_cannot_copy_over_itself_title">Tiedostoa ei voida kopioida itsensä päälle</string>
+    <string name="file_job_cannot_extract_over_itself_title">Tiedostoa ei voida purkaa itsensä päälle</string>
+    <string name="file_job_cannot_move_over_itself_title">Tiedostoa ei voida siirtää itsensä päälle</string>
+    <string name="file_job_cannot_copy_move_over_itself_message">Kohdetiedosto korvaisi lähdetiedoston</string>
+    <string name="file_job_replace_title_format">Korvataanko tiedosto “%1$s”?</string>
+    <string name="file_job_replace_message_format">Samanniminen tiedosto on jo olemassa hakemistossa “%1$s”.\nKorvaaminen hävittää sen sisällön.</string>
+    <string name="file_job_replace_target_name">Alkuperäinen tiedosto</string>
     <string name="file_job_replace_source_name">Korvataan tiedostolla</string>
-    <string name="file_job_merge_title_format">YhdistetÃ¤Ã¤nkÃ¶ kansio â€œ%1$sâ€?</string>
-    <string name="file_job_merge_target_name">AlkuperÃ¤inen kansio</string>
-    <string name="file_job_merge_source_name">YhdistÃ¤ kansioon</string>
+    <string name="file_job_merge_title_format">Yhdistetäänkö kansio “%1$s”?</string>
+    <string name="file_job_merge_target_name">Alkuperäinen kansio</string>
+    <string name="file_job_merge_source_name">Yhdistä kansioon</string>
     <string name="file_job_conflict_show_name">Valitse uusi nimi kohteelle</string>
     <string name="file_job_conflict_name_hint">Uusi nimi</string>
-    <string name="file_job_archive_error_title_format">Virhe pakattaessa â€œ%1$sâ€</string>
-    <string name="file_job_archive_error_message_format">Tapahtui virhe tiedostoa kohteeseen â€œ%1$sâ€ pakatessa.\n%2$s</string>
-    <string name="file_job_copy_error_title_format">Virhe kopioitaessa â€œ%1$sâ€</string>
-    <string name="file_job_copy_error_message_format">Tapahtui virhe kopioitaessa tiedostoa kohteeseen â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_extract_error_title_format">Virhe purkaessa â€œ%1$sâ€</string>
-    <string name="file_job_extract_error_message_format">Tapahtui virhe purkaessa tiedostoa kohteeseen â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_move_error_title_format">Virhe siirtÃ¤essÃ¤ â€œ%1$sâ€</string>
-    <string name="file_job_move_error_message_format">Tapahtui virhe siirtÃ¤essÃ¤ tiedostoa kohteeseen â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_archive_error_title_format">Virhe pakattaessa “%1$s”</string>
+    <string name="file_job_archive_error_message_format">Tapahtui virhe tiedostoa kohteeseen “%1$s” pakatessa.\n%2$s</string>
+    <string name="file_job_copy_error_title_format">Virhe kopioitaessa “%1$s”</string>
+    <string name="file_job_copy_error_message_format">Tapahtui virhe kopioitaessa tiedostoa kohteeseen “%1$s”.\n%2$s</string>
+    <string name="file_job_extract_error_title_format">Virhe purkaessa “%1$s”</string>
+    <string name="file_job_extract_error_message_format">Tapahtui virhe purkaessa tiedostoa kohteeseen “%1$s”.\n%2$s</string>
+    <string name="file_job_move_error_title_format">Virhe siirtäessä “%1$s”</string>
+    <string name="file_job_move_error_message_format">Tapahtui virhe siirtäessä tiedostoa kohteeseen “%1$s”.\n%2$s</string>
     <string name="file_job_delete_error_title">Virhe poistossa</string>
-    <string name="file_job_delete_error_message_format">Tapahtui virhe poistaessa â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_rename_error_title_format">Virhe uudelleennimetessÃ¤ â€œ%1$sâ€</string>
-    <string name="file_job_rename_error_message_format">Tapahtui virhe nimetessÃ¤ tiedostoa nimelle â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">Virhe kohteen â€œ%1$sâ€ omistajaa vaihtaessa</string>
-    <string name="file_job_set_owner_error_message_format">Tapahtui virhe vaihtaessa omistajaa â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">Virhe ryhmÃ¤n vaihtamisessa kohteelle â€œ%1$sâ€</string>
-    <string name="file_job_set_group_error_message_format">Tapahtui virhe vaihtaessa ryhmÃ¤ksi â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_delete_error_message_format">Tapahtui virhe poistaessa “%1$s”.\n%2$s</string>
+    <string name="file_job_rename_error_title_format">Virhe uudelleennimetessä “%1$s”</string>
+    <string name="file_job_rename_error_message_format">Tapahtui virhe nimetessä tiedostoa nimelle “%1$s”.\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">Virhe kohteen “%1$s” omistajaa vaihtaessa</string>
+    <string name="file_job_set_owner_error_message_format">Tapahtui virhe vaihtaessa omistajaa “%1$s”.\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">Virhe ryhmän vaihtamisessa kohteelle “%1$s”</string>
+    <string name="file_job_set_group_error_message_format">Tapahtui virhe vaihtaessa ryhmäksi “%1$s”.\n%2$s</string>
     <string name="file_job_restore_selinux_context_error_title">Virhe SE-Linux-kontekstin palauttamisessa</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Tapahtui virhe palauttaessa SELinux-kontekstia kohteelle â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Tapahtui virhe palauttaessa SELinux-kontekstia kohteelle “%1$s”.\n%2$s</string>
     <string name="file_job_write_error_title">Virhe kirjoittamisessa</string>
-    <string name="file_job_write_error_message_format">Tapahtui virhe kirjoittaessa â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Tapahtui virhe hakiessa tietoa kohteesta â€œ%1$sâ€.</string>
+    <string name="file_job_write_error_message_format">Tapahtui virhe kirjoittaessa “%1$s”.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Tapahtui virhe hakiessa tietoa kohteesta “%1$s”.</string>
     <string name="file_job_action_all">Suorita toiminto kaikille tiedostoille</string>
 
-    <string name="file_open_apk_message">TÃ¤mÃ¤ tiedosto on Android-asennustiedosto. Haluatko asentaa sen vai nÃ¤hdÃ¤ sen sisÃ¤llÃ¶n?</string>
-    <string name="file_open_as_title">Avaaâ€¦</string>
-    <string name="file_open_as_title_format">Avaa â€œ%1$sâ€â€¦</string>
+    <string name="file_open_apk_message">Tämä tiedosto on Android-asennustiedosto. Haluatko asentaa sen vai nähdä sen sisällön?</string>
+    <string name="file_open_as_title">Avaa…</string>
+    <string name="file_open_as_title_format">Avaa “%1$s”…</string>
     <string name="file_open_as_type_text">Teksti</string>
     <string name="file_open_as_type_image">Kuva</string>
     <string name="file_open_as_type_audio">Audio</string>
     <string name="file_open_as_type_video">Video</string>
     <string name="file_open_as_type_directory">Kansio</string>
     <string name="file_open_as_type_any">Muu</string>
-    <string name="file_install_apk_from_background_title_format">â€œ%1$sâ€ on valmiina asennettavaksi</string>
+    <string name="file_install_apk_from_background_title_format">“%1$s” on valmiina asennettavaksi</string>
     <string name="file_install_apk_from_background_text">Napauta asentaaksesi</string>
-    <string name="file_open_from_background_title_format">â€œ%1$sâ€ on valmiina avattavaksi</string>
+    <string name="file_open_from_background_title_format">“%1$s” on valmiina avattavaksi</string>
     <string name="file_open_from_background_text">Napauta avataksesi</string>
-    <string name="file_name_error_empty">Tiedostonimi ei voi olla tyhjÃ¤</string>
+    <string name="file_name_error_empty">Tiedostonimi ei voi olla tyhjä</string>
     <string name="file_name_error_invalid">Virheellinen tiedostonimi</string>
     <string name="file_name_error_already_exists">Samanniminen tiedosto on jo olemassa</string>
-    <string name="file_delete_message_file_format">Poistetaanko â€œ%1$sâ€?</string>
-    <string name="file_delete_message_directory_format">Poistetaanko kansio â€œ%1$sâ€ sisÃ¤ltÃ¶ineen?</string>
+    <string name="file_delete_message_file_format">Poistetaanko “%1$s”?</string>
+    <string name="file_delete_message_directory_format">Poistetaanko kansio “%1$s” sisältöineen?</string>
     <plurals name="file_delete_message_multiple_files_format">
         <item quantity="one">Poistetaanko %1$,d tiedosto?</item>
         <item quantity="other">Poistetaanko %1$,d tiedostoa?</item>
     </plurals>
     <plurals name="file_delete_message_multiple_directories_format">
-        <item quantity="one">Poistetaanko %1$,d kansio sisÃ¤ltÃ¶ineen?</item>
-        <item quantity="other">Poistetaanko %1$,d kansiota sisÃ¤ltÃ¶ineen?</item>
+        <item quantity="one">Poistetaanko %1$,d kansio sisältöineen?</item>
+        <item quantity="other">Poistetaanko %1$,d kansiota sisältöineen?</item>
     </plurals>
     <plurals name="file_delete_message_multiple_mixed_format">
         <item quantity="one">Poistetaanko %1$,d kohde?</item>
@@ -236,7 +236,7 @@
     <string name="file_create_archive_type_zip">.zip</string>
     <string name="file_create_archive_type_tar_xz">.tar.xz</string>
     <string name="file_create_archive_type_7z">.7z</string>
-    <string name="file_add_bookmark_success">Kirjanmerkki lisÃ¤tty</string>
+    <string name="file_add_bookmark_success">Kirjanmerkki lisätty</string>
     <string name="file_create_file_title">Uusi tiedosto</string>
     <string name="file_create_directory_title">Uusi kansio</string>
 
@@ -250,9 +250,9 @@
         <item quantity="other">%1$,d tiedostoa</item>
     </plurals>
     <string name="file_list_subtitle_separator">,\u0020</string>
-    <string name="file_list_path_error_empty">Polku ei voi olla tyhjÃ¤</string>
+    <string name="file_list_path_error_empty">Polku ei voi olla tyhjä</string>
     <string name="file_list_path_error_invalid">Virheellinen polku</string>
-    <string name="file_list_action_view_sort">NÃ¤kymÃ¤ ja lajittelu</string>
+    <string name="file_list_action_view_sort">Näkymä ja lajittelu</string>
     <string name="file_list_action_view_list">Lista</string>
     <string name="file_list_action_view_grid">Ruudukko</string>
     <string name="file_list_action_sort_by_name">Nimi</string>
@@ -261,32 +261,32 @@
     <string name="file_list_action_sort_by_last_modified">Viimeksi muokattu</string>
     <string name="file_list_action_sort_order_ascending">Nouseva</string>
     <string name="file_list_action_sort_directories_first">Kansiot ensin</string>
-    <string name="file_list_action_view_sort_path_specific">Vain tÃ¤lle kansiolle</string>
+    <string name="file_list_action_view_sort_path_specific">Vain tälle kansiolle</string>
     <string name="file_list_action_new_task">Uusi ikkuna</string>
-    <string name="file_list_action_navigate_up">Mene ylÃ¶s</string>
-    <string name="file_list_action_navigate_to">Meneâ€¦</string>
-    <string name="file_list_action_show_hidden_files">NÃ¤ytÃ¤ piilotetut tiedostot</string>
+    <string name="file_list_action_navigate_up">Mene ylös</string>
+    <string name="file_list_action_navigate_to">Mene…</string>
+    <string name="file_list_action_show_hidden_files">Näytä piilotetut tiedostot</string>
     <string name="file_list_action_copy_path">Kopioi polku</string>
-    <string name="file_list_action_open_in_terminal">Avaa pÃ¤Ã¤tteessÃ¤</string>
-    <string name="file_list_action_add_bookmark">LisÃ¤Ã¤ kirjanmerkki</string>
+    <string name="file_list_action_open_in_terminal">Avaa päätteessä</string>
+    <string name="file_list_action_add_bookmark">Lisää kirjanmerkki</string>
     <string name="file_list_action_create_shortcut">Luo pikakuvake</string>
     <string name="file_list_breadcrumb_action_open_in_new_task">Avaa uudessa ikkunassa</string>
     <string name="file_list_select_title_format">%1$,d</string>
-    <string name="file_list_paste_move_title_format">SiirretÃ¤Ã¤n %1$,d</string>
+    <string name="file_list_paste_move_title_format">Siirretään %1$,d</string>
     <string name="file_list_paste_copy_title_format">Kopioidaan %1$,d</string>
     <string name="file_list_paste_extract_title_format">Puretaan %1$,d</string>
-    <string name="file_list_paste_action_extract_here">Pura tÃ¤hÃ¤n</string>
+    <string name="file_list_paste_action_extract_here">Pura tähän</string>
     <string name="file_list_empty">Ei tiedostoja</string>
     <string name="file_list_action_create_file">Tiedosto</string>
     <string name="file_list_action_create_directory">Kansio</string>
 
     <string name="file_item_description_separator">\u0020\u0020\u0020\u0020</string>
-    <string name="file_item_action_open_with">Avaaâ€¦</string>
+    <string name="file_item_action_open_with">Avaa…</string>
     <string name="file_item_action_extract">Pura</string>
     <string name="file_item_action_archive">Pakkaa</string>
     <string name="file_item_action_properties">Ominaisuudet</string>
 
-    <string name="file_properties_title_format">â€œ%1$sâ€ ominaisuudet</string>
+    <string name="file_properties_title_format">“%1$s” ominaisuudet</string>
     <string name="file_properties_basic">Perustiedot</string>
     <string name="file_properties_basic_name">Nimi</string>
     <string name="file_properties_basic_type">Tyyppi</string>
@@ -295,18 +295,18 @@
     <string name="file_properties_basic_symbolic_link_target">Linkin kohde</string>
     <string name="file_properties_basic_size">Koko</string>
     <string name="file_properties_basic_size_with_human_readable_format">%1$s (%2$s)</string>
-    <string name="file_properties_basic_contents">SisÃ¤ltÃ¶</string>
+    <string name="file_properties_basic_contents">Sisältö</string>
     <plurals name="file_properties_basic_contents_format">
         <item quantity="one">%1$,d kohde kooltaan %2$s</item>
-        <item quantity="other">%1$,d kohdetta, yhteensÃ¤ %2$s</item>
+        <item quantity="other">%1$,d kohdetta, yhteensä %2$s</item>
     </plurals>
     <string name="file_properties_basic_last_modification_time">Viimeksi muokattu</string>
-    <string name="file_properties_basic_parent_directory">YlÃ¤hakemisto</string>
+    <string name="file_properties_basic_parent_directory">Ylähakemisto</string>
     <string name="file_properties_basic_free_space">Vapaata tilaa</string>
     <string name="file_properties_image">Kuva</string>
     <string name="file_properties_media_dimensions">Mitat</string>
     <string name="file_properties_media_dimensions_format">%1$d \u00d7 %2$d</string>
-    <string name="file_properties_media_date_time">OttopÃ¤ivÃ¤</string>
+    <string name="file_properties_media_date_time">Ottopäivä</string>
     <string name="file_properties_media_coordinates">Koordinaatit</string>
     <string name="file_properties_media_coordinates_format">%1$.3f, %2$.3f</string>
     <string name="file_properties_media_address">Sijainti</string>
@@ -316,7 +316,7 @@
     <string name="file_properties_image_equipment_format">%1$s %2$s</string>
     <string name="file_properties_image_f_number">Aukkokoko</string>
     <string name="file_properties_image_shutter_speed">Suljinnopeus</string>
-    <string name="file_properties_image_focal_length">PolttovÃ¤li</string>
+    <string name="file_properties_image_focal_length">Polttoväli</string>
     <string name="file_properties_image_focal_length_format">%1$.2f mm</string>
     <string name="file_properties_image_photographic_sensitivity_format">ISO %1$d</string>
     <string name="file_properties_image_software">Ohjelmisto</string>
@@ -328,7 +328,7 @@
     <string name="file_properties_audio_artist">Artisti</string>
     <string name="file_properties_audio_album">Albumi</string>
     <string name="file_properties_audio_album_artist">Albumin artisti</string>
-    <string name="file_properties_audio_composer">SÃ¤veltÃ¤jÃ¤</string>
+    <string name="file_properties_audio_composer">Säveltäjä</string>
     <string name="file_properties_audio_disc_number">Levy</string>
     <string name="file_properties_audio_track_number">Kappale</string>
     <string name="file_properties_audio_year">Vuosi</string>
@@ -336,7 +336,7 @@
     <string name="file_properties_media_duration">Kesto</string>
     <string name="file_properties_media_bit_rate">Bitrate</string>
     <string name="file_properties_media_bit_rate_format">%1$d kbps</string>
-    <string name="file_properties_audio_sample_rate">NÃ¤ytteenottotaajuus</string>
+    <string name="file_properties_audio_sample_rate">Näytteenottotaajuus</string>
     <string name="file_properties_audio_sample_rate_format">%1$d Hz</string>
     <string name="file_properties_video">Video</string>
     <string name="file_properties_apk">APK</string>
@@ -344,14 +344,14 @@
     <string name="file_properties_apk_package_name">Pakkauksen nimi</string>
     <string name="file_properties_apk_version">Versio</string>
     <string name="file_properties_apk_version_format">%1$s (%2$d)</string>
-    <string name="file_properties_apk_min_sdk_version">JÃ¤restelmÃ¤n vÃ¤himmÃ¤isversio</string>
-    <string name="file_properties_apk_target_sdk_version">JÃ¤rjestelmÃ¤n kohdeversio</string>
+    <string name="file_properties_apk_min_sdk_version">Järestelmän vähimmäisversio</string>
+    <string name="file_properties_apk_target_sdk_version">Järjestelmän kohdeversio</string>
     <string name="file_properites_apk_sdk_version_format">%1$s (%2$s, %3$d)</string>
-    <string name="file_properties_apk_requested_permissions">KÃ¤yttÃ¶oikeudet</string>
-    <string name="file_properties_apk_requested_permissions_zero">Ei pyydettÃ¤viÃ¤ kÃ¤yttÃ¶oikeuksia</string>
+    <string name="file_properties_apk_requested_permissions">Käyttöoikeudet</string>
+    <string name="file_properties_apk_requested_permissions_zero">Ei pyydettäviä käyttöoikeuksia</string>
     <plurals name="file_properties_apk_requested_permissions_positive_format">
-        <item quantity="one">%1$,d pyydettÃ¤vÃ¤ kÃ¤yttÃ¶oikeus</item>
-        <item quantity="other">%1$,d pyydettÃ¤vÃ¤Ã¤ kÃ¤yttÃ¶oikeutta</item>
+        <item quantity="one">%1$,d pyydettävä käyttöoikeus</item>
+        <item quantity="other">%1$,d pyydettävää käyttöoikeutta</item>
     </plurals>
     <string name="file_properties_apk_signature_digests">Allerkirjoitukset</string>
     <string name="file_properties_apk_signature_digests_empty">Ei kelvollisia allekirjoituksia</string>
@@ -359,7 +359,7 @@
     <string name="storage_file_system_root_title">Root</string>
     <string name="storage_list_title">Tallennustila</string>
     <string name="storage_list_empty">Ei tallennustilaa</string>
-    <string name="storage_add_storage_title">LisÃ¤Ã¤ tallennustila</string>
+    <string name="storage_add_storage_title">Lisää tallennustila</string>
     <string name="storage_add_storage_document_tree">Ulkoinen tallennustila</string>
     <string name="storage_add_storage_ftp_server">FTP-palvelin</string>
     <string name="storage_add_storage_sftp_server">SFTP-palvelin</string>
@@ -367,30 +367,30 @@
     <string name="storage_edit_device_storage_title">Muokkaa laitteen tallennustilaa</string>
     <string name="storage_edit_device_storage_name">Nimi</string>
     <string name="storage_edit_device_storage_path">polku</string>
-    <string name="storage_add_document_tree_title">LisÃ¤Ã¤ ulkoinen tallennustila</string>
+    <string name="storage_add_document_tree_title">Lisää ulkoinen tallennustila</string>
     <string name="storage_edit_document_tree_title">Muokkaa ulkoista tallennustilaa</string>
     <string name="storage_edit_document_tree_name">Nimi</string>
     <string name="storage_edit_document_tree_uri">URI</string>
     <string name="storage_edit_document_tree_path">Polku</string>
     <string name="storage_edit_ftp_server_title_edit">Muokkaa FTP-palvelinta</string>
-    <string name="storage_edit_ftp_server_title_add">LisÃ¤Ã¤ FTP-palvelin</string>
-    <string name="storage_edit_ftp_server_host">IsÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_ftp_server_host_error_empty">SyÃ¶tÃ¤ isÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_ftp_server_host_error_invalid">Virheellinen isÃ¤ntÃ¤nimi</string>
+    <string name="storage_edit_ftp_server_title_add">Lisää FTP-palvelin</string>
+    <string name="storage_edit_ftp_server_host">Isäntänimi</string>
+    <string name="storage_edit_ftp_server_host_error_empty">Syötä isäntänimi</string>
+    <string name="storage_edit_ftp_server_host_error_invalid">Virheellinen isäntänimi</string>
     <string name="storage_edit_ftp_server_port">Portti</string>
     <string name="storage_edit_ftp_server_port_error_invalid">Virheellinen portti</string>
     <string name="storage_edit_ftp_server_path">Polku</string>
-    <string name="storage_edit_ftp_server_path_placeholder">Voidaan jÃ¤ttÃ¤Ã¤ tyhjÃ¤ksi</string>
+    <string name="storage_edit_ftp_server_path_placeholder">Voidaan jättää tyhjäksi</string>
     <string name="storage_edit_ftp_server_name">Nimi</string>
-    <string name="storage_edit_ftp_server_name_placeholder">KÃ¤ytÃ¤ isÃ¤ntÃ¤nimeÃ¤</string>
+    <string name="storage_edit_ftp_server_name_placeholder">Käytä isäntänimeä</string>
     <string name="storage_edit_ftp_server_protocol">Protokolla</string>
     <string name="storage_edit_ftp_server_authentication_type">Tunnistautuminen</string>
     <string-array name="storage_edit_ftp_server_authentication_type_entries">
         <item>Salasana</item>
         <item>Anonyymi</item>
     </string-array>
-    <string name="storage_edit_ftp_server_username">KÃ¤yttÃ¤jÃ¤nimi</string>
-    <string name="storage_edit_ftp_server_username_error_empty">SyÃ¶tÃ¤ kÃ¤yttÃ¤jÃ¤nimi</string>
+    <string name="storage_edit_ftp_server_username">Käyttäjänimi</string>
+    <string name="storage_edit_ftp_server_username_error_empty">Syötä käyttäjänimi</string>
     <string name="storage_edit_ftp_server_password">Salasana</string>
     <string name="storage_edit_ftp_server_mode">Tila</string>
     <string-array name="storage_edit_ftp_server_mode_entries">
@@ -398,64 +398,64 @@
         <item>Passiivinen</item>
     </string-array>
     <string name="storage_edit_ftp_server_encoding">Koodaus</string>
-    <string name="storage_edit_ftp_server_connect_and_add">YhdistÃ¤ ja lisÃ¤Ã¤</string>
-    <string name="storage_edit_ftp_server_add">LisÃ¤Ã¤</string>
+    <string name="storage_edit_ftp_server_connect_and_add">Yhdistä ja lisää</string>
+    <string name="storage_edit_ftp_server_add">Lisää</string>
     <string name="storage_edit_sftp_server_title_edit">Muokkaa SFTP-palvelinta</string>
-    <string name="storage_edit_sftp_server_title_add">LisÃ¤Ã¤ SFTP-palvelin</string>
-    <string name="storage_edit_sftp_server_host">IsÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_sftp_server_host_error_empty">SyÃ¶tÃ¤ isÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_sftp_server_host_error_invalid">Virheellinen isÃ¤ntÃ¤nimi</string>
+    <string name="storage_edit_sftp_server_title_add">Lisää SFTP-palvelin</string>
+    <string name="storage_edit_sftp_server_host">Isäntänimi</string>
+    <string name="storage_edit_sftp_server_host_error_empty">Syötä isäntänimi</string>
+    <string name="storage_edit_sftp_server_host_error_invalid">Virheellinen isäntänimi</string>
     <string name="storage_edit_sftp_server_port">Portti</string>
     <string name="storage_edit_sftp_server_port_error_invalid">Virheellinen portti</string>
     <string name="storage_edit_sftp_server_path">Polku</string>
-    <string name="storage_edit_sftp_server_path_placeholder">Voidaan jÃ¤ttÃ¤Ã¤ tyhjÃ¤ksi</string>
+    <string name="storage_edit_sftp_server_path_placeholder">Voidaan jättää tyhjäksi</string>
     <string name="storage_edit_sftp_server_name">Nimi</string>
-    <string name="storage_edit_sftp_server_name_placeholder">KÃ¤ytÃ¤ isÃ¤ntÃ¤nimeÃ¤</string>
+    <string name="storage_edit_sftp_server_name_placeholder">Käytä isäntänimeä</string>
     <string name="storage_edit_sftp_server_authentication_type">Tunnistautuminen</string>
     <string-array name="storage_edit_sftp_server_authentication_type_entries">
         <item>Salasana</item>
         <item>Julkinen avain</item>
     </string-array>
-    <string name="storage_edit_sftp_server_username">KÃ¤yttÃ¤jÃ¤nimi</string>
-    <string name="storage_edit_sftp_server_username_error_empty">SyÃ¶tÃ¤ kÃ¤yttÃ¤jÃ¤nimi</string>
+    <string name="storage_edit_sftp_server_username">Käyttäjänimi</string>
+    <string name="storage_edit_sftp_server_username_error_empty">Syötä käyttäjänimi</string>
     <string name="storage_edit_sftp_server_password">Salasana</string>
     <string name="storage_edit_sftp_server_private_key">Yksityinen avain</string>
     <string name="storage_edit_sftp_server_private_key_open_file">Avaa tiedosto</string>
-    <string name="storage_edit_sftp_server_private_key_error_empty">SyÃ¶tÃ¤ yksityinen avain</string>
+    <string name="storage_edit_sftp_server_private_key_error_empty">Syötä yksityinen avain</string>
     <string name="storage_edit_sftp_server_private_key_error_invalid">Virheellinen yksityinen avain</string>
     <string name="storage_edit_sftp_server_private_key_password">Ykstityisen avaimen salasana</string>
-    <string name="storage_edit_sftp_server_private_key_password_placeholder">Voidaan jÃ¤ttÃ¤Ã¤ tyhjÃ¤ksi</string>
+    <string name="storage_edit_sftp_server_private_key_password_placeholder">Voidaan jättää tyhjäksi</string>
     <string name="storage_edit_sftp_server_private_key_password_error_invalid">Virheellinen yksityisen avaimen salasana</string>
-    <string name="storage_edit_sftp_server_connect_and_add">YhdistÃ¤ ja lisÃ¤Ã¤</string>
-    <string name="storage_edit_sftp_server_add">LisÃ¤Ã¤</string>
-    <string name="storage_add_lan_smb_server_loading">EtsitÃ¤Ã¤n SMB-palvelimiaâ€¦</string>
-    <string name="storage_add_lan_smb_server_add">LisÃ¤Ã¤ manuaalisesti</string>
+    <string name="storage_edit_sftp_server_connect_and_add">Yhdistä ja lisää</string>
+    <string name="storage_edit_sftp_server_add">Lisää</string>
+    <string name="storage_add_lan_smb_server_loading">Etsitään SMB-palvelimia…</string>
+    <string name="storage_add_lan_smb_server_add">Lisää manuaalisesti</string>
     <string name="storage_edit_smb_server_title_edit">Muokkaa SMB-palvelinta</string>
-    <string name="storage_edit_smb_server_title_add">LisÃ¤Ã¤ SMB-palvelin</string>
-    <string name="storage_edit_smb_server_host">IsÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_smb_server_host_error_empty">SyÃ¶tÃ¤ isÃ¤ntÃ¤nimi</string>
-    <string name="storage_edit_smb_server_host_error_invalid">Virheellinen isÃ¤ntÃ¤nimi</string>
+    <string name="storage_edit_smb_server_title_add">Lisää SMB-palvelin</string>
+    <string name="storage_edit_smb_server_host">Isäntänimi</string>
+    <string name="storage_edit_smb_server_host_error_empty">Syötä isäntänimi</string>
+    <string name="storage_edit_smb_server_host_error_invalid">Virheellinen isäntänimi</string>
     <string name="storage_edit_smb_server_port">Portti</string>
     <string name="storage_edit_smb_server_port_error_invalid">Virheellinen portti</string>
     <string name="storage_edit_smb_server_path">Polku</string>
-    <string name="storage_edit_smb_server_path_placeholder">Voidaan jÃ¤ttÃ¤Ã¤ tyhjÃ¤ksi</string>
+    <string name="storage_edit_smb_server_path_placeholder">Voidaan jättää tyhjäksi</string>
     <string name="storage_edit_smb_server_name">Nimi</string>
-    <string name="storage_edit_smb_server_name_placeholder">KÃ¤ytÃ¤ isÃ¤ntÃ¤nimeÃ¤</string>
+    <string name="storage_edit_smb_server_name_placeholder">Käytä isäntänimeä</string>
     <string name="storage_edit_smb_server_authentication_type">Tunnistautuminen</string>
     <string-array name="storage_edit_smb_server_authentication_type_entries">
         <item>Salasana</item>
         <item>Vieras</item>
         <item>Anonyymi</item>
     </string-array>
-    <string name="storage_edit_smb_server_username">KÃ¤yttÃ¤jÃ¤nimi</string>
-    <string name="storage_edit_smb_server_username_error_empty">SyÃ¶tÃ¤ kÃ¤yttÃ¤jÃ¤nimi</string>
+    <string name="storage_edit_smb_server_username">Käyttäjänimi</string>
+    <string name="storage_edit_smb_server_username_error_empty">Syötä käyttäjänimi</string>
     <string name="storage_edit_smb_server_password">Salasana</string>
     <string name="storage_edit_smb_server_domain">Domain</string>
-    <string name="storage_edit_smb_server_connect_and_add">YhdistÃ¤ ja lisÃ¤Ã¤</string>
-    <string name="storage_edit_smb_server_add">LisÃ¤Ã¤</string>
+    <string name="storage_edit_smb_server_connect_and_add">Yhdistä ja lisää</string>
+    <string name="storage_edit_smb_server_add">Lisää</string>
     <string name="navigation_storage_subtitle_format">%1$s/%2$s vapaana</string>
-    <string name="navigation_add_storage">LisÃ¤Ã¤ tallennustilaâ€¦</string>
-    <string name="navigation_standard_directory_alarms">HÃ¤lytykset</string>
+    <string name="navigation_add_storage">Lisää tallennustila…</string>
+    <string name="navigation_standard_directory_alarms">Hälytykset</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
     <string name="navigation_standard_directory_documents">Dokumentit</string>
     <string name="navigation_standard_directory_downloads">Lataukset</string>
@@ -464,7 +464,7 @@
     <string name="navigation_standard_directory_notifications">Ilmoitukset</string>
     <string name="navigation_standard_directory_pictures">Kuvat</string>
     <string name="navigation_standard_directory_podcasts">Podcastit</string>
-    <string name="navigation_standard_directory_ringtones">SoittoÃ¤Ã¤net</string>
+    <string name="navigation_standard_directory_ringtones">Soittoäänet</string>
     <string name="navigation_standard_directory_qq">QQ</string>
     <string name="navigation_standard_directory_tim">TIM</string>
     <string name="navigation_standard_directory_wechat">WeChat</string>
@@ -476,85 +476,85 @@
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
     <string name="text_editor_save_success">Tallennettu</string>
-    <string name="text_editor_reload_message">Haluatko varmasti ladata tiedoston uudelleen? Tallentamattomat muutokset hÃ¤viÃ¤vÃ¤t.</string>
-    <string name="text_editor_encoding">MerkistÃ¶koodaus</string>
-    <string name="text_editor_close_message">Haluatko varmasti hylÃ¤tÃ¤ tiedoston tallentamattomat muutokset?</string>
+    <string name="text_editor_reload_message">Haluatko varmasti ladata tiedoston uudelleen? Tallentamattomat muutokset häviävät.</string>
+    <string name="text_editor_encoding">Merkistökoodaus</string>
+    <string name="text_editor_close_message">Haluatko varmasti hylätä tiedoston tallentamattomat muutokset?</string>
 
     <string name="ftp_server_title">FTP-palvelin</string>
     <string name="ftp_server_state_title">Tila</string>
-    <string name="ftp_server_state_summary_starting">KÃ¤ynnistetÃ¤Ã¤nâ€¦</string>
-    <string name="ftp_server_state_summary_running">KÃ¤ynnissÃ¤</string>
-    <string name="ftp_server_state_summary_stopping">PysÃ¤ytetÃ¤Ã¤nâ€¦</string>
-    <string name="ftp_server_state_summary_stopped">Ei kÃ¤ynnistettynÃ¤</string>
+    <string name="ftp_server_state_summary_starting">Käynnistetään…</string>
+    <string name="ftp_server_state_summary_running">Käynnissä</string>
+    <string name="ftp_server_state_summary_stopping">Pysäytetään…</string>
+    <string name="ftp_server_state_summary_stopped">Ei käynnistettynä</string>
     <string name="ftp_server_url_title">URL</string>
     <string name="ftp_server_url_summary_no_local_inet_address">Paikallinen IP-osoite on tuntematon</string>
     <string name="ftp_server_url_menu_copy_url">Kopioi URL</string>
     <string name="ftp_server_url_menu_copy_password">Kopioi salasana</string>
-    <string name="ftp_server_add_tile_title">LisÃ¤Ã¤ pika-asetuksiin</string>
+    <string name="ftp_server_add_tile_title">Lisää pika-asetuksiin</string>
     <string name="ftp_server_configuration_title">Asetukset</string>
     <string name="ftp_server_anonymous_login_title">Anonyymi kirjautuminen</string>
-    <string name="ftp_server_username_title">KÃ¤yttÃ¤jÃ¤nimi</string>
+    <string name="ftp_server_username_title">Käyttäjänimi</string>
     <string name="ftp_server_password_title">Salasana</string>
     <string name="ftp_server_port_title">Portti</string>
     <string name="ftp_server_home_directory_title">Juurihakemisto</string>
     <string name="ftp_server_writable_title">Salli kirjoittaminen</string>
     <string name="settings_title">Asetukset</string>
-    <string name="settings_interface_title">KÃ¤yttÃ¶liittymÃ¤</string>
+    <string name="settings_interface_title">Käyttöliittymä</string>
     <string name="settings_locale_title">Kieli</string>
-    <string name="settings_theme_color_title">TeemavÃ¤ri</string>
-    <string name="settings_theme_color_summary">Eniten nÃ¤ytetty vÃ¤ri sovelluksessa</string>
+    <string name="settings_theme_color_title">Teemaväri</string>
+    <string name="settings_theme_color_summary">Eniten näytetty väri sovelluksessa</string>
     <string name="settings_material_design_3_title">Material Design 3</string>
-    <string name="settings_night_mode_title">YÃ¶tila</string>
+    <string name="settings_night_mode_title">Yötila</string>
     <string-array name="settings_night_mode_entries">
-        <item>Seuraa jÃ¤rjestelmÃ¤Ã¤</item>
-        <item>Pois pÃ¤Ã¤ltÃ¤</item>
-        <item>PÃ¤Ã¤ltÃ¤</item>
+        <item>Seuraa järjestelmää</item>
+        <item>Pois päältä</item>
+        <item>Päältä</item>
         <item>Aikaan perustuen</item>
-        <item>VirransÃ¤Ã¤stÃ¶Ã¶n perustue</item>
+        <item>Virransäästöön perustue</item>
     </string-array>
-    <string name="settings_black_night_mode">Musta yÃ¶teema</string>
+    <string name="settings_black_night_mode">Musta yöteema</string>
     <string name="settings_file_list_animation_title">Tiedostolistan anmiaatioita</string>
-    <string name="settings_file_name_ellipsize_title">NÃ¤ytÃ¤ pitkÃ¤ tiedostonimi</string>
+    <string name="settings_file_name_ellipsize_title">Näytä pitkä tiedostonimi</string>
     <string-array name="settings_file_name_ellipsize_entries">
-        <item>LyhennÃ¤ alusta</item>
-        <item>LyhennÃ¤ keskeltÃ¤</item>
-        <item>LyhennÃ¤ lopusta</item>
+        <item>Lyhennä alusta</item>
+        <item>Lyhennä keskeltä</item>
+        <item>Lyhennä lopusta</item>
         <item>Marquee</item>
     </string-array>
     <string name="settings_behavior_title">Toiminta</string>
     <string name="settings_default_directory_title">Oletuskansio</string>
     <string name="settings_standard_directories_title">Standardihakemistot</string>
-    <string name="settings_standard_directories_summary_empty">Standardihakemistoja ei ole otettu kÃ¤yttÃ¶Ã¶n</string>
+    <string name="settings_standard_directories_summary_empty">Standardihakemistoja ei ole otettu käyttöön</string>
     <string name="settings_bookmark_directory_screenshots">Kuvakaappaukset</string>
     <string name="settings_bookmark_directories_title">Kirjanmerkkikansiot</string>
     <string name="settings_bookmark_directories_summary_empty">Ei kirjanmerkkikansioita</string>
-    <string name="settings_root_strategy_title">Root-kÃ¤yttÃ¶oikeus</string>
+    <string name="settings_root_strategy_title">Root-käyttöoikeus</string>
     <plurals name="settings_root_strategy_message_format">
-        <item quantity="one">%1$,d tiedostotoiminto on kÃ¤ynnissÃ¤ ja root-kÃ¤yttÃ¶oikeuden muuttaminen saattaa johtaa odottamattomaan virheeseen. Haluatko varmasti muuttaa asetusta nyt?</item>
-        <item quantity="other">%1$,d tiedostotoimintoa on kÃ¤ynnissÃ¤ ja root-kÃ¤yttÃ¶oikeuden muuttaminen saattaa johtaa odottamattomaan virheeseen. Haluatko varmasti muuttaa asetusta nyt?</item>
+        <item quantity="one">%1$,d tiedostotoiminto on käynnissä ja root-käyttöoikeuden muuttaminen saattaa johtaa odottamattomaan virheeseen. Haluatko varmasti muuttaa asetusta nyt?</item>
+        <item quantity="other">%1$,d tiedostotoimintoa on käynnissä ja root-käyttöoikeuden muuttaminen saattaa johtaa odottamattomaan virheeseen. Haluatko varmasti muuttaa asetusta nyt?</item>
     </plurals>
     <string-array name="settings_root_strategy_entries">
-        <item>Vain normaalikÃ¤yttÃ¶</item>
+        <item>Vain normaalikäyttö</item>
         <item>Automaattinen</item>
-        <item>Vain root-kÃ¤yttÃ¶</item>
+        <item>Vain root-käyttö</item>
     </string-array>
     <string name="settings_archive_file_name_encoding_title">Pakkausten tiedostonimen koodaus</string>
     <string name="settings_open_apk_default_action_title">Avaa Android-pakkaus</string>
     <string-array name="settings_open_apk_default_action_entries">
         <item>Asenna</item>
-        <item>NÃ¤ytÃ¤ sisÃ¤ltÃ¶</item>
-        <item>Kysy, mikÃ¤ toiminto suoritetaan</item>
+        <item>Näytä sisältö</item>
+        <item>Kysy, mikä toiminto suoritetaan</item>
     </string-array>
-    <string name="settings_show_pdf_thumbnail_pre_28_summary">Saattaa aiheuttaa sovelluksen epÃ¤vakauden vanhemmilla Android-versioilla</string>
-    <string name="settings_read_remote_files_for_thumbnail_title">Hae esikatselukuvat etÃ¤tiedostoista</string>
+    <string name="settings_show_pdf_thumbnail_pre_28_summary">Saattaa aiheuttaa sovelluksen epävakauden vanhemmilla Android-versioilla</string>
+    <string name="settings_read_remote_files_for_thumbnail_title">Hae esikatselukuvat etätiedostoista</string>
 
     <string name="about_title">Tietoa</string>
     <string name="about_version_title">Versio</string>
     <string name="about_github_title">Avaa GitHubissa</string>
     <string name="about_licenses_title">Lisenssit</string>
     <string name="about_privacy_policy_title">Tietosuojaseloste</string>
-    <string name="about_author_title">TekijÃ¤</string>
+    <string name="about_author_title">Tekijä</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seuraa GitHubissa</string>
-    <string name="about_author_twitter_title">Seuraa TwitterissÃ¤</string>
+    <string name="about_author_twitter_title">Seuraa Twitterissä</string>
 </resources>

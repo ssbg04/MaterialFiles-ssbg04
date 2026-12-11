@@ -9,6 +9,7 @@ import android.widget.TextView
 import java8.nio.file.Files
 import java8.nio.file.Path
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,7 +21,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.file.FileItem
-import me.zhanghai.android.files.provider.cloud.CloudPath
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 
 object FolderItemCountLoader {
@@ -28,8 +28,9 @@ object FolderItemCountLoader {
     private const val SENTINEL_UNAVAILABLE = -1
 
     private val cache = LruCache<String, Int>(CACHE_MAX_ENTRIES)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val cloudCountSemaphore = Semaphore(3)
+    private val exceptionHandler = CoroutineExceptionHandler { _, _ -> }
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + exceptionHandler)
+    private val remoteCountSemaphore = Semaphore(3)
 
     /** Pure entry counter for deterministic JVM tests and consistent hidden-file rules. */
     fun countEntryNames(entryNames: Sequence<String>, showHiddenFiles: Boolean): Int =
@@ -43,8 +44,7 @@ object FolderItemCountLoader {
 
     fun bind(textView: TextView, file: FileItem, showHiddenFiles: Boolean) {
         val previousJob = textView.getTag(R.id.folder_count_job_tag) as? Job
-        val isSupportedPath = file.path.isLinuxPath || file.path is CloudPath
-        if (!file.attributes.isDirectory || !isSupportedPath) {
+        if (!file.attributes.isDirectory) {
             previousJob?.cancel()
             textView.setTag(R.id.folder_count_job_tag, null)
             textView.setTag(R.id.folder_count_key_tag, null)
@@ -71,10 +71,10 @@ object FolderItemCountLoader {
         textView.text = null
 
         val path = file.path
-        val isCloud = path is CloudPath
+        val isRemote = !path.isLinuxPath
         val job = scope.launch {
-            val count = if (isCloud) {
-                cloudCountSemaphore.withPermit { countDirectoryItems(path, showHiddenFiles) }
+            val count = if (isRemote) {
+                remoteCountSemaphore.withPermit { countDirectoryItems(path, showHiddenFiles) }
             } else {
                 countDirectoryItems(path, showHiddenFiles)
             }

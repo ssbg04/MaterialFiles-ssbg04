@@ -10,7 +10,7 @@
     <string name="app_name">Filetalino</string>
 
     <string name="close">Lukk</string>
-    <string name="copy">KopiÃ©r</string>
+    <string name="copy">Kopiér</string>
     <string name="cut">Klipp ut</string>
     <string name="default_">Standard</string>
     <string name="delete">Slett</string>
@@ -21,22 +21,22 @@
     <string name="error">Feil</string>
     <string name="hide">Skjul</string>
     <string name="install">Installer</string>
-    <string name="keep_editing">Fortsett Ã¥ redigere</string>
-    <string name="loading">Laster inn â€¦</string>
+    <string name="keep_editing">Fortsett å redigere</string>
+    <string name="loading">Laster inn …</string>
     <string name="maybe_later">Kanskje senere</string>
-    <string name="merge">SlÃ¥ sammen</string>
+    <string name="merge">Slå sammen</string>
     <string name="none">Ingen</string>
-    <string name="open_navigation_drawer">Ã…pne uttrekksmenyen</string>
+    <string name="open_navigation_drawer">Åpne uttrekksmenyen</string>
     <string name="paste">Lim inn</string>
-    <string name="refresh">Last inn pÃ¥ nytt</string>
-    <string name="reload">Last inn pÃ¥ nytt</string>
+    <string name="refresh">Last inn på nytt</string>
+    <string name="reload">Last inn på nytt</string>
     <string name="remove">Fjern</string>
     <string name="rename">Gi nytt navn</string>
     <string name="replace">Erstatt</string>
     <string name="reset">Tilbakestill</string>
-    <string name="retry">PrÃ¸v pÃ¥ nytt</string>
+    <string name="retry">Prøv på nytt</string>
     <string name="save">Lagre</string>
-    <string name="search">SÃ¸ke</string>
+    <string name="search">Søke</string>
     <string name="select">Velg</string>
     <string name="select_all">Velg alle</string>
     <string name="share">Del</string>
@@ -48,8 +48,8 @@
     <string name="view">Se innholdet</string>
 
     <!-- android.R.string.app_not_found -->
-    <string name="activity_not_found">Fant ingen apper som kan utfÃ¸re denne handlingen</string>
-    <string name="open_settings">Ã…pne innstillingene</string>
+    <string name="activity_not_found">Fant ingen apper som kan utføre denne handlingen</string>
+    <string name="open_settings">Åpne innstillingene</string>
     <string name="shortcut_created">Snarveien er opprettet</string>
 
     <plurals name="size_in_bytes_format">
@@ -57,60 +57,60 @@
         <item quantity="other">%1$,d byte</item>
     </plurals>
 
-    <string name="all_files_access_rationale_message">Appen trenger tillatelse til Ã¥ administrere alle filer. Gi tillatelse i de kommende systeminnstillingene.</string>
+    <string name="all_files_access_rationale_message">Appen trenger tillatelse til å administrere alle filer. Gi tillatelse i de kommende systeminnstillingene.</string>
     <!-- The allow button before Android 10 was in all-caps. -->
-    <string name="storage_permission_rationale_message">Appen trenger tilgang til filene. Trykk pÃ¥ Â«TILLATÂ» i den kommende systemdialogboksen.</string>
-    <string name="storage_permission_permanently_denied_message">Appen trenger tilgang til filene. Gi Â«LagringÂ»-tillatelsen i systeminnstillingene.</string>
+    <string name="storage_permission_rationale_message">Appen trenger tilgang til filene. Trykk på «TILLAT» i den kommende systemdialogboksen.</string>
+    <string name="storage_permission_permanently_denied_message">Appen trenger tilgang til filene. Gi «Lagring»-tillatelsen i systeminnstillingene.</string>
     <!-- The allow button is in sentence case now. -->
-    <string name="notification_permission_rationale_message">Appen trenger tillatelse til Ã¥ sende varsler om filhandlinger. Trykk pÃ¥ Â«TillatÂ» i den kommende systemdialogboksen.</string>
-    <string name="notification_permission_permanently_denied_message">Appen trenger tillatelse til Ã¥ sende varsler om filhandlinger. Gi Â«VarslerÂ»-tillatelsen i systeminnstillingene.</string>
+    <string name="notification_permission_rationale_message">Appen trenger tillatelse til å sende varsler om filhandlinger. Trykk på «Tillat» i den kommende systemdialogboksen.</string>
+    <string name="notification_permission_permanently_denied_message">Appen trenger tillatelse til å sende varsler om filhandlinger. Gi «Varsler»-tillatelsen i systeminnstillingene.</string>
 
     <string name="notification_channel_background_activity_start_name">Handlinger i bakgrunnen</string>
-    <string name="notification_channel_background_activity_start_description">UtfÃ¸r handlinger mens appen er i bakgrunnen</string>
+    <string name="notification_channel_background_activity_start_description">Utfør handlinger mens appen er i bakgrunnen</string>
     <string name="notification_channel_file_job_name">Filhandlinger</string>
-    <string name="notification_channel_file_job_description">Se og kontrollÃ©r filhandlinger</string>
+    <string name="notification_channel_file_job_description">Se og kontrollér filhandlinger</string>
     <string name="notification_channel_ftp_server_name">FTP-tjener</string>
-    <string name="notification_channel_ftp_server_description">Se og kontrollÃ©r FTP-tjeneren</string>
+    <string name="notification_channel_ftp_server_description">Se og kontrollér FTP-tjeneren</string>
 
     <string name="file_action_archive_password_title">Passord kreves</string>
-    <string name="file_action_archive_password_message_format">Â«%1$sÂ» er passordbeskyttet.</string>
-    <string name="file_action_archive_password_error_empty">Passord kan ikke vÃ¦re tomt</string>
+    <string name="file_action_archive_password_message_format">«%1$s» er passordbeskyttet.</string>
+    <string name="file_action_archive_password_error_empty">Passord kan ikke være tomt</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
         <item quantity="one">Forbereder komprimering av %1$,d fil (%2$s)</item>
         <item quantity="other">Forbereder komprimering av %1$,d filer (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Komprimerer Â«%1$sÂ» til Â«%2$sÂ»</string>
+    <string name="file_job_archive_notification_title_one_format">Komprimerer «%1$s» til «%2$s»</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="one">Komprimerer %1$,d fil til Â«%2$sÂ»</item>
-        <item quantity="other">Komprimerer %1$,d filer til Â«%2$sÂ»</item>
+        <item quantity="one">Komprimerer %1$,d fil til «%2$s»</item>
+        <item quantity="other">Komprimerer %1$,d filer til «%2$s»</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
         <item quantity="one">Forbereder kopiering av %1$,d fil (%2$s)</item>
         <item quantity="other">Forbereder kopiering av %1$,d filer (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Kopierer Â«%1$sÂ» til Â«%2$sÂ»</string>
+    <string name="file_job_copy_notification_title_one_format">Kopierer «%1$s» til «%2$s»</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="one">Kopierer %1$,d fil til Â«%2$sÂ»</item>
-        <item quantity="other">Kopierer %1$,d filer til Â«%2$sÂ»</item>
+        <item quantity="one">Kopierer %1$,d fil til «%2$s»</item>
+        <item quantity="other">Kopierer %1$,d filer til «%2$s»</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
         <item quantity="one">Forbereder utpakkingen av %1$,d fil (%2$s)</item>
         <item quantity="other">Forbereder utpakking av %1$,d filer (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Pakker ut Â«%1$sÂ» til Â«%2$sÂ»</string>
+    <string name="file_job_extract_notification_title_one_format">Pakker ut «%1$s» til «%2$s»</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="one">Pakker ut %1$,d fil til Â«%2$sÂ»</item>
-        <item quantity="other">Pakker ut %1$,d filer til Â«%2$sÂ»</item>
+        <item quantity="one">Pakker ut %1$,d fil til «%2$s»</item>
+        <item quantity="other">Pakker ut %1$,d filer til «%2$s»</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
         <item quantity="one">Forbereder flytting av %1$,d fil (%2$s)</item>
         <item quantity="other">Forbereder flytting av %1$,d filer (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">Flytter Â«%1$sÂ» til Â«%2$sÂ»</string>
+    <string name="file_job_move_notification_title_one_format">Flytter «%1$s» til «%2$s»</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="one">Flytter %1$,d fil til Â«%2$sÂ»</item>
-        <item quantity="other">Flytter %1$,d filer til Â«%2$sÂ»</item>
+        <item quantity="one">Flytter %1$,d fil til «%2$s»</item>
+        <item quantity="other">Flytter %1$,d filer til «%2$s»</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
@@ -118,7 +118,7 @@
         <item quantity="one">Forbereder sletting av %1$,d fil</item>
         <item quantity="other">Forbereder sletting av %1$,d filer</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Sletter Â«%1$sÂ»</string>
+    <string name="file_job_delete_notification_title_one_format">Sletter «%1$s»</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
         <item quantity="one">Sletter %1$,d fil</item>
         <item quantity="other">Sletter %1$,d filer</item>
@@ -127,7 +127,7 @@
         <item quantity="one">Forbereder endring av eier for %1$,d fil</item>
         <item quantity="other">Forbereder endring av eier for %1$,d filer</item>
     </plurals>
-    <string name="file_job_set_owner_notification_title_one_format">Endrer eier for Â«%1$sÂ»</string>
+    <string name="file_job_set_owner_notification_title_one_format">Endrer eier for «%1$s»</string>
     <plurals name="file_job_set_owner_notification_title_multiple_format">
         <item quantity="one">Endrer eier for %1$,d fil</item>
         <item quantity="other">Endrer eier for %1$,d filer</item>
@@ -136,7 +136,7 @@
         <item quantity="one">Forbereder endring av gruppe for %1$,d fil</item>
         <item quantity="other">Forbereder endring av gruppe for %1$,d filer</item>
     </plurals>
-    <string name="file_job_set_group_notification_title_one_format">Endrer gruppe for Â«%1$sÂ»</string>
+    <string name="file_job_set_group_notification_title_one_format">Endrer gruppe for «%1$s»</string>
     <plurals name="file_job_set_group_notification_title_multiple_format">
         <item quantity="one">Endrer gruppe for %1$,d fil</item>
         <item quantity="other">Enrer gruppe for %1$,d filer</item>
@@ -145,7 +145,7 @@
         <item quantity="one">Forbereder endring av modus for %1$,d fil</item>
         <item quantity="other">Forbereder endring av modus for %1$,d filer</item>
     </plurals>
-    <string name="file_job_set_mode_notification_title_one_format">Endrer modus for Â«%1$sÂ»</string>
+    <string name="file_job_set_mode_notification_title_one_format">Endrer modus for «%1$s»</string>
     <plurals name="file_job_set_mode_notification_title_multiple_format">
         <item quantity="one">Endrer modus for %1$,d fil</item>
         <item quantity="other">Endrer modus for %1$,d filer</item>
@@ -154,7 +154,7 @@
         <item quantity="one">Forbereder endring av SElinux-kontekst for %1$,d fil</item>
         <item quantity="other">Forbereder endring av SElinux-kontekst for %1$,d filer</item>
     </plurals>
-    <string name="file_job_set_selinux_context_notification_title_one_format">Endrer SELinux-kontekst for Â«%1$sÂ»</string>
+    <string name="file_job_set_selinux_context_notification_title_one_format">Endrer SELinux-kontekst for «%1$s»</string>
     <plurals name="file_job_set_selinux_context_notification_title_multiple_format">
         <item quantity="one">Endrer SELinux-kontekst for %1$,d fil</item>
         <item quantity="other">Endrer SELinux-kontekst for %1$,d filer</item>
@@ -163,84 +163,84 @@
         <item quantity="one">Forbereder tilbakestilling av SELinux-kontekst for %1$,d fil</item>
         <item quantity="other">Forbereder gjenoppretting av SELinux-kontekst for %1$,d filer</item>
     </plurals>
-    <string name="file_job_restore_selinux_context_notification_title_one_format">Gjenoppretter SELinux-kontekst for Â«%1$sÂ»</string>
+    <string name="file_job_restore_selinux_context_notification_title_one_format">Gjenoppretter SELinux-kontekst for «%1$s»</string>
     <plurals name="file_job_restore_selinux_context_notification_title_multiple_format">
         <item quantity="one">Gjenoppretter SELinux-kontekst for %1$,d fil</item>
         <item quantity="other">Gjenoppretter SELinux-kontekst for %1$,d filer</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
-    <string name="file_job_write_notification_title_format">Skriver til Â«%1$sÂ»</string>
+    <string name="file_job_write_notification_title_format">Skriver til «%1$s»</string>
     <string name="file_job_create_error_title">Feil under oppretting</string>
-    <string name="file_job_create_error_message_format">Det oppsto en feil under opprettingen av Â«%1$sÂ».\n%2$s</string>
+    <string name="file_job_create_error_message_format">Det oppsto en feil under opprettingen av «%1$s».\n%2$s</string>
     <string name="file_job_cannot_copy_into_itself_title">Kan ikke kopiere en mappe inn i seg selv</string>
     <string name="file_job_cannot_extract_into_itself_title">Kan ikke pakke ut en mappe inn i seg selv</string>
     <string name="file_job_cannot_move_into_itself_title">Kan ikke flytte en mappe inn i seg selv</string>
-    <string name="file_job_cannot_copy_move_into_itself_message">MÃ¥lmappen er inne i kildemappen.</string>
+    <string name="file_job_cannot_copy_move_into_itself_message">Målmappen er inne i kildemappen.</string>
     <string name="file_job_cannot_copy_over_itself_title">Kan ikke kopiere en fil over seg selv</string>
     <string name="file_job_cannot_extract_over_itself_title">Kan ikke pakke ut en fil over seg selv</string>
     <string name="file_job_cannot_move_over_itself_title">Kan ikke flytte en fil over seg selv</string>
-    <string name="file_job_cannot_copy_move_over_itself_message">Kildefilen ville blitt overskrevet av mÃ¥lfilen.</string>
-    <string name="file_job_replace_title_format">Vil du erstatte Â«%1$sÂ»-filen?</string>
-    <string name="file_job_replace_message_format">En annen fil med det samme navnet finnes allerede i Â«%1$sÂ».\nÃ… erstatte den vil overskrive innholdet til filen.</string>
+    <string name="file_job_cannot_copy_move_over_itself_message">Kildefilen ville blitt overskrevet av målfilen.</string>
+    <string name="file_job_replace_title_format">Vil du erstatte «%1$s»-filen?</string>
+    <string name="file_job_replace_message_format">En annen fil med det samme navnet finnes allerede i «%1$s».\nÅ erstatte den vil overskrive innholdet til filen.</string>
     <string name="file_job_replace_target_name">Opprinnelig fil</string>
     <string name="file_job_replace_source_name">Erstatt med</string>
-    <string name="file_job_merge_title_format">Vil du slÃ¥ sammen mappen Â«%1$sÂ»?</string>
-    <string name="file_job_merge_copy_message_format">SammenslÃ¥ing vil be om bekreftelse fÃ¸r noen av filene i mappen som er i konflikt blir erstattet med filene som blir kopiert.</string>
-    <string name="file_job_merge_extract_message_format">SammenslÃ¥ing vil be om bekreftelse fÃ¸r noen av filene i mappen som er i konflikt blir erstattet med filene som blir pakket ut.</string>
-    <string name="file_job_merge_move_message_format">SammenslÃ¥ing vil be om bekreftelse fÃ¸r noen av filene i mappen som er i konflikt blir erstattet med filene som blir flyttet.</string>
+    <string name="file_job_merge_title_format">Vil du slå sammen mappen «%1$s»?</string>
+    <string name="file_job_merge_copy_message_format">Sammenslåing vil be om bekreftelse før noen av filene i mappen som er i konflikt blir erstattet med filene som blir kopiert.</string>
+    <string name="file_job_merge_extract_message_format">Sammenslåing vil be om bekreftelse før noen av filene i mappen som er i konflikt blir erstattet med filene som blir pakket ut.</string>
+    <string name="file_job_merge_move_message_format">Sammenslåing vil be om bekreftelse før noen av filene i mappen som er i konflikt blir erstattet med filene som blir flyttet.</string>
     <string name="file_job_merge_target_name">Opprinnelig mappe</string>
-    <string name="file_job_merge_source_name">SlÃ¥ sammen med</string>
-    <string name="file_job_conflict_show_name">Velg et nytt navn for mÃ¥let</string>
+    <string name="file_job_merge_source_name">Slå sammen med</string>
+    <string name="file_job_conflict_show_name">Velg et nytt navn for målet</string>
     <string name="file_job_conflict_name_hint">Nytt navn</string>
-    <string name="file_job_archive_error_title_format">Feil under komprimering av Â«%1$sÂ»</string>
-    <string name="file_job_archive_error_message_format">Det oppsto en feil under komprimering av filen inn i Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_copy_error_title_format">Feil under kopiering av Â«%1$sÂ»</string>
-    <string name="file_job_copy_error_message_format">Det oppsto en feil under kopiering av filen inn i Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_extract_error_title_format">Feil under utpakking av Â«%1$sÂ»</string>
-    <string name="file_job_extract_error_message_format">Det oppsto en feil under utpakking av filen inn i Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_move_error_title_format">Feil under flytting av Â«%1$sÂ»</string>
-    <string name="file_job_move_error_message_format">Det oppsto en feil under flytting av filen inn i Â«%1$sÂ».\n%2$s</string>
+    <string name="file_job_archive_error_title_format">Feil under komprimering av «%1$s»</string>
+    <string name="file_job_archive_error_message_format">Det oppsto en feil under komprimering av filen inn i «%1$s».\n%2$s</string>
+    <string name="file_job_copy_error_title_format">Feil under kopiering av «%1$s»</string>
+    <string name="file_job_copy_error_message_format">Det oppsto en feil under kopiering av filen inn i «%1$s».\n%2$s</string>
+    <string name="file_job_extract_error_title_format">Feil under utpakking av «%1$s»</string>
+    <string name="file_job_extract_error_message_format">Det oppsto en feil under utpakking av filen inn i «%1$s».\n%2$s</string>
+    <string name="file_job_move_error_title_format">Feil under flytting av «%1$s»</string>
+    <string name="file_job_move_error_message_format">Det oppsto en feil under flytting av filen inn i «%1$s».\n%2$s</string>
     <string name="file_job_delete_error_title">Feil under sletting</string>
-    <string name="file_job_delete_error_message_format">Det oppsto en feil under sletting av Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_rename_error_title_format">Feil under endring av navn for Â«%1$sÂ»</string>
-    <string name="file_job_rename_error_message_format">Det oppsto en feil under endring av filnavnet til Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">Feil under endring av eier for Â«%1$sÂ»</string>
-    <string name="file_job_set_owner_error_message_format">Det oppsto en feil under endring av eier til Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">Feil under endring av gruppe for Â«%1$sÂ»</string>
-    <string name="file_job_set_group_error_message_format">Det oppsto en feil under endring av gruppe til Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_set_mode_error_title_format">Feil under endring av modus for Â«%1$sÂ»</string>
-    <string name="file_job_set_mode_error_message_format">Det oppsto en feil under endring av modus til Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_set_selinux_context_error_title_format">Feil under endring av SELinux-kontekst for Â«%1$sÂ»</string>
-    <string name="file_job_set_selinux_context_error_message_format">Det oppsto en feil under endring av SELinux-kontekst til Â«%1$sÂ».\n%2$s</string>
+    <string name="file_job_delete_error_message_format">Det oppsto en feil under sletting av «%1$s».\n%2$s</string>
+    <string name="file_job_rename_error_title_format">Feil under endring av navn for «%1$s»</string>
+    <string name="file_job_rename_error_message_format">Det oppsto en feil under endring av filnavnet til «%1$s».\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">Feil under endring av eier for «%1$s»</string>
+    <string name="file_job_set_owner_error_message_format">Det oppsto en feil under endring av eier til «%1$s».\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">Feil under endring av gruppe for «%1$s»</string>
+    <string name="file_job_set_group_error_message_format">Det oppsto en feil under endring av gruppe til «%1$s».\n%2$s</string>
+    <string name="file_job_set_mode_error_title_format">Feil under endring av modus for «%1$s»</string>
+    <string name="file_job_set_mode_error_message_format">Det oppsto en feil under endring av modus til «%1$s».\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_title_format">Feil under endring av SELinux-kontekst for «%1$s»</string>
+    <string name="file_job_set_selinux_context_error_message_format">Det oppsto en feil under endring av SELinux-kontekst til «%1$s».\n%2$s</string>
     <string name="file_job_restore_selinux_context_error_title">Feil under gjenoppretting av SELinux-kontekst</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Det oppsto en feil under gjenoppretting av SELinux-kontekst for Â«%1$sÂ».\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Det oppsto en feil under gjenoppretting av SELinux-kontekst for «%1$s».\n%2$s</string>
     <string name="file_job_write_error_title">Feil under skriving</string>
-    <string name="file_job_write_error_message_format">Det oppsto en feil under skriving til Â«%1$sÂ».\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Det oppsto en feil under henting av informasjon om Â«%1$sÂ».</string>
-    <string name="file_job_remount_format">Koble til Â«%1$sÂ» pÃ¥ nytt med lese- og skrivetilgang</string>
-    <string name="file_job_remount_loading_format">Kobler til Â«%1$sÂ» pÃ¥ nytt med lese- og skrivetilgang â€¦</string>
-    <string name="file_job_remount_success_format">Â«%1$sÂ» er koblet til pÃ¥ nytt med lese- og skrivetilgang</string>
-    <string name="file_job_action_all">Bruk denne handlingen pÃ¥ alle filene</string>
+    <string name="file_job_write_error_message_format">Det oppsto en feil under skriving til «%1$s».\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Det oppsto en feil under henting av informasjon om «%1$s».</string>
+    <string name="file_job_remount_format">Koble til «%1$s» på nytt med lese- og skrivetilgang</string>
+    <string name="file_job_remount_loading_format">Kobler til «%1$s» på nytt med lese- og skrivetilgang …</string>
+    <string name="file_job_remount_success_format">«%1$s» er koblet til på nytt med lese- og skrivetilgang</string>
+    <string name="file_job_action_all">Bruk denne handlingen på alle filene</string>
 
     <string name="file_open_apk_message">Denne filen er en Android-pakke. Vil du installere den eller se innholdet i den?</string>
-    <string name="file_open_as_title">Ã…pne som â€¦</string>
-    <string name="file_open_as_title_format">Ã…pne Â«%1$sÂ» som</string>
+    <string name="file_open_as_title">Åpne som …</string>
+    <string name="file_open_as_title_format">Åpne «%1$s» som</string>
     <string name="file_open_as_type_text">Tekst</string>
     <string name="file_open_as_type_image">Bilde</string>
     <string name="file_open_as_type_audio">Lyd</string>
     <string name="file_open_as_type_video">Video</string>
     <string name="file_open_as_type_directory">Mappe</string>
     <string name="file_open_as_type_any">Annet</string>
-    <string name="file_install_apk_from_background_title_format">Â«%1$sÂ» er klar til installering</string>
-    <string name="file_install_apk_from_background_text">Trykk for Ã¥ installere</string>
-    <string name="file_open_from_background_title_format">Â«%1$sÂ» er klar til Ã¥pning</string>
-    <string name="file_open_from_background_text">Trykk for Ã¥ Ã¥pne</string>
-    <string name="file_name_error_empty">Filnavnet kan ikke vÃ¦re tomt</string>
+    <string name="file_install_apk_from_background_title_format">«%1$s» er klar til installering</string>
+    <string name="file_install_apk_from_background_text">Trykk for å installere</string>
+    <string name="file_open_from_background_title_format">«%1$s» er klar til åpning</string>
+    <string name="file_open_from_background_text">Trykk for å åpne</string>
+    <string name="file_name_error_empty">Filnavnet kan ikke være tomt</string>
     <string name="file_name_error_invalid">Ugyldig filnavn</string>
     <string name="file_name_error_already_exists">Det finnes allerede en fil med dette navnet</string>
-    <string name="file_replace_message_format">Vil du erstatte Â«%1$sÂ»?</string>
-    <string name="file_delete_message_file_format">Vil du slette Â«%1$sÂ»?</string>
-    <string name="file_delete_message_directory_format">Vil du slette Â«%1$sÂ»-mappen og innholdet i den?</string>
+    <string name="file_replace_message_format">Vil du erstatte «%1$s»?</string>
+    <string name="file_delete_message_file_format">Vil du slette «%1$s»?</string>
+    <string name="file_delete_message_directory_format">Vil du slette «%1$s»-mappen og innholdet i den?</string>
     <plurals name="file_delete_message_multiple_files_format">
         <item quantity="one">Vil du slette %1$,d fil?</item>
         <item quantity="other">Vil du slette %1$,d filer?</item>
@@ -281,30 +281,30 @@
         <item quantity="other">%1$,d mapper</item>
     </plurals>
     <string name="file_list_subtitle_separator">,\u0020</string>
-    <string name="file_list_path_error_empty">Banen kan ikke vÃ¦re tom</string>
+    <string name="file_list_path_error_empty">Banen kan ikke være tom</string>
     <string name="file_list_path_error_invalid">Ugyldig bane</string>
-    <string name="file_list_action_view_sort">Se og sortÃ©r</string>
+    <string name="file_list_action_view_sort">Se og sortér</string>
     <string name="file_list_action_view_list">Liste</string>
     <string name="file_list_action_view_grid">Rutenett</string>
     <string name="file_list_action_sort_by_name">Navn</string>
     <string name="file_list_action_sort_by_type">Type</string>
-    <string name="file_list_action_sort_by_size">StÃ¸rrelse</string>
+    <string name="file_list_action_sort_by_size">Størrelse</string>
     <string name="file_list_action_sort_by_last_modified">Sist endret</string>
     <string name="file_list_action_sort_order_ascending">Stigende</string>
-    <string name="file_list_action_sort_directories_first">Mapper fÃ¸rst</string>
+    <string name="file_list_action_sort_directories_first">Mapper først</string>
     <string name="file_list_action_view_sort_path_specific">Kun for denne mappen</string>
     <string name="file_list_action_new_task">Nytt vindu</string>
-    <string name="file_list_action_navigate_up">GÃ¥ opp</string>
-    <string name="file_list_action_navigate_to">GÃ¥ til</string>
+    <string name="file_list_action_navigate_up">Gå opp</string>
+    <string name="file_list_action_navigate_to">Gå til</string>
     <string name="file_list_action_show_hidden_files">Vis skjulte filer</string>
-    <string name="file_list_action_copy_path">KopiÃ©r bane</string>
-    <string name="file_list_action_open_in_terminal">Ã…pne i terminalen</string>
+    <string name="file_list_action_copy_path">Kopiér bane</string>
+    <string name="file_list_action_open_in_terminal">Åpne i terminalen</string>
     <string name="file_list_action_add_bookmark">Legg til bokmerke</string>
     <string name="file_list_action_create_shortcut">Opprett snarvei</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Ã…pne i et nytt vindu</string>
+    <string name="file_list_breadcrumb_action_open_in_new_task">Åpne i et nytt vindu</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Filnavn</string>
-    <string name="file_list_open_current_directory_format">Velg Â«%1$sÂ»</string>
+    <string name="file_list_open_current_directory_format">Velg «%1$s»</string>
     <string name="file_list_paste_move_title_format">Flytter %1$,d</string>
     <string name="file_list_paste_copy_title_format">Kopierer %1$,d</string>
     <string name="file_list_paste_extract_title_format">Pakker ut %1$,d</string>
@@ -314,29 +314,29 @@
     <string name="file_list_action_create_directory">Mappe</string>
 
     <string name="file_item_description_separator">\u0020\u0020\u0020\u0020</string>
-    <string name="file_item_action_open_with">Ã…pne med</string>
+    <string name="file_item_action_open_with">Åpne med</string>
     <string name="file_item_action_extract">Pakk ut</string>
     <string name="file_item_action_archive">Komprimer</string>
     <string name="file_item_action_properties">Egenskaper</string>
 
-    <string name="file_properties_title_format">Egenskaper for Â«%1$sÂ»</string>
+    <string name="file_properties_title_format">Egenskaper for «%1$s»</string>
     <string name="file_properties_basic">Generelt</string>
     <string name="file_properties_basic_name">Navn</string>
     <string name="file_properties_basic_type">Type</string>
     <string name="file_properties_basic_type_format">%1$s (%2$s)</string>
     <string name="file_properties_basic_type_symbolic_link_format">Lenke til %1$s (%2$s)</string>
-    <string name="file_properties_basic_symbolic_link_target">LenkemÃ¥l</string>
-    <string name="file_properties_basic_size">StÃ¸rrelse</string>
+    <string name="file_properties_basic_symbolic_link_target">Lenkemål</string>
+    <string name="file_properties_basic_size">Størrelse</string>
     <string name="file_properties_basic_size_with_human_readable_format">%1$s (%2$s)</string>
     <string name="file_properties_basic_contents">Innhold</string>
     <plurals name="file_properties_basic_contents_format">
-        <item quantity="one">%1$,d fil, med stÃ¸rrelse %2$s</item>
+        <item quantity="one">%1$,d fil, med størrelse %2$s</item>
         <item quantity="other">%1$,d filer, totalt %2$s</item>
     </plurals>
     <string name="file_properties_basic_last_modification_time">Sist endret</string>
     <string name="file_properties_basic_parent_directory">Overordnet mappe</string>
     <string name="file_properties_basic_archive_file">Arkivfil</string>
-    <string name="file_properties_basic_archive_entry">ArkivoppfÃ¸ring</string>
+    <string name="file_properties_basic_archive_entry">Arkivoppføring</string>
     <string name="file_properties_basic_free_space">Ledig plass</string>
     <string name="file_properties_permission">Tillatelser</string>
     <string name="file_properties_permission_owner">Eier</string>
@@ -353,24 +353,24 @@
     <string-array name="file_properties_permission_set_mode_normal_mode_bits_file">
         <item>Lese</item>
         <item>Skrive</item>
-        <item>KjÃ¸re</item>
+        <item>Kjøre</item>
     </string-array>
     <string-array name="file_properties_permission_set_mode_normal_mode_bits_directory">
         <item>Lese</item>
         <item>Skrive</item>
-        <item>SÃ¸ke</item>
+        <item>Søke</item>
     </string-array>
     <string name="file_properties_permission_set_mode_special">Spesielt</string>
     <string-array name="file_properties_permission_set_mode_special_mode_bits">
         <item>Angi UID</item>
         <item>Angi GID</item>
-        <item>LÃ¥st</item>
+        <item>Låst</item>
     </string-array>
-    <string name="file_properties_permission_set_mode_uppercase_x">Ikke legg til Â«KjÃ¸rÂ» pÃ¥ underfilene</string>
+    <string name="file_properties_permission_set_mode_uppercase_x">Ikke legg til «Kjør» på underfilene</string>
     <string name="file_properties_permission_selinux_context">SELinux-kontekst</string>
     <string name="file_properties_permission_set_selinux_context_title">Endre SELinux-kontekst</string>
     <string name="file_properties_permission_set_selinux_context_restore">Gjenopprett</string>
-    <string name="file_properties_permission_recursive">Bruk pÃ¥ alle underfilene</string>
+    <string name="file_properties_permission_recursive">Bruk på alle underfilene</string>
     <string name="file_properties_image">Bilde</string>
     <string name="file_properties_media_dimensions">Dimensjoner</string>
     <string name="file_properties_media_dimensions_format">%1$d \u00d7 %2$d</string>
@@ -378,7 +378,7 @@
     <string name="file_properties_media_coordinates">Koordinater</string>
     <string name="file_properties_media_coordinates_format">%1$.3f, %2$.3f</string>
     <string name="file_properties_media_address">Posisjon</string>
-    <string name="file_properties_image_gps_altitude">HÃ¸yde over havet</string>
+    <string name="file_properties_image_gps_altitude">Høyde over havet</string>
     <string name="file_properties_image_gps_altitude_format">%1$,.3f m</string>
     <string name="file_properties_image_equipment">Kamera</string>
     <string name="file_properties_image_equipment_format">%1$s %2$s</string>
@@ -400,7 +400,7 @@
     <string name="file_properties_audio_composer">Komponist</string>
     <string name="file_properties_audio_disc_number">Disk</string>
     <string name="file_properties_audio_track_number">Spor</string>
-    <string name="file_properties_audio_year">Ã…r</string>
+    <string name="file_properties_audio_year">År</string>
     <string name="file_properties_audio_genre">Sjanger</string>
     <string name="file_properties_media_duration">Varighet</string>
     <string name="file_properties_media_bit_rate">Bithastighet</string>
@@ -414,7 +414,7 @@
     <string name="file_properties_apk_version">Versjon</string>
     <string name="file_properties_apk_version_format">%1$s (%2$d)</string>
     <string name="file_properties_apk_min_sdk_version">Minimum systemversjon</string>
-    <string name="file_properties_apk_target_sdk_version">MÃ¥lsystemversjon</string>
+    <string name="file_properties_apk_target_sdk_version">Målsystemversjon</string>
     <string name="file_properites_apk_sdk_version_format">%1$s (%2$s, %3$d)</string>
     <string name="file_properties_apk_requested_permissions">Tillatelser</string>
     <string name="file_properties_apk_requested_permissions_zero">Ingen tillatelser er forespurt</string>
@@ -440,7 +440,7 @@
     <string name="storage_add_storage_sftp_server">SFTP-tjener</string>
     <string name="storage_add_storage_smb_server">SMB-tjener</string>
     <string name="storage_add_storage_webdav_server">WebDAV-tjener</string>
-    <string name="storage_edit_device_storage_title">Rediger lagring pÃ¥ enheten</string>
+    <string name="storage_edit_device_storage_title">Rediger lagring på enheten</string>
     <string name="storage_edit_device_storage_name">Navn</string>
     <string name="storage_edit_device_storage_path">Bane</string>
     <string name="storage_add_external_storage_shortcut_title">Legg til snarvei til ekstern lagring</string>
@@ -461,7 +461,7 @@
     <string name="storage_edit_ftp_server_port">Port</string>
     <string name="storage_edit_ftp_server_port_error_invalid">Ugyldig port</string>
     <string name="storage_edit_ftp_server_path">Bane</string>
-    <string name="storage_edit_ftp_server_path_placeholder">Kan vÃ¦re tomt</string>
+    <string name="storage_edit_ftp_server_path_placeholder">Kan være tomt</string>
     <string name="storage_edit_ftp_server_name">Navn</string>
     <string name="storage_edit_ftp_server_name_placeholder">Bruk vertsnavn</string>
     <string name="storage_edit_ftp_server_protocol">Protokoll</string>
@@ -489,27 +489,27 @@
     <string name="storage_edit_sftp_server_port">Port</string>
     <string name="storage_edit_sftp_server_port_error_invalid">Ugyldig port</string>
     <string name="storage_edit_sftp_server_path">Bane</string>
-    <string name="storage_edit_sftp_server_path_placeholder">Kan vÃ¦re tomt</string>
+    <string name="storage_edit_sftp_server_path_placeholder">Kan være tomt</string>
     <string name="storage_edit_sftp_server_name">Navn</string>
     <string name="storage_edit_sftp_server_name_placeholder">Bruk vertsnavn</string>
     <string name="storage_edit_sftp_server_authentication_type">Autentisering</string>
     <string-array name="storage_edit_sftp_server_authentication_type_entries">
         <item>Passord</item>
-        <item>Offentlig nÃ¸kkel</item>
+        <item>Offentlig nøkkel</item>
     </string-array>
     <string name="storage_edit_sftp_server_username">Brukernavn</string>
     <string name="storage_edit_sftp_server_username_error_empty">Skriv inn et brukernavn</string>
     <string name="storage_edit_sftp_server_password">Passord</string>
-    <string name="storage_edit_sftp_server_private_key">Privat nÃ¸kkel</string>
-    <string name="storage_edit_sftp_server_private_key_open_file">Ã…pne fil</string>
-    <string name="storage_edit_sftp_server_private_key_error_empty">Skriv inn en privat nÃ¸kkel</string>
-    <string name="storage_edit_sftp_server_private_key_error_invalid">Ugyldig privat nÃ¸kkel</string>
-    <string name="storage_edit_sftp_server_private_key_password">Passord for privat nÃ¸kkel</string>
-    <string name="storage_edit_sftp_server_private_key_password_placeholder">Kan vÃ¦re tomt</string>
-    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Ugyldig passord for privat nÃ¸kkel</string>
+    <string name="storage_edit_sftp_server_private_key">Privat nøkkel</string>
+    <string name="storage_edit_sftp_server_private_key_open_file">Åpne fil</string>
+    <string name="storage_edit_sftp_server_private_key_error_empty">Skriv inn en privat nøkkel</string>
+    <string name="storage_edit_sftp_server_private_key_error_invalid">Ugyldig privat nøkkel</string>
+    <string name="storage_edit_sftp_server_private_key_password">Passord for privat nøkkel</string>
+    <string name="storage_edit_sftp_server_private_key_password_placeholder">Kan være tomt</string>
+    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Ugyldig passord for privat nøkkel</string>
     <string name="storage_edit_sftp_server_connect_and_add">Koble til og legg til</string>
     <string name="storage_edit_sftp_server_add">Legg til</string>
-    <string name="storage_add_lan_smb_server_loading">SÃ¸ker etter SMB-tjenere â€¦</string>
+    <string name="storage_add_lan_smb_server_loading">Søker etter SMB-tjenere …</string>
     <string name="storage_add_lan_smb_server_add">Legg til manuelt</string>
     <string name="storage_edit_smb_server_title_edit">Rediger SMB-tjener</string>
     <string name="storage_edit_smb_server_title_add">Legg til SMB-tjener</string>
@@ -519,7 +519,7 @@
     <string name="storage_edit_smb_server_port">Port</string>
     <string name="storage_edit_smb_server_port_error_invalid">Ugyldig port</string>
     <string name="storage_edit_smb_server_path">Bane</string>
-    <string name="storage_edit_smb_server_path_placeholder">Kan vÃ¦re tomt</string>
+    <string name="storage_edit_smb_server_path_placeholder">Kan være tomt</string>
     <string name="storage_edit_smb_server_name">Navn</string>
     <string name="storage_edit_smb_server_name_placeholder">Bruk vertsnavn</string>
     <string name="storage_edit_smb_server_authentication_type">Autentisering</string>
@@ -542,7 +542,7 @@
     <string name="storage_edit_webdav_server_port">Port</string>
     <string name="storage_edit_webdav_server_port_error_invalid">Ugyldig port</string>
     <string name="storage_edit_webdav_server_path">Bane</string>
-    <string name="storage_edit_webdav_server_path_placeholder">Kan vÃ¦re tomt</string>
+    <string name="storage_edit_webdav_server_path_placeholder">Kan være tomt</string>
     <string name="storage_edit_webdav_server_name">Navn</string>
     <string name="storage_edit_webdav_server_name_placeholder">Bruk vertsnavn</string>
     <string name="storage_edit_webdav_server_protocol">Protokoll</string>
@@ -561,7 +561,7 @@
     <string name="storage_edit_webdav_server_add">Legg til</string>
 
     <string name="navigation_storage_subtitle_format">%1$s av %2$s ledig</string>
-    <string name="navigation_add_storage">Legg til lagring â€¦</string>
+    <string name="navigation_add_storage">Legg til lagring …</string>
     <string name="navigation_standard_directory_alarms">Alarmer</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
     <string name="navigation_standard_directory_documents">Dokumenter</string>
@@ -583,29 +583,29 @@
     <string name="image_viewer_subtitle_format">%1$,d/%2$,d</string>
     <string name="save_as_title">Lagre som</string>
     <string name="save_as_error">Feil under lagring av fil</string>
-    <string name="save_as_success_format">Â«%1$sÂ» er lagret i Â«%2$sÂ»</string>
+    <string name="save_as_success_format">«%1$s» er lagret i «%2$s»</string>
     <string name="text_editor_title">Tekstredigering</string>
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
     <string name="text_editor_save_success">Lagret</string>
-    <string name="text_editor_reload_message">Er du sikker pÃ¥ at du vil laste inn pÃ¥ nytt? Ulagrede endringer i dette dokumentet vil gÃ¥ tapt.</string>
+    <string name="text_editor_reload_message">Er du sikker på at du vil laste inn på nytt? Ulagrede endringer i dette dokumentet vil gå tapt.</string>
     <string name="text_editor_encoding">Tegnkoding</string>
-    <string name="text_editor_close_message">Er du sikker pÃ¥ at du vil forkaste de ulagrede endringene i dette dokumentet?</string>
+    <string name="text_editor_close_message">Er du sikker på at du vil forkaste de ulagrede endringene i dette dokumentet?</string>
 
     <string name="ftp_server_title">FTP-tjener</string>
     <string name="ftp_server_state_title">Status</string>
-    <string name="ftp_server_state_summary_starting">Starter â€¦</string>
-    <string name="ftp_server_state_summary_running">KjÃ¸rer</string>
-    <string name="ftp_server_state_summary_stopping">Stopper â€¦</string>
+    <string name="ftp_server_state_summary_starting">Starter …</string>
+    <string name="ftp_server_state_summary_running">Kjører</string>
+    <string name="ftp_server_state_summary_stopping">Stopper …</string>
     <string name="ftp_server_state_summary_stopped">Ikke startet</string>
     <string name="ftp_server_url_title">URL</string>
     <string name="ftp_server_url_summary_no_local_inet_address">Lokal IP-adresse er ukjent</string>
-    <string name="ftp_server_url_menu_copy_url">KopiÃ©r URL</string>
-    <string name="ftp_server_url_menu_copy_password">KopiÃ©r passord</string>
+    <string name="ftp_server_url_menu_copy_url">Kopiér URL</string>
+    <string name="ftp_server_url_menu_copy_password">Kopiér passord</string>
     <string name="ftp_server_add_tile_title">Legg til i hurtiginnstillingene</string>
-    <string name="ftp_server_add_tile_result_added">Â«FTP-tjenerÂ» er lagt til i hurtiginnstillingene</string>
-    <string name="ftp_server_add_tile_result_already_added">Â«FTP-tjenerÂ» er allerede lagt til i hurtiginnstillingene</string>
-    <string name="ftp_server_add_tile_result_error">Feil under tilfÃ¸ying av Â«FTP-tjenerÂ» til hurtiginnstillingene</string>
+    <string name="ftp_server_add_tile_result_added">«FTP-tjener» er lagt til i hurtiginnstillingene</string>
+    <string name="ftp_server_add_tile_result_already_added">«FTP-tjener» er allerede lagt til i hurtiginnstillingene</string>
+    <string name="ftp_server_add_tile_result_error">Feil under tilføying av «FTP-tjener» til hurtiginnstillingene</string>
     <string name="ftp_server_configuration_title">Konfigurasjon</string>
     <string name="ftp_server_anonymous_login_title">Anonym innlogging</string>
     <string name="ftp_server_username_title">Brukernavn</string>
@@ -615,25 +615,25 @@
     <string name="ftp_server_writable_title">Tillat skriving</string>
     <string name="settings_title">Innstillinger</string>
     <string name="settings_interface_title">Grensesnitt</string>
-    <string name="settings_locale_title">SprÃ¥k</string>
+    <string name="settings_locale_title">Språk</string>
     <string name="settings_theme_color_title">Temafarge</string>
     <string name="settings_theme_color_summary">Den mest brukte fargen i appen</string>
     <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Nattmodus</string>
     <string-array name="settings_night_mode_entries">
-        <item>FÃ¸lg systemet</item>
+        <item>Følg systemet</item>
         <item>Av</item>
-        <item>PÃ¥</item>
-        <item>Basert pÃ¥ tid</item>
-        <item>Basert pÃ¥ batterisparing</item>
+        <item>På</item>
+        <item>Basert på tid</item>
+        <item>Basert på batterisparing</item>
     </string-array>
     <string name="settings_black_night_mode">Svart nattmodus</string>
-    <string name="settings_file_list_animation_title">AnimÃ©r fillisten</string>
+    <string name="settings_file_list_animation_title">Animér fillisten</string>
     <string name="settings_file_name_ellipsize_title">Visning av lange filnavn</string>
     <string-array name="settings_file_name_ellipsize_entries">
         <item>Ellipse i starten</item>
         <item>Ellipse i midten</item>
-        <item>Ellipse pÃ¥ slutten</item>
+        <item>Ellipse på slutten</item>
         <item>Rulletekst</item>
     </string-array>
     <string name="settings_behavior_title">Atferd</string>
@@ -645,8 +645,8 @@
     <string name="settings_bookmark_directories_summary_empty">Ingen bokmerkede mapper</string>
     <string name="settings_root_strategy_title">Tilgang som rot</string>
     <plurals name="settings_root_strategy_message_format">
-        <item quantity="one">Du kjÃ¸rer %1$,d filoperasjon; Ã¥ endre tilgangsmodusen nÃ¥ kan fÃ¸re til uventede feil. Er du sikker pÃ¥ at du vil endre den nÃ¥?</item>
-        <item quantity="other">Du kjÃ¸rer %1$,d filhandlinger; Ã¥ endre tilgangsmodusen nÃ¥ kan fÃ¸re til uventede feil. Er du sikker pÃ¥ at du vil endre den nÃ¥?</item>
+        <item quantity="one">Du kjører %1$,d filoperasjon; å endre tilgangsmodusen nå kan føre til uventede feil. Er du sikker på at du vil endre den nå?</item>
+        <item quantity="other">Du kjører %1$,d filhandlinger; å endre tilgangsmodusen nå kan føre til uventede feil. Er du sikker på at du vil endre den nå?</item>
     </plurals>
     <string-array name="settings_root_strategy_entries">
         <item>Bare vanlig tilgang</item>
@@ -654,23 +654,23 @@
         <item>Bare tilgang som rot</item>
     </string-array>
     <string name="settings_archive_file_name_encoding_title">Tegnkoding for filnavn i arkiv</string>
-    <string name="settings_open_apk_default_action_title">Ã…pne Android-pakke</string>
+    <string name="settings_open_apk_default_action_title">Åpne Android-pakke</string>
     <string-array name="settings_open_apk_default_action_entries">
         <item>Installer</item>
         <item>Se innholdet</item>
-        <item>SpÃ¸r</item>
+        <item>Spør</item>
     </string-array>
     <string name="settings_show_pdf_thumbnail_pre_28_title">Vis miniatyrbilde for PDF-filer</string>
-    <string name="settings_show_pdf_thumbnail_pre_28_summary">Kan gjÃ¸re appen ustabil pÃ¥ eldre Android-versjoner</string>
+    <string name="settings_show_pdf_thumbnail_pre_28_summary">Kan gjøre appen ustabil på eldre Android-versjoner</string>
     <string name="settings_read_remote_files_for_thumbnail_title">Les eksterne filer for miniatyrbilder</string>
 
     <string name="about_title">Om appen</string>
     <string name="about_version_title">Versjon</string>
-    <string name="about_github_title">Se pÃ¥ GitHub</string>
+    <string name="about_github_title">Se på GitHub</string>
     <string name="about_licenses_title">Lisenser</string>
     <string name="about_privacy_policy_title">Personvernregler</string>
     <string name="about_author_title">Utvikler</string>
     <string name="about_author_name_title">Hai Zhang</string>
-    <string name="about_author_github_title">FÃ¸lg pÃ¥ GitHub</string>
-    <string name="about_author_twitter_title">FÃ¸lg pÃ¥ Twitter</string>
+    <string name="about_author_github_title">Følg på GitHub</string>
+    <string name="about_author_twitter_title">Følg på Twitter</string>
 </resources>

@@ -9,242 +9,242 @@
 
     <string name="app_name">Filetalino</string>
 
-    <string name="close">ÃŽnchide</string>
-    <string name="copy">CopiazÄƒ</string>
-    <string name="cut">DecupeazÄƒ</string>
+    <string name="close">Închide</string>
+    <string name="copy">Copiază</string>
+    <string name="cut">Decupează</string>
     <string name="default_">Implicit</string>
-    <string name="delete">È˜terge</string>
-    <string name="discard">AruncÄƒ</string>
-    <string name="edit">EditeazÄƒ</string>
+    <string name="delete">Șterge</string>
+    <string name="discard">Aruncă</string>
+    <string name="edit">Editează</string>
     <string name="empty">Gol</string>
     <string name="empty_placeholder">(Gol)</string>
     <string name="error">Eroare</string>
     <string name="hide">Ascunde</string>
-    <string name="install">InstaleazÄƒ</string>
-    <string name="keep_editing">ContinÄƒ editarea</string>
-    <string name="loading">Se Ã®ncarcÄƒâ€¦</string>
-    <string name="maybe_later">Poate mai tÃ¢rziu</string>
-    <string name="merge">ÃŽmbinare</string>
+    <string name="install">Instalează</string>
+    <string name="keep_editing">Contină editarea</string>
+    <string name="loading">Se încarcă…</string>
+    <string name="maybe_later">Poate mai târziu</string>
+    <string name="merge">Îmbinare</string>
     <string name="none">Niciunul</string>
     <string name="open_navigation_drawer">Deschide sertarul de navigare</string>
-    <string name="paste">LipeÈ™te</string>
-    <string name="refresh">ReÃ®mprospÄƒtare</string>
-    <string name="reload">ReÃ®ncarcÄƒ</string>
-    <string name="remove">EliminÄƒ</string>
-    <string name="rename">RedenumeÈ™te</string>
-    <string name="replace">ÃŽnlocuieÈ™te</string>
+    <string name="paste">Lipește</string>
+    <string name="refresh">Reîmprospătare</string>
+    <string name="reload">Reîncarcă</string>
+    <string name="remove">Elimină</string>
+    <string name="rename">Redenumește</string>
+    <string name="replace">Înlocuiește</string>
     <string name="reset">Resetare</string>
-    <string name="retry">ReÃ®ncearcÄƒ</string>
-    <string name="save">SalveazÄƒ</string>
-    <string name="search">CautÄƒ</string>
-    <string name="select">SeleacteazÄƒ</string>
-    <string name="select_all">SelecteazÄƒ tot</string>
-    <string name="share">PartajeazÄƒ</string>
-    <string name="show">AratÄƒ</string>
+    <string name="retry">Reîncearcă</string>
+    <string name="save">Salvează</string>
+    <string name="search">Caută</string>
+    <string name="select">Seleactează</string>
+    <string name="select_all">Selectează tot</string>
+    <string name="share">Partajează</string>
+    <string name="show">Arată</string>
     <string name="skip">Omite</string>
     <string name="stop">Oprire</string>
     <string name="system_default">Prestabilit de sistem</string>
     <string name="unknown">Necunoscut</string>
-    <string name="view">VizualizeazÄƒ</string>
+    <string name="view">Vizualizează</string>
 
     <!-- android.R.string.app_not_found -->
-    <string name="activity_not_found">Nu a fost gÄƒsitÄƒ o aplicaÈ›ie pentru a gestiona aceastÄƒ acÈ›iune</string>
-    <string name="open_settings">Deschide setÄƒrile</string>
-    <string name="shortcut_created">ScurtÄƒturÄƒ creatÄƒ</string>
+    <string name="activity_not_found">Nu a fost găsită o aplicație pentru a gestiona această acțiune</string>
+    <string name="open_settings">Deschide setările</string>
+    <string name="shortcut_created">Scurtătură creată</string>
 
     <plurals name="size_in_bytes_format">
         <item quantity="one">%1$,d octet</item>
-        <item quantity="few">%1$,d octeÈ›i</item>
-        <item quantity="other">%1$,d de octeÈ›i</item>
+        <item quantity="few">%1$,d octeți</item>
+        <item quantity="other">%1$,d de octeți</item>
     </plurals>
 
-    <string name="all_files_access_rationale_message">AplicaÈ›ia are nevoie de acces pentru a gestiona toate fiÈ™ierele. Permite accesul Ã®n setarea de sistem viitoare.</string>
+    <string name="all_files_access_rationale_message">Aplicația are nevoie de acces pentru a gestiona toate fișierele. Permite accesul în setarea de sistem viitoare.</string>
     <!-- The allow button before Android 10 was in all-caps. -->
-    <string name="storage_permission_rationale_message">AplicaÈ›ia necesitÄƒ permisiunea de accesare a fiÈ™ierelor. ApasÄƒ pe \"PERMITE\" Ã®n cÄƒsuÈ›a urmÄƒtoare.</string>
-    <string name="storage_permission_permanently_denied_message">AplicaÈ›ia are nevoie de permisiunea de a accesa fiÈ™ierele. AcordÄƒ permisiunea â€žStocareâ€ Ã®n setÄƒrile sistemului.</string>
+    <string name="storage_permission_rationale_message">Aplicația necesită permisiunea de accesare a fișierelor. Apasă pe \"PERMITE\" în căsuța următoare.</string>
+    <string name="storage_permission_permanently_denied_message">Aplicația are nevoie de permisiunea de a accesa fișierele. Acordă permisiunea „Stocare” în setările sistemului.</string>
     <!-- The allow button is in sentence case now. -->
-    <string name="notification_permission_rationale_message">AplicaÈ›ia necesitÄƒ permisiunea de a afiÈ™a notificÄƒri legate de operaÈ›iunile cu fiÈ™iere. VÄƒ rugÄƒm sÄƒ apÄƒsaÈ›i pe \"Permite\" Ã®n fereastra urmÄƒtoare.</string>
-    <string name="notification_permission_permanently_denied_message">AplicaÈ›ia necesitÄƒ permisiunea de a afiÈ™a notificÄƒri legate de operaÈ›iunile cu fiÈ™iere. VÄƒ rugÄƒm sÄƒ permiteÈ›i afiÈ™area notificÄƒrilor Ã®n setÄƒri.</string>
+    <string name="notification_permission_rationale_message">Aplicația necesită permisiunea de a afișa notificări legate de operațiunile cu fișiere. Vă rugăm să apăsați pe \"Permite\" în fereastra următoare.</string>
+    <string name="notification_permission_permanently_denied_message">Aplicația necesită permisiunea de a afișa notificări legate de operațiunile cu fișiere. Vă rugăm să permiteți afișarea notificărilor în setări.</string>
 
-    <string name="notification_channel_background_activity_start_name">AcÈ›iuni Ã®n fundal</string>
-    <string name="notification_channel_background_activity_start_description">EfectueazÄƒ acÈ›iuni Ã®n timp ce aplicaÈ›ia este Ã®n fundal</string>
-    <string name="notification_channel_file_job_name">OperaÈ›iuni asupra fiÈ™ierelor</string>
-    <string name="notification_channel_file_job_description">AfiÈ™eazÄƒ È™i controleazÄƒ operaÈ›iunile fiÈ™ierelor</string>
+    <string name="notification_channel_background_activity_start_name">Acțiuni în fundal</string>
+    <string name="notification_channel_background_activity_start_description">Efectuează acțiuni în timp ce aplicația este în fundal</string>
+    <string name="notification_channel_file_job_name">Operațiuni asupra fișierelor</string>
+    <string name="notification_channel_file_job_description">Afișează și controlează operațiunile fișierelor</string>
     <string name="notification_channel_ftp_server_name">Server FTP</string>
-    <string name="notification_channel_ftp_server_description">AratÄƒ È™i controleazÄƒ serverul FTP</string>
+    <string name="notification_channel_ftp_server_description">Arată și controlează serverul FTP</string>
 
-    <string name="file_action_archive_password_title">Parola este necesarÄƒ</string>
-    <string name="file_action_archive_password_message_format">\"%1$s\" este protejat de o parolÄƒ.</string>
-    <string name="file_action_archive_password_error_empty">CÃ¢mpul parolÄƒ nu poate fi gol</string>
+    <string name="file_action_archive_password_title">Parola este necesară</string>
+    <string name="file_action_archive_password_message_format">\"%1$s\" este protejat de o parolă.</string>
+    <string name="file_action_archive_password_error_empty">Câmpul parolă nu poate fi gol</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
-        <item quantity="one">Ss pregÄƒtesc de compresie %1$,d fiÈ™ier (%2$s)</item>
-        <item quantity="few">Ss pregÄƒtesc de compresie %1$,d fiÈ™iere (%2$s)</item>
-        <item quantity="other">Se pregÄƒtesc de comprimare %1$,d de fiÈ™iere (%2$s)</item>
+        <item quantity="one">Ss pregătesc de compresie %1$,d fișier (%2$s)</item>
+        <item quantity="few">Ss pregătesc de compresie %1$,d fișiere (%2$s)</item>
+        <item quantity="other">Se pregătesc de comprimare %1$,d de fișiere (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Se comprimÄƒ \"%1$s\" Ã®n \"%2$s\"</string>
+    <string name="file_job_archive_notification_title_one_format">Se comprimă \"%1$s\" în \"%2$s\"</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="one">Se comprimÄƒ %1$,d fiÈ™ier Ã®n â€œ1%2$sâ€</item>
-        <item quantity="few">Se comprimÄƒ %1$,d fiÈ™iere Ã®n â€œ1%2$sâ€</item>
-        <item quantity="other">Se comprimÄƒ %1$,d de fiÈ™iere Ã®n â€œ%2$sâ€</item>
+        <item quantity="one">Se comprimă %1$,d fișier în “1%2$s”</item>
+        <item quantity="few">Se comprimă %1$,d fișiere în “1%2$s”</item>
+        <item quantity="other">Se comprimă %1$,d de fișiere în “%2$s”</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
-        <item quantity="one">Ss pregÄƒteÈ™te de copiere %1$,d fiÈ™ier (%2$s)</item>
-        <item quantity="few">Se pregÄƒtesc de copiere %1$,d fiÈ™iere (%2$s)</item>
-        <item quantity="other">Se pregÄƒtesc de copiere %1$,d de fiÈ™iere (%2$s)</item>
+        <item quantity="one">Ss pregătește de copiere %1$,d fișier (%2$s)</item>
+        <item quantity="few">Se pregătesc de copiere %1$,d fișiere (%2$s)</item>
+        <item quantity="other">Se pregătesc de copiere %1$,d de fișiere (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Se copiazÄƒ \"%1$s\" Ã®n \"%2$s\"</string>
+    <string name="file_job_copy_notification_title_one_format">Se copiază \"%1$s\" în \"%2$s\"</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="one">Se copiazÄƒ %1$,d fiÈ™ier Ã®n â€œ1%2$sâ€</item>
-        <item quantity="few">Se copiazÄƒ %1$,d fiÈ™iere Ã®n â€œ1%2$sâ€</item>
-        <item quantity="other">Se copiazÄƒ %1$,d de fiÈ™iere Ã®n â€œ%2$sâ€</item>
+        <item quantity="one">Se copiază %1$,d fișier în “1%2$s”</item>
+        <item quantity="few">Se copiază %1$,d fișiere în “1%2$s”</item>
+        <item quantity="other">Se copiază %1$,d de fișiere în “%2$s”</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te de extragere %1$,d fiÈ™ier (1%2$s)</item>
-        <item quantity="few">Se pregÄƒtesc de extragere %1$,d fiÈ™iere (1%2$s)</item>
-        <item quantity="other">Se pregÄƒtesc de extragere %1$,d de fiÈ™iere (%2$s)</item>
+        <item quantity="one">Se pregătește de extragere %1$,d fișier (1%2$s)</item>
+        <item quantity="few">Se pregătesc de extragere %1$,d fișiere (1%2$s)</item>
+        <item quantity="other">Se pregătesc de extragere %1$,d de fișiere (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Se extrage \"%1$s\" Ã®n \"%2$s\"</string>
+    <string name="file_job_extract_notification_title_one_format">Se extrage \"%1$s\" în \"%2$s\"</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="one">Se extrage %1$,d fiÈ™ier Ã®n â€œ1%2$sâ€</item>
-        <item quantity="few">Se extrag %1$,d fiÈ™iere Ã®n â€œ1%2$sâ€</item>
-        <item quantity="other">Se extrag %1$,d de fiÈ™iere Ã®n â€œ%2$sâ€</item>
+        <item quantity="one">Se extrage %1$,d fișier în “1%2$s”</item>
+        <item quantity="few">Se extrag %1$,d fișiere în “1%2$s”</item>
+        <item quantity="other">Se extrag %1$,d de fișiere în “%2$s”</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te de mutare %1$,d fiÈ™ier (1%2$s)</item>
-        <item quantity="few">Se pregÄƒtesc de mutare %1$,d fiÈ™iere (1%2$s)</item>
-        <item quantity="other">Se pregÄƒtesc de mutare %1$,d de fiÈ™iere (%2$s)</item>
+        <item quantity="one">Se pregătește de mutare %1$,d fișier (1%2$s)</item>
+        <item quantity="few">Se pregătesc de mutare %1$,d fișiere (1%2$s)</item>
+        <item quantity="other">Se pregătesc de mutare %1$,d de fișiere (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">Se mutÄƒ \"%1$s\" Ã®n \"%2$s\"</string>
+    <string name="file_job_move_notification_title_one_format">Se mută \"%1$s\" în \"%2$s\"</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="one">Se mutÄƒ %1$,d fiÈ™ier Ã®n â€œ1%2$sâ€</item>
-        <item quantity="few">Se mutÄƒ %1$,d fiÈ™iere Ã®n â€œ1%2$sâ€</item>
-        <item quantity="other">Se mutÄƒ %1$,d de fiÈ™iere Ã®n â€œ%2$sâ€</item>
+        <item quantity="one">Se mută %1$,d fișier în “1%2$s”</item>
+        <item quantity="few">Se mută %1$,d fișiere în “1%2$s”</item>
+        <item quantity="other">Se mută %1$,d de fișiere în “%2$s”</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
     <plurals name="file_job_delete_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te de È™tergere %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒtesc de È™tergere %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒtesc de È™tergere %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se pregătește de ștergere %1$,d fișier</item>
+        <item quantity="few">Se pregătesc de ștergere %1$,d fișiere</item>
+        <item quantity="other">Se pregătesc de ștergere %1$,d de fișiere</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Se È™terge \"%1$s\"</string>
+    <string name="file_job_delete_notification_title_one_format">Se șterge \"%1$s\"</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
-        <item quantity="one">Se È™terge %1$,d fiÈ™ier</item>
-        <item quantity="few">Se È™terg %1$,d fiÈ™iere</item>
-        <item quantity="other">Se È™terg  %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se șterge %1$,d fișier</item>
+        <item quantity="few">Se șterg %1$,d fișiere</item>
+        <item quantity="other">Se șterg  %1$,d de fișiere</item>
     </plurals>
     <plurals name="file_job_set_owner_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te schimbarea deÈ›inÄƒtorului pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒteÈ™te schimbarea deÈ›inÄƒtorului pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒteÈ™te schimbarea posesorului pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se pregătește schimbarea deținătorului pentru %1$,d fișier</item>
+        <item quantity="few">Se pregătește schimbarea deținătorului pentru %1$,d fișiere</item>
+        <item quantity="other">Se pregătește schimbarea posesorului pentru %1$,d de fișiere</item>
     </plurals>
-    <string name="file_job_set_owner_notification_title_one_format">Se schimbÄƒ posesorul pentru \"%1$s\"</string>
+    <string name="file_job_set_owner_notification_title_one_format">Se schimbă posesorul pentru \"%1$s\"</string>
     <plurals name="file_job_set_owner_notification_title_multiple_format">
-        <item quantity="one">Se schimbÄƒ posesorul pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se schimbÄƒ posesorul pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se schimbÄƒ posesorul pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se schimbă posesorul pentru %1$,d fișier</item>
+        <item quantity="few">Se schimbă posesorul pentru %1$,d fișiere</item>
+        <item quantity="other">Se schimbă posesorul pentru %1$,d de fișiere</item>
     </plurals>
     <plurals name="file_job_set_group_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te schimbarea grupului pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒteÈ™te schimbarea grupului pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒteÈ™te schimbarea grupului pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se pregătește schimbarea grupului pentru %1$,d fișier</item>
+        <item quantity="few">Se pregătește schimbarea grupului pentru %1$,d fișiere</item>
+        <item quantity="other">Se pregătește schimbarea grupului pentru %1$,d de fișiere</item>
     </plurals>
-    <string name="file_job_set_group_notification_title_one_format">Se schimbÄƒ grupul pentru \"%1$s\"</string>
+    <string name="file_job_set_group_notification_title_one_format">Se schimbă grupul pentru \"%1$s\"</string>
     <plurals name="file_job_set_group_notification_title_multiple_format">
-        <item quantity="one">Se schimbÄƒ grupul pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se schimbÄƒ grupul pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se schimbÄƒ grupul pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se schimbă grupul pentru %1$,d fișier</item>
+        <item quantity="few">Se schimbă grupul pentru %1$,d fișiere</item>
+        <item quantity="other">Se schimbă grupul pentru %1$,d de fișiere</item>
     </plurals>
     <plurals name="file_job_set_mode_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te schimbarea modului pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒteÈ™te schimbarea modului pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒteÈ™te schimbarea modului pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se pregătește schimbarea modului pentru %1$,d fișier</item>
+        <item quantity="few">Se pregătește schimbarea modului pentru %1$,d fișiere</item>
+        <item quantity="other">Se pregătește schimbarea modului pentru %1$,d de fișiere</item>
     </plurals>
-    <string name="file_job_set_mode_notification_title_one_format">Se schimbÄƒ modul pentru \"%1$s\"</string>
+    <string name="file_job_set_mode_notification_title_one_format">Se schimbă modul pentru \"%1$s\"</string>
     <plurals name="file_job_set_mode_notification_title_multiple_format">
-        <item quantity="one">Se schimbÄƒ modul pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se schimbÄƒ modul pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se schimbÄƒ modul pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se schimbă modul pentru %1$,d fișier</item>
+        <item quantity="few">Se schimbă modul pentru %1$,d fișiere</item>
+        <item quantity="other">Se schimbă modul pentru %1$,d de fișiere</item>
     </plurals>
     <plurals name="file_job_set_selinux_context_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te schimbarea contextului SELinux pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒteÈ™te schimbarea contextului SELinux pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒteÈ™te schimbarea contextului SELinux pentru %1$,d de fiÈ™iere</item>
+        <item quantity="one">Se pregătește schimbarea contextului SELinux pentru %1$,d fișier</item>
+        <item quantity="few">Se pregătește schimbarea contextului SELinux pentru %1$,d fișiere</item>
+        <item quantity="other">Se pregătește schimbarea contextului SELinux pentru %1$,d de fișiere</item>
     </plurals>
-    <string name="file_job_set_selinux_context_notification_title_one_format">Se schimbÄƒ contextul SELinux pentru \"%1$s\"</string>
+    <string name="file_job_set_selinux_context_notification_title_one_format">Se schimbă contextul SELinux pentru \"%1$s\"</string>
     <plurals name="file_job_set_selinux_context_notification_title_multiple_format">
-        <item quantity="one">Se schimbÄƒ contextul SELinux pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se schimbÄƒ contextul SELinux pentru %1$,d files</item>
-        <item quantity="other">Se schimbÄƒ contextul SELinux pentru %1$,d files</item>
+        <item quantity="one">Se schimbă contextul SELinux pentru %1$,d fișier</item>
+        <item quantity="few">Se schimbă contextul SELinux pentru %1$,d files</item>
+        <item quantity="other">Se schimbă contextul SELinux pentru %1$,d files</item>
     </plurals>
     <plurals name="file_job_restore_selinux_context_scan_notification_title_format">
-        <item quantity="one">Se pregÄƒteÈ™te restaurarea contextului SELinux pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se pregÄƒteÈ™te restaurarea contextului SELinux pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se pregÄƒteÈ™te restaurarea contextului SELinux pentru %1$,d fiÈ™iere</item>
+        <item quantity="one">Se pregătește restaurarea contextului SELinux pentru %1$,d fișier</item>
+        <item quantity="few">Se pregătește restaurarea contextului SELinux pentru %1$,d fișiere</item>
+        <item quantity="other">Se pregătește restaurarea contextului SELinux pentru %1$,d fișiere</item>
     </plurals>
-    <string name="file_job_restore_selinux_context_notification_title_one_format">Se restaureazÄƒ contextul SELinux pentru \"%1$s\"</string>
+    <string name="file_job_restore_selinux_context_notification_title_one_format">Se restaurează contextul SELinux pentru \"%1$s\"</string>
     <plurals name="file_job_restore_selinux_context_notification_title_multiple_format">
-        <item quantity="one">Se restaureazÄƒ contextul SELinux pentru %1$,d fiÈ™ier</item>
-        <item quantity="few">Se restaureazÄƒ contextul SELinux pentru %1$,d fiÈ™iere</item>
-        <item quantity="other">Se restaureazÄƒ contextul SELinux pentru %1$,d fiÈ™iere</item>
+        <item quantity="one">Se restaurează contextul SELinux pentru %1$,d fișier</item>
+        <item quantity="few">Se restaurează contextul SELinux pentru %1$,d fișiere</item>
+        <item quantity="other">Se restaurează contextul SELinux pentru %1$,d fișiere</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
     <string name="file_job_write_notification_title_format">Se scrie \"%1$s\"</string>
-    <string name="file_job_create_error_title">A apÄƒrut o eroare Ã®n timpul creÄƒrii fiÈ™ierului</string>
-    <string name="file_job_create_error_message_format">A apÄƒrut o eroare Ã®n timpul creÄƒrii â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_cannot_copy_into_itself_title">Nu se poate copia un dosar Ã®n acelaÈ™i dosar</string>
-    <string name="file_job_cannot_extract_into_itself_title">Nu se poate extrage un dosar Ã®n acelaÈ™i dosar</string>
-    <string name="file_job_cannot_move_into_itself_title">Nu se poate muta un dosar Ã®n acelaÈ™i dosar</string>
-    <string name="file_job_cannot_copy_move_into_itself_message">Dosarul destinaÈ›ie este Ã®nÄƒuntrul dosarului sursÄƒ.</string>
-    <string name="file_job_cannot_copy_over_itself_title">Nu se poate copia un fiÈ™ier peste sine</string>
-    <string name="file_job_cannot_extract_over_itself_title">Nu se poat extrage un fiÈ™ier peste acelaÈ™i fiÈ™ier</string>
-    <string name="file_job_cannot_move_over_itself_title">Nu se poate muta un fiÈ™ier peste acelaÈ™i fiÈ™ier</string>
-    <string name="file_job_cannot_copy_move_over_itself_message">FiÈ™ierul sursÄƒ va fii rescris de cÄƒtre fiÈ™ierul destinaÈ›ie.</string>
-    <string name="file_job_replace_title_format">ÃŽnlocuieÈ™ti fiÈ™ierul \"%1$s\"?</string>
-    <string name="file_job_replace_message_format">Un alt fiÈ™ier cu un acelaÈ™i nume existÄƒ deja Ã®n \"%1$s\".\nÃŽnlocuirea lui va suprascrie conÈ›inutul acestuia.</string>
-    <string name="file_job_replace_target_name">FiÈ™ier original</string>
-    <string name="file_job_replace_source_name">ÃŽnlocuieÈ™te cu</string>
-    <string name="file_job_merge_title_format">ÃŽmbini dosarul \"%1$s\"?</string>
-    <string name="file_job_merge_copy_message_format">ÃŽmbinarea va cere confirmarea Ã®nainte de a Ã®nlocui orice fiÈ™iere din dosar ce sunt Ã®n conflict cu fiÈ™ierele copiate.</string>
-    <string name="file_job_merge_extract_message_format">ÃŽmbinarea va cere confirmarea Ã®nainte de a Ã®nlocui orice fiÈ™ier din dosar ce intra Ã®n conflict cu fiÈ™ierele care sunt extrase.</string>
-    <string name="file_job_merge_move_message_format">ÃŽmbinarea va cere confirmarea Ã®nainte de a Ã®nlocui orice fiÈ™ier din dosar ce intra Ã®n conflict cu fiÈ™ierele mutate.</string>
+    <string name="file_job_create_error_title">A apărut o eroare în timpul creării fișierului</string>
+    <string name="file_job_create_error_message_format">A apărut o eroare în timpul creării “%1$s”.\n%2$s</string>
+    <string name="file_job_cannot_copy_into_itself_title">Nu se poate copia un dosar în același dosar</string>
+    <string name="file_job_cannot_extract_into_itself_title">Nu se poate extrage un dosar în același dosar</string>
+    <string name="file_job_cannot_move_into_itself_title">Nu se poate muta un dosar în același dosar</string>
+    <string name="file_job_cannot_copy_move_into_itself_message">Dosarul destinație este înăuntrul dosarului sursă.</string>
+    <string name="file_job_cannot_copy_over_itself_title">Nu se poate copia un fișier peste sine</string>
+    <string name="file_job_cannot_extract_over_itself_title">Nu se poat extrage un fișier peste același fișier</string>
+    <string name="file_job_cannot_move_over_itself_title">Nu se poate muta un fișier peste același fișier</string>
+    <string name="file_job_cannot_copy_move_over_itself_message">Fișierul sursă va fii rescris de către fișierul destinație.</string>
+    <string name="file_job_replace_title_format">Înlocuiești fișierul \"%1$s\"?</string>
+    <string name="file_job_replace_message_format">Un alt fișier cu un același nume există deja în \"%1$s\".\nÎnlocuirea lui va suprascrie conținutul acestuia.</string>
+    <string name="file_job_replace_target_name">Fișier original</string>
+    <string name="file_job_replace_source_name">Înlocuiește cu</string>
+    <string name="file_job_merge_title_format">Îmbini dosarul \"%1$s\"?</string>
+    <string name="file_job_merge_copy_message_format">Îmbinarea va cere confirmarea înainte de a înlocui orice fișiere din dosar ce sunt în conflict cu fișierele copiate.</string>
+    <string name="file_job_merge_extract_message_format">Îmbinarea va cere confirmarea înainte de a înlocui orice fișier din dosar ce intra în conflict cu fișierele care sunt extrase.</string>
+    <string name="file_job_merge_move_message_format">Îmbinarea va cere confirmarea înainte de a înlocui orice fișier din dosar ce intra în conflict cu fișierele mutate.</string>
     <string name="file_job_merge_target_name">Dosar original</string>
-    <string name="file_job_merge_source_name">ÃŽmbinÄƒ cu</string>
-    <string name="file_job_conflict_show_name">SelecteazÄƒ un nume nou pentru destinaÈ›ie</string>
+    <string name="file_job_merge_source_name">Îmbină cu</string>
+    <string name="file_job_conflict_show_name">Selectează un nume nou pentru destinație</string>
     <string name="file_job_conflict_name_hint">Nume nou</string>
-    <string name="file_job_archive_error_title_format">A apÄƒrut o eroare Ã®n timpul compresiei \"%1$s\"</string>
-    <string name="file_job_archive_error_message_format">A apÄƒrut o eroare Ã®n timpul compresiei fiÈ™ierului Ã®n \"%1$s\".\n%2$s</string>
-    <string name="file_job_copy_error_title_format">A apÄƒrut o eroare Ã®n timpul copierii \"%1$s\"</string>
-    <string name="file_job_copy_error_message_format">A apÄƒrut o eroare Ã®n timpul copierii fiÈ™ierului Ã®n \"%1$s\".\n%2$s</string>
-    <string name="file_job_extract_error_title_format">A apÄƒrut o eroare Ã®n timpul extragerii \"%1$s\"</string>
-    <string name="file_job_extract_error_message_format">A apÄƒrut o eroare Ã®n timpul extragerii fiÈ™ierului Ã®n \"%1$s\".\n%2$s</string>
-    <string name="file_job_move_error_title_format">A apÄƒrut o eroare Ã®n timpul mutÄƒrii \"%1$s\"</string>
-    <string name="file_job_move_error_message_format">A apÄƒrut o eroare Ã®n timpul mutÄƒrii fiÈ™ierului Ã®n \"%1$s\".\n%2$s</string>
-    <string name="file_job_delete_error_title">Eroare Ã®n timpul È™tergerii</string>
-    <string name="file_job_delete_error_message_format">A apÄƒrut o eroare Ã®n timpul È™tergerii â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_rename_error_title_format">A apÄƒrut o eroare Ã®n timpul redenumirii \"%1$s\"</string>
-    <string name="file_job_rename_error_message_format">A apÄƒrut o eroare Ã®n timpul redenumirii fiÈ™ierului Ã®n \"%1$s\".\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii posesorului pentru \"%1$s\"</string>
-    <string name="file_job_set_owner_error_message_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii posesorului la \"%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii grupului pentru \"%1$s\"</string>
-    <string name="file_job_set_group_error_message_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii grupului la \"%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_mode_error_title_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii modului pentru \"%1$s\"</string>
-    <string name="file_job_set_mode_error_message_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii modului la \"%1$sâ€.\n%2$s</string>
-    <string name="file_job_set_selinux_context_error_title_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii contextului SELinux pentru \"%1$s\"</string>
-    <string name="file_job_set_selinux_context_error_message_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii contextului SELinux la \"%1$sâ€.\n%2$s</string>
-    <string name="file_job_restore_selinux_context_error_title">A apÄƒrut o eroare Ã®n timpul restabilirii contextului SELinux</string>
-    <string name="file_job_restore_selinux_context_error_message_format">A apÄƒrut o eroare Ã®n timpul schimbÄƒrii contextului SELinux la \"%1$sâ€.\n%2$s</string>
-    <string name="file_job_write_error_title">Eroare Ã®n timpul scrierii</string>
-    <string name="file_job_write_error_message_format">A apÄƒrut o eroare Ã®n timpul scrierii â€œ%1$sâ€.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">A apÄƒrut o eroare Ã®n timpul obÈ›inerii informaÈ›iilor despre \"%1$s\".</string>
-    <string name="file_job_remount_format">RemonteazÄƒ \"%1$s\" cu permisiuni de citire È™i scriere</string>
-    <string name="file_job_remount_loading_format">Se remonteazÄƒ  \"%1$s\" cu permisiuni de citire È™i scriereâ€¦</string>
-    <string name="file_job_remount_success_format">\"%1$s\" a fost remontat cu permisiuni de citire È™i scriere</string>
-    <string name="file_job_action_all">AplicÄƒ aceastÄƒ setare tuturor fiÈ™ierelor</string>
+    <string name="file_job_archive_error_title_format">A apărut o eroare în timpul compresiei \"%1$s\"</string>
+    <string name="file_job_archive_error_message_format">A apărut o eroare în timpul compresiei fișierului în \"%1$s\".\n%2$s</string>
+    <string name="file_job_copy_error_title_format">A apărut o eroare în timpul copierii \"%1$s\"</string>
+    <string name="file_job_copy_error_message_format">A apărut o eroare în timpul copierii fișierului în \"%1$s\".\n%2$s</string>
+    <string name="file_job_extract_error_title_format">A apărut o eroare în timpul extragerii \"%1$s\"</string>
+    <string name="file_job_extract_error_message_format">A apărut o eroare în timpul extragerii fișierului în \"%1$s\".\n%2$s</string>
+    <string name="file_job_move_error_title_format">A apărut o eroare în timpul mutării \"%1$s\"</string>
+    <string name="file_job_move_error_message_format">A apărut o eroare în timpul mutării fișierului în \"%1$s\".\n%2$s</string>
+    <string name="file_job_delete_error_title">Eroare în timpul ștergerii</string>
+    <string name="file_job_delete_error_message_format">A apărut o eroare în timpul ștergerii “%1$s”.\n%2$s</string>
+    <string name="file_job_rename_error_title_format">A apărut o eroare în timpul redenumirii \"%1$s\"</string>
+    <string name="file_job_rename_error_message_format">A apărut o eroare în timpul redenumirii fișierului în \"%1$s\".\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">A apărut o eroare în timpul schimbării posesorului pentru \"%1$s\"</string>
+    <string name="file_job_set_owner_error_message_format">A apărut o eroare în timpul schimbării posesorului la \"%1$s”.\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">A apărut o eroare în timpul schimbării grupului pentru \"%1$s\"</string>
+    <string name="file_job_set_group_error_message_format">A apărut o eroare în timpul schimbării grupului la \"%1$s”.\n%2$s</string>
+    <string name="file_job_set_mode_error_title_format">A apărut o eroare în timpul schimbării modului pentru \"%1$s\"</string>
+    <string name="file_job_set_mode_error_message_format">A apărut o eroare în timpul schimbării modului la \"%1$s”.\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_title_format">A apărut o eroare în timpul schimbării contextului SELinux pentru \"%1$s\"</string>
+    <string name="file_job_set_selinux_context_error_message_format">A apărut o eroare în timpul schimbării contextului SELinux la \"%1$s”.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_title">A apărut o eroare în timpul restabilirii contextului SELinux</string>
+    <string name="file_job_restore_selinux_context_error_message_format">A apărut o eroare în timpul schimbării contextului SELinux la \"%1$s”.\n%2$s</string>
+    <string name="file_job_write_error_title">Eroare în timpul scrierii</string>
+    <string name="file_job_write_error_message_format">A apărut o eroare în timpul scrierii “%1$s”.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">A apărut o eroare în timpul obținerii informațiilor despre \"%1$s\".</string>
+    <string name="file_job_remount_format">Remontează \"%1$s\" cu permisiuni de citire și scriere</string>
+    <string name="file_job_remount_loading_format">Se remontează  \"%1$s\" cu permisiuni de citire și scriere…</string>
+    <string name="file_job_remount_success_format">\"%1$s\" a fost remontat cu permisiuni de citire și scriere</string>
+    <string name="file_job_action_all">Aplică această setare tuturor fișierelor</string>
 
-    <string name="file_open_apk_message">Acest fiÈ™ier este un pachet Android. DoreÈ™ti sÄƒ-l instalezi sau sÄƒ vizualizezi conÈ›inutul?</string>
-    <string name="file_open_as_title">Deschide caâ€¦</string>
+    <string name="file_open_apk_message">Acest fișier este un pachet Android. Dorești să-l instalezi sau să vizualizezi conținutul?</string>
+    <string name="file_open_as_title">Deschide ca…</string>
     <string name="file_open_as_title_format">Deschide \"%1$s\" ca</string>
     <string name="file_open_as_type_text">Text</string>
     <string name="file_open_as_type_image">Imagine</string>
@@ -253,120 +253,120 @@
     <string name="file_open_as_type_directory">Dosar</string>
     <string name="file_open_as_type_any">Altele</string>
     <string name="file_install_apk_from_background_title_format">\"%1$s\" este gata de instalare</string>
-    <string name="file_install_apk_from_background_text">ApasÄƒ pentru a instala</string>
+    <string name="file_install_apk_from_background_text">Apasă pentru a instala</string>
     <string name="file_open_from_background_title_format">\"%1$s\" este gata de deschidere</string>
-    <string name="file_open_from_background_text">ApasÄƒ pentru a deschide</string>
-    <string name="file_name_error_empty">Numele fiÈ™ierului nu poate fi gol</string>
-    <string name="file_name_error_invalid">Numele fiÈ™ierului este greÈ™it</string>
-    <string name="file_name_error_already_exists">Un fiÈ™ier cu acelaÈ™i nume existÄƒ deja</string>
-    <string name="file_delete_message_file_format">È˜tergi \"%1$s\"?</string>
-    <string name="file_delete_message_directory_format">È˜tergi dosarul \"%1$s\" È™i conÈ›inutul acestuia?</string>
+    <string name="file_open_from_background_text">Apasă pentru a deschide</string>
+    <string name="file_name_error_empty">Numele fișierului nu poate fi gol</string>
+    <string name="file_name_error_invalid">Numele fișierului este greșit</string>
+    <string name="file_name_error_already_exists">Un fișier cu același nume există deja</string>
+    <string name="file_delete_message_file_format">Ștergi \"%1$s\"?</string>
+    <string name="file_delete_message_directory_format">Ștergi dosarul \"%1$s\" și conținutul acestuia?</string>
     <plurals name="file_delete_message_multiple_files_format">
-        <item quantity="one">È˜terge %1$,d fiÈ™ier?</item>
-        <item quantity="few">È˜terge %1$,d fiÈ™iere?</item>
-        <item quantity="other">È˜terge %1$,d de fiÈ™iere?</item>
+        <item quantity="one">Șterge %1$,d fișier?</item>
+        <item quantity="few">Șterge %1$,d fișiere?</item>
+        <item quantity="other">Șterge %1$,d de fișiere?</item>
     </plurals>
     <plurals name="file_delete_message_multiple_directories_format">
-        <item quantity="one">È˜tergi %1$,d fiÈ™iereÈ™i conÈ›inutul sÄƒu ?</item>
-        <item quantity="few">È˜tergi %1$,d fiÈ™iere È™i conÈ›inutul lor ?</item>
-        <item quantity="other">È˜tergi %1$,d de fiÈ™iere È™i conÈ›inutul lor ?</item>
+        <item quantity="one">Ștergi %1$,d fișiereși conținutul său ?</item>
+        <item quantity="few">Ștergi %1$,d fișiere și conținutul lor ?</item>
+        <item quantity="other">Ștergi %1$,d de fișiere și conținutul lor ?</item>
     </plurals>
     <plurals name="file_delete_message_multiple_mixed_format">
-        <item quantity="one">È˜tergi %1$,d fiÈ™ier ?</item>
-        <item quantity="few">È˜tergi %1$,d fiÈ™iere ?</item>
-        <item quantity="other">È˜tergi %1$,d de fiÈ™iere ?</item>
+        <item quantity="one">Ștergi %1$,d fișier ?</item>
+        <item quantity="few">Ștergi %1$,d fișiere ?</item>
+        <item quantity="other">Ștergi %1$,d de fișiere ?</item>
     </plurals>
-    <string name="file_create_archive_title">CreeazÄƒ arhiva</string>
+    <string name="file_create_archive_title">Creează arhiva</string>
     <string name="file_create_archive_type_zip">.zip</string>
     <string name="file_create_archive_type_tar_xz">.tar.xz</string>
     <string name="file_create_archive_type_7z">.7z</string>
-    <string name="file_create_archive_password">ParolÄƒ (opÈ›ional)</string>
-    <string name="file_add_bookmark_success">Marcaj adÄƒugat</string>
-    <string name="file_create_file_title">FiÈ™ier nou</string>
+    <string name="file_create_archive_password">Parolă (opțional)</string>
+    <string name="file_add_bookmark_success">Marcaj adăugat</string>
+    <string name="file_create_file_title">Fișier nou</string>
     <string name="file_create_directory_title">Dosar nou</string>
 
-    <string name="file_list_title">FiÈ™iere</string>
+    <string name="file_list_title">Fișiere</string>
     <plurals name="file_list_subtitle_directory_count_format">
         <item quantity="one">%1$,d dosar</item>
         <item quantity="few">%1$,d dosare</item>
         <item quantity="other">%1$,d de dosare</item>
     </plurals>
     <plurals name="file_list_subtitle_file_count_format">
-        <item quantity="one">%1$,d fiÈ™ier</item>
-        <item quantity="few">%1$,d fiÈ™iere</item>
-        <item quantity="other">%1$,d de fiÈ™iere</item>
+        <item quantity="one">%1$,d fișier</item>
+        <item quantity="few">%1$,d fișiere</item>
+        <item quantity="other">%1$,d de fișiere</item>
     </plurals>
     <string name="file_list_subtitle_separator">,\u0020</string>
-    <string name="file_list_path_error_empty">Calea nu poate fi liberÄƒ</string>
-    <string name="file_list_path_error_invalid">Cale invalidÄƒ</string>
-    <string name="file_list_action_view_sort">Vizualizare È™i sortare</string>
-    <string name="file_list_action_view_list">ListÄƒ</string>
+    <string name="file_list_path_error_empty">Calea nu poate fi liberă</string>
+    <string name="file_list_path_error_invalid">Cale invalidă</string>
+    <string name="file_list_action_view_sort">Vizualizare și sortare</string>
+    <string name="file_list_action_view_list">Listă</string>
     <string name="file_list_action_view_grid">Tabel</string>
     <string name="file_list_action_sort_by_name">Nume</string>
     <string name="file_list_action_sort_by_type">Tip</string>
-    <string name="file_list_action_sort_by_size">MÄƒrime</string>
+    <string name="file_list_action_sort_by_size">Mărime</string>
     <string name="file_list_action_sort_by_last_modified">Ultima modificare</string>
-    <string name="file_list_action_sort_order_ascending">CrescÄƒtor</string>
-    <string name="file_list_action_sort_directories_first">Mai Ã®ntÃ¢i dosarele</string>
+    <string name="file_list_action_sort_order_ascending">Crescător</string>
+    <string name="file_list_action_sort_directories_first">Mai întâi dosarele</string>
     <string name="file_list_action_view_sort_path_specific">Doar pentru acest dosar</string>
-    <string name="file_list_action_new_task">FereastrÄƒ nouÄƒ</string>
+    <string name="file_list_action_new_task">Fereastră nouă</string>
     <string name="file_list_action_navigate_up">Dute sus</string>
     <string name="file_list_action_navigate_to">Sari la</string>
-    <string name="file_list_action_show_hidden_files">AratÄƒ fiÈ™iere ascunse</string>
-    <string name="file_list_action_copy_path">CopiazÄƒ calea</string>
-    <string name="file_list_action_open_in_terminal">Deschide Ã®n terminal</string>
-    <string name="file_list_action_add_bookmark">AdaugÄƒ marcaj</string>
-    <string name="file_list_action_create_shortcut">CreeazÄƒ scurtÄƒturÄƒ</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Deschide Ã®ntr-o fereastrÄƒ nouÄƒ</string>
+    <string name="file_list_action_show_hidden_files">Arată fișiere ascunse</string>
+    <string name="file_list_action_copy_path">Copiază calea</string>
+    <string name="file_list_action_open_in_terminal">Deschide în terminal</string>
+    <string name="file_list_action_add_bookmark">Adaugă marcaj</string>
+    <string name="file_list_action_create_shortcut">Creează scurtătură</string>
+    <string name="file_list_breadcrumb_action_open_in_new_task">Deschide într-o fereastră nouă</string>
     <string name="file_list_select_title_format">%1$,d</string>
-    <string name="file_list_paste_move_title_format">Se mutÄƒ %1$,d</string>
-    <string name="file_list_paste_copy_title_format">Se copiazÄƒ %1$,d</string>
+    <string name="file_list_paste_move_title_format">Se mută %1$,d</string>
+    <string name="file_list_paste_copy_title_format">Se copiază %1$,d</string>
     <string name="file_list_paste_extract_title_format">Se extrag %1$,d</string>
     <string name="file_list_paste_action_extract_here">Extrage aici</string>
-    <string name="file_list_empty">FÄƒrÄƒ fiÈ™iere</string>
-    <string name="file_list_action_create_file">FiÈ™ier</string>
+    <string name="file_list_empty">Fără fișiere</string>
+    <string name="file_list_action_create_file">Fișier</string>
     <string name="file_list_action_create_directory">Dosar</string>
 
     <string name="file_item_description_separator">\u0020\u0020\u0020\u0020</string>
     <string name="file_item_action_open_with">Deschide cu</string>
     <string name="file_item_action_extract">Extrage</string>
-    <string name="file_item_action_archive">ComprimÄƒ</string>
-    <string name="file_item_action_properties">ProprietÄƒÈ›i</string>
+    <string name="file_item_action_archive">Comprimă</string>
+    <string name="file_item_action_properties">Proprietăți</string>
 
-    <string name="file_properties_title_format">ProprietÄƒÈ›i pentru â€œ%1$sâ€</string>
-    <string name="file_properties_basic">De bazÄƒ</string>
+    <string name="file_properties_title_format">Proprietăți pentru “%1$s”</string>
+    <string name="file_properties_basic">De bază</string>
     <string name="file_properties_basic_name">Nume</string>
     <string name="file_properties_basic_type">Tip</string>
     <string name="file_properties_basic_type_format">%1$s (%2$s)</string>
-    <string name="file_properties_basic_type_symbolic_link_format">Link cÄƒtre %1$s (%2$s)</string>
-    <string name="file_properties_basic_symbolic_link_target">DestinaÈ›ia linkului</string>
+    <string name="file_properties_basic_type_symbolic_link_format">Link către %1$s (%2$s)</string>
+    <string name="file_properties_basic_symbolic_link_target">Destinația linkului</string>
     <string name="file_properties_basic_size">Dimensiune</string>
     <string name="file_properties_basic_size_with_human_readable_format">%1$s (%2$s)</string>
-    <string name="file_properties_basic_contents">ConÈ›inut</string>
+    <string name="file_properties_basic_contents">Conținut</string>
     <plurals name="file_properties_basic_contents_format">
-        <item quantity="one">%1$,d articol, totalizÃ¢nd %2$s</item>
-        <item quantity="few">%1$,d articole, totalizÃ¢nd 1%2$s</item>
-        <item quantity="other">%1$,d de articole, totalizÃ¢nd %2$s</item>
+        <item quantity="one">%1$,d articol, totalizând %2$s</item>
+        <item quantity="few">%1$,d articole, totalizând 1%2$s</item>
+        <item quantity="other">%1$,d de articole, totalizând %2$s</item>
     </plurals>
-    <string name="file_properties_basic_last_modification_time">Modificat ultima datÄƒ</string>
-    <string name="file_properties_basic_parent_directory">Dosar pÄƒrinte</string>
-    <string name="file_properties_basic_archive_file">ArhiveazÄƒ fiÈ™ierul</string>
-    <string name="file_properties_basic_archive_entry">Articol din arhivÄƒ</string>
-    <string name="file_properties_basic_free_space">SpaÈ›iu liber</string>
+    <string name="file_properties_basic_last_modification_time">Modificat ultima dată</string>
+    <string name="file_properties_basic_parent_directory">Dosar părinte</string>
+    <string name="file_properties_basic_archive_file">Arhivează fișierul</string>
+    <string name="file_properties_basic_archive_entry">Articol din arhivă</string>
+    <string name="file_properties_basic_free_space">Spațiu liber</string>
     <string name="file_properties_image">Imagine</string>
     <string name="file_properties_media_dimensions">Dimensiuni</string>
     <string name="file_properties_media_dimensions_format">%1$d \u00d7 %2$d</string>
     <string name="file_properties_media_date_time">Fotografiat pe</string>
     <string name="file_properties_media_coordinates">Coordonate</string>
     <string name="file_properties_media_coordinates_format">%1$.3f, %2$.3f</string>
-    <string name="file_properties_media_address">LocaÈ›ie</string>
+    <string name="file_properties_media_address">Locație</string>
     <string name="file_properties_image_gps_altitude">Altitudine</string>
     <string name="file_properties_image_gps_altitude_format">%1$,.3f m</string>
     <string name="file_properties_image_equipment">Camera</string>
     <string name="file_properties_image_equipment_format">%1$s %2$s</string>
-    <string name="file_properties_image_f_number">DiafragmÄƒ</string>
+    <string name="file_properties_image_f_number">Diafragmă</string>
     <string name="file_properties_image_shutter_speed">Viteza obturatorului</string>
-    <string name="file_properties_image_focal_length">DistanÈ›Äƒ focalÄƒ</string>
+    <string name="file_properties_image_focal_length">Distanță focală</string>
     <string name="file_properties_image_focal_length_format">%1$.2f mm</string>
     <string name="file_properties_image_photographic_sensitivity">Echivalent ISO</string>
     <string name="file_properties_image_photographic_sensitivity_format">ISO %1$d</string>
@@ -381,13 +381,13 @@
     <string name="file_properties_audio_album_artist">Artistul albumului</string>
     <string name="file_properties_audio_composer">Compozitor</string>
     <string name="file_properties_audio_disc_number">Disc</string>
-    <string name="file_properties_audio_track_number">PiesÄƒ</string>
+    <string name="file_properties_audio_track_number">Piesă</string>
     <string name="file_properties_audio_year">An</string>
     <string name="file_properties_audio_genre">Gen</string>
-    <string name="file_properties_media_duration">DuratÄƒ</string>
-    <string name="file_properties_media_bit_rate">RatÄƒ de biÈ›i</string>
+    <string name="file_properties_media_duration">Durată</string>
+    <string name="file_properties_media_bit_rate">Rată de biți</string>
     <string name="file_properties_media_bit_rate_format">%1$d kbps</string>
-    <string name="file_properties_audio_sample_rate">FrecvenÈ›Äƒ eÈ™antionare</string>
+    <string name="file_properties_audio_sample_rate">Frecvență eșantionare</string>
     <string name="file_properties_audio_sample_rate_format">%1$d Hz</string>
     <string name="file_properties_video">Video</string>
     <string name="file_properties_apk">APK</string>
@@ -395,125 +395,125 @@
     <string name="file_properties_apk_package_name">Numele pachetului</string>
     <string name="file_properties_apk_version">Versiune</string>
     <string name="file_properties_apk_version_format">%1$s (%2$d)</string>
-    <string name="file_properties_apk_min_sdk_version">Versiunea minimÄƒ a sistemului</string>
-    <string name="file_properties_apk_target_sdk_version">Versiunea sistemului È›intÄƒ</string>
+    <string name="file_properties_apk_min_sdk_version">Versiunea minimă a sistemului</string>
+    <string name="file_properties_apk_target_sdk_version">Versiunea sistemului țintă</string>
     <string name="file_properites_apk_sdk_version_format">%1$s (%2$s, %3$d)</string>
     <string name="file_properties_apk_requested_permissions">Permisiuni</string>
     <string name="file_properties_apk_requested_permissions_zero">Nu au fost cerute permisiuni</string>
     <plurals name="file_properties_apk_requested_permissions_positive_format">
-        <item quantity="one">%1$,d permisiune cerutÄƒ</item>
+        <item quantity="one">%1$,d permisiune cerută</item>
         <item quantity="few">%1$,d permisiunile cerute</item>
         <item quantity="other">%1$,d permisiunile cerute</item>
     </plurals>
-    <string name="file_properties_apk_signature_digests">SemnÄƒturi</string>
-    <string name="file_properties_apk_signature_digests_empty">Nu existÄƒ semnÄƒturi valide</string>
-    <string name="file_properties_apk_past_signature_digests">SemnÄƒturi vechi</string>
+    <string name="file_properties_apk_signature_digests">Semnături</string>
+    <string name="file_properties_apk_signature_digests_empty">Nu există semnături valide</string>
+    <string name="file_properties_apk_past_signature_digests">Semnături vechi</string>
     <string name="storage_file_system_root_title">Root</string>
     <string name="storage_list_title">Stocare</string>
-    <string name="storage_list_empty">Nu existÄƒ stocare</string>
-    <string name="storage_add_storage_title">AdaugÄƒ stocare</string>
-    <string name="storage_add_storage_document_tree">Stocare externÄƒ</string>
+    <string name="storage_list_empty">Nu există stocare</string>
+    <string name="storage_add_storage_title">Adaugă stocare</string>
+    <string name="storage_add_storage_document_tree">Stocare externă</string>
     <string name="storage_add_storage_ftp_server">Server FTP</string>
     <string name="storage_add_storage_sftp_server">Server SFTP</string>
     <string name="storage_add_storage_smb_server">Server SMB</string>
-    <string name="storage_edit_device_storage_title">EditeazÄƒ stocarea dispozitivului</string>
+    <string name="storage_edit_device_storage_title">Editează stocarea dispozitivului</string>
     <string name="storage_edit_device_storage_name">Nume</string>
     <string name="storage_edit_device_storage_path">Cale</string>
-    <string name="storage_add_document_tree_title">AdaugÄƒ stocare externÄƒ</string>
-    <string name="storage_edit_document_tree_title">EditeazÄƒ stocarea externÄƒ</string>
+    <string name="storage_add_document_tree_title">Adaugă stocare externă</string>
+    <string name="storage_edit_document_tree_title">Editează stocarea externă</string>
     <string name="storage_edit_document_tree_name">Nume</string>
     <string name="storage_edit_document_tree_uri">URI</string>
     <string name="storage_edit_document_tree_path">Cale</string>
-    <string name="storage_edit_ftp_server_title_edit">EditeazÄƒ serverul FTP</string>
-    <string name="storage_edit_ftp_server_title_add">AdaugÄƒ serverul FTP</string>
+    <string name="storage_edit_ftp_server_title_edit">Editează serverul FTP</string>
+    <string name="storage_edit_ftp_server_title_add">Adaugă serverul FTP</string>
     <string name="storage_edit_ftp_server_host">Hostname</string>
-    <string name="storage_edit_ftp_server_host_error_empty">EditeazÄƒ hostname</string>
+    <string name="storage_edit_ftp_server_host_error_empty">Editează hostname</string>
     <string name="storage_edit_ftp_server_host_error_invalid">Hostname invalid</string>
     <string name="storage_edit_ftp_server_port">Port</string>
     <string name="storage_edit_ftp_server_port_error_invalid">Port invalid</string>
     <string name="storage_edit_ftp_server_path">Cale</string>
-    <string name="storage_edit_ftp_server_path_placeholder">Poate fi lÄƒsat liber</string>
+    <string name="storage_edit_ftp_server_path_placeholder">Poate fi lăsat liber</string>
     <string name="storage_edit_ftp_server_name">Nume</string>
-    <string name="storage_edit_ftp_server_name_placeholder">FoloseÈ™te hostname</string>
+    <string name="storage_edit_ftp_server_name_placeholder">Folosește hostname</string>
     <string name="storage_edit_ftp_server_protocol">Protocol</string>
     <string name="storage_edit_ftp_server_authentication_type">Autentificare</string>
     <string-array name="storage_edit_ftp_server_authentication_type_entries">
-        <item>ParolÄƒ</item>
+        <item>Parolă</item>
         <item>Anonim</item>
     </string-array>
     <string name="storage_edit_ftp_server_username">Nume de utilizator</string>
     <string name="storage_edit_ftp_server_username_error_empty">Introdu un nume de utilizator</string>
-    <string name="storage_edit_ftp_server_password">ParolÄƒ</string>
+    <string name="storage_edit_ftp_server_password">Parolă</string>
     <string name="storage_edit_ftp_server_mode">Mod</string>
     <string-array name="storage_edit_ftp_server_mode_entries">
         <item>Activ</item>
         <item>Pasiv</item>
     </string-array>
     <string name="storage_edit_ftp_server_encoding">Encodare</string>
-    <string name="storage_edit_ftp_server_connect_and_add">ConecteazÄƒ È™i adaugÄƒ</string>
-    <string name="storage_edit_ftp_server_add">AdaugÄƒ</string>
-    <string name="storage_edit_sftp_server_title_edit">EditeazÄƒ serverul SFTP</string>
-    <string name="storage_edit_sftp_server_title_add">AdaugÄƒ server SFTP</string>
-    <string name="storage_edit_sftp_server_host">Nume de gazdÄƒ</string>
-    <string name="storage_edit_sftp_server_host_error_empty">Introdu un nume de gazdÄƒ</string>
+    <string name="storage_edit_ftp_server_connect_and_add">Conectează și adaugă</string>
+    <string name="storage_edit_ftp_server_add">Adaugă</string>
+    <string name="storage_edit_sftp_server_title_edit">Editează serverul SFTP</string>
+    <string name="storage_edit_sftp_server_title_add">Adaugă server SFTP</string>
+    <string name="storage_edit_sftp_server_host">Nume de gazdă</string>
+    <string name="storage_edit_sftp_server_host_error_empty">Introdu un nume de gazdă</string>
     <string name="storage_edit_sftp_server_host_error_invalid">Hostname invalid</string>
     <string name="storage_edit_sftp_server_port">Port</string>
-    <string name="storage_edit_sftp_server_port_error_invalid">Port greÈ™it</string>
+    <string name="storage_edit_sftp_server_port_error_invalid">Port greșit</string>
     <string name="storage_edit_sftp_server_path">Cale</string>
-    <string name="storage_edit_sftp_server_path_placeholder">Poate fi lÄƒsat gol</string>
+    <string name="storage_edit_sftp_server_path_placeholder">Poate fi lăsat gol</string>
     <string name="storage_edit_sftp_server_name">Nume</string>
-    <string name="storage_edit_sftp_server_name_placeholder">FoloseÈ™te nume de gazdÄƒ</string>
+    <string name="storage_edit_sftp_server_name_placeholder">Folosește nume de gazdă</string>
     <string name="storage_edit_sftp_server_authentication_type">Autentificare</string>
     <string-array name="storage_edit_sftp_server_authentication_type_entries">
-        <item>ParolÄƒ</item>
-        <item>Cheie publicÄƒ</item>
+        <item>Parolă</item>
+        <item>Cheie publică</item>
     </string-array>
     <string name="storage_edit_sftp_server_username">Nume de utilizator</string>
     <string name="storage_edit_sftp_server_username_error_empty">Introdu un nume de utilizator</string>
-    <string name="storage_edit_sftp_server_password">ParolÄƒ</string>
-    <string name="storage_edit_sftp_server_private_key">Cheie privatÄƒ</string>
-    <string name="storage_edit_sftp_server_private_key_open_file">Deschide fiÈ™ier</string>
-    <string name="storage_edit_sftp_server_private_key_error_empty">Introdu o cheie privatÄƒ</string>
-    <string name="storage_edit_sftp_server_private_key_error_invalid">Cheie privatÄƒ greÈ™itÄƒ</string>
+    <string name="storage_edit_sftp_server_password">Parolă</string>
+    <string name="storage_edit_sftp_server_private_key">Cheie privată</string>
+    <string name="storage_edit_sftp_server_private_key_open_file">Deschide fișier</string>
+    <string name="storage_edit_sftp_server_private_key_error_empty">Introdu o cheie privată</string>
+    <string name="storage_edit_sftp_server_private_key_error_invalid">Cheie privată greșită</string>
     <string name="storage_edit_sftp_server_private_key_password">Parola cheii private</string>
-    <string name="storage_edit_sftp_server_private_key_password_placeholder">Poate fi lÄƒsat liber</string>
-    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Parola cheii private este invalidÄƒ</string>
-    <string name="storage_edit_sftp_server_connect_and_add">ConecteazÄƒ È™i adaugÄƒ</string>
-    <string name="storage_edit_sftp_server_add">AdaugÄƒ</string>
-    <string name="storage_add_lan_smb_server_loading">Se cautÄƒ servere SMBâ€¦</string>
-    <string name="storage_add_lan_smb_server_add">AdaugÄƒ manual</string>
-    <string name="storage_edit_smb_server_title_edit">EditeazÄƒ serverul SMB</string>
-    <string name="storage_edit_smb_server_title_add">AdaugÄƒ server SMB</string>
-    <string name="storage_edit_smb_server_host">Nume de gazdÄƒ</string>
-    <string name="storage_edit_smb_server_host_error_empty">Introdu un nume de gazdÄƒ</string>
+    <string name="storage_edit_sftp_server_private_key_password_placeholder">Poate fi lăsat liber</string>
+    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Parola cheii private este invalidă</string>
+    <string name="storage_edit_sftp_server_connect_and_add">Conectează și adaugă</string>
+    <string name="storage_edit_sftp_server_add">Adaugă</string>
+    <string name="storage_add_lan_smb_server_loading">Se caută servere SMB…</string>
+    <string name="storage_add_lan_smb_server_add">Adaugă manual</string>
+    <string name="storage_edit_smb_server_title_edit">Editează serverul SMB</string>
+    <string name="storage_edit_smb_server_title_add">Adaugă server SMB</string>
+    <string name="storage_edit_smb_server_host">Nume de gazdă</string>
+    <string name="storage_edit_smb_server_host_error_empty">Introdu un nume de gazdă</string>
     <string name="storage_edit_smb_server_host_error_invalid">Hostname invalid</string>
     <string name="storage_edit_smb_server_port">Port</string>
-    <string name="storage_edit_smb_server_port_error_invalid">Port greÈ™it</string>
+    <string name="storage_edit_smb_server_port_error_invalid">Port greșit</string>
     <string name="storage_edit_smb_server_path">Cale</string>
-    <string name="storage_edit_smb_server_path_placeholder">Poate fi lÄƒsat gol</string>
+    <string name="storage_edit_smb_server_path_placeholder">Poate fi lăsat gol</string>
     <string name="storage_edit_smb_server_name">Nume</string>
-    <string name="storage_edit_smb_server_name_placeholder">FoloseÈ™te nume de gazdÄƒ</string>
+    <string name="storage_edit_smb_server_name_placeholder">Folosește nume de gazdă</string>
     <string name="storage_edit_smb_server_authentication_type">Autentificare</string>
     <string-array name="storage_edit_smb_server_authentication_type_entries">
-        <item>ParolÄƒ</item>
+        <item>Parolă</item>
         <item>Vizitator</item>
         <item>Anonim</item>
     </string-array>
     <string name="storage_edit_smb_server_username">Nume utilizator</string>
     <string name="storage_edit_smb_server_username_error_empty">Introdu un nume de utilizator</string>
-    <string name="storage_edit_smb_server_password">ParolÄƒ</string>
+    <string name="storage_edit_smb_server_password">Parolă</string>
     <string name="storage_edit_smb_server_domain">Domeniu</string>
-    <string name="storage_edit_smb_server_connect_and_add">ConecteazÄƒ È™i adaugÄƒ</string>
-    <string name="storage_edit_smb_server_add">AdaugÄƒ</string>
+    <string name="storage_edit_smb_server_connect_and_add">Conectează și adaugă</string>
+    <string name="storage_edit_smb_server_add">Adaugă</string>
     <string name="navigation_storage_subtitle_format">%1$s liber din %2$s</string>
-    <string name="navigation_add_storage">AdÄƒugare stocareâ€¦</string>
+    <string name="navigation_add_storage">Adăugare stocare…</string>
     <string name="navigation_standard_directory_alarms">Alarme</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
     <string name="navigation_standard_directory_documents">Documente</string>
-    <string name="navigation_standard_directory_downloads">DescÄƒrcÄƒri</string>
+    <string name="navigation_standard_directory_downloads">Descărcări</string>
     <string name="navigation_standard_directory_movies">Filme</string>
-    <string name="navigation_standard_directory_music">MuzicÄƒ</string>
-    <string name="navigation_standard_directory_notifications">NotificÄƒri</string>
+    <string name="navigation_standard_directory_music">Muzică</string>
+    <string name="navigation_standard_directory_notifications">Notificări</string>
     <string name="navigation_standard_directory_pictures">Imagini</string>
     <string name="navigation_standard_directory_podcasts">Podcasturi</string>
     <string name="navigation_standard_directory_ringtones">Tonuri de apel</string>
@@ -523,93 +523,93 @@
     <string name="navigation_edit_bookmark_directory_title">Dosar cu marcaje</string>
     <string name="navigation_edit_bookmark_directory_name">Nume</string>
     <string name="navigation_edit_bookmark_directory_path">Cale</string>
-    <string name="archive_viewer_title">ArhiveazÄƒ ce se vede pe ecran</string>
+    <string name="archive_viewer_title">Arhivează ce se vede pe ecran</string>
     <string name="image_viewer_title">Vizualizator de imagini</string>
     <string name="image_viewer_subtitle_format">%1$,d/%2$,d</string>
     <string name="text_editor_title">Editor de text</string>
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
     <string name="text_editor_save_success">Salvat</string>
-    <string name="text_editor_reload_message">EÈ™ti sigur cÄƒ doreÈ™ti sÄƒ reÃ®ncarci? SchimbÄƒrile nesalvate la acest document vor fi pierdute.</string>
+    <string name="text_editor_reload_message">Ești sigur că dorești să reîncarci? Schimbările nesalvate la acest document vor fi pierdute.</string>
     <string name="text_editor_encoding">Codificare</string>
-    <string name="text_editor_close_message">EÈ™ti sigur cÄƒ doreÈ™ti sÄƒ renunÈ›i schimbÄƒrile nesalvate la cest document?</string>
+    <string name="text_editor_close_message">Ești sigur că dorești să renunți schimbările nesalvate la cest document?</string>
 
     <string name="ftp_server_title">Server FTP</string>
     <string name="ftp_server_state_title">Stare</string>
-    <string name="ftp_server_state_summary_starting">PorneÈ™teâ€¦</string>
-    <string name="ftp_server_state_summary_running">FuncÈ›ioneazÄƒ</string>
-    <string name="ftp_server_state_summary_stopping">Se opreÈ™teâ€¦</string>
+    <string name="ftp_server_state_summary_starting">Pornește…</string>
+    <string name="ftp_server_state_summary_running">Funcționează</string>
+    <string name="ftp_server_state_summary_stopping">Se oprește…</string>
     <string name="ftp_server_state_summary_stopped">Nu este pornit</string>
     <string name="ftp_server_url_title">URL</string>
-    <string name="ftp_server_url_summary_no_local_inet_address">Adresa IP localÄƒ nu este cunoscutÄƒ</string>
-    <string name="ftp_server_url_menu_copy_url">CopiazÄƒ URL</string>
-    <string name="ftp_server_url_menu_copy_password">CopiazÄƒ parola</string>
-    <string name="ftp_server_add_tile_title">AdaugÄƒ la SetÄƒrile Rapide</string>
+    <string name="ftp_server_url_summary_no_local_inet_address">Adresa IP locală nu este cunoscută</string>
+    <string name="ftp_server_url_menu_copy_url">Copiază URL</string>
+    <string name="ftp_server_url_menu_copy_password">Copiază parola</string>
+    <string name="ftp_server_add_tile_title">Adaugă la Setările Rapide</string>
     <string name="ftp_server_configuration_title">Configurare</string>
-    <string name="ftp_server_anonymous_login_title">Autentificare anonimÄƒ</string>
+    <string name="ftp_server_anonymous_login_title">Autentificare anonimă</string>
     <string name="ftp_server_username_title">Nume utilizator</string>
-    <string name="ftp_server_password_title">ParolÄƒ</string>
+    <string name="ftp_server_password_title">Parolă</string>
     <string name="ftp_server_port_title">Port</string>
-    <string name="ftp_server_home_directory_title">Dosar rÄƒdÄƒcinÄƒ</string>
+    <string name="ftp_server_home_directory_title">Dosar rădăcină</string>
     <string name="ftp_server_writable_title">Permite scrierea</string>
-    <string name="settings_title">SetÄƒri</string>
-    <string name="settings_interface_title">InterfaÈ›Äƒ</string>
-    <string name="settings_locale_title">LimbÄƒ</string>
+    <string name="settings_title">Setări</string>
+    <string name="settings_interface_title">Interfață</string>
+    <string name="settings_locale_title">Limbă</string>
     <string name="settings_theme_color_title">Culoarea temei</string>
-    <string name="settings_theme_color_summary">Culoarea ce apare cel mai frecvent Ã®n aplicaÈ›ie</string>
+    <string name="settings_theme_color_summary">Culoarea ce apare cel mai frecvent în aplicație</string>
     <string name="settings_material_design_3_title">Material Design 3</string>
     <string name="settings_night_mode_title">Mod de noapte</string>
     <string-array name="settings_night_mode_entries">
-        <item>UrmeazÄƒ sistemul</item>
+        <item>Urmează sistemul</item>
         <item>Oprit</item>
         <item>Pornit</item>
-        <item>ÃŽn funcÈ›ie de timp</item>
-        <item>ÃŽn funcÈ›ie de economizorul de baterie</item>
+        <item>În funcție de timp</item>
+        <item>În funcție de economizorul de baterie</item>
     </string-array>
     <string name="settings_black_night_mode">Mod de noapte negru</string>
-    <string name="settings_file_list_animation_title">AnimaÈ›ii liste fiÈ™iere</string>
-    <string name="settings_file_name_ellipsize_title">AratÄƒ numele lung al fiÈ™ierului</string>
+    <string name="settings_file_list_animation_title">Animații liste fișiere</string>
+    <string name="settings_file_name_ellipsize_title">Arată numele lung al fișierului</string>
     <string-array name="settings_file_name_ellipsize_entries">
-        <item>ElipsizeazÄƒ Ã®nceputul</item>
-        <item>ElipsizeazÄƒ mijlocul</item>
-        <item>ElipsizeazÄƒ finalul</item>
+        <item>Elipsizează începutul</item>
+        <item>Elipsizează mijlocul</item>
+        <item>Elipsizează finalul</item>
         <item>Marcaj</item>
     </string-array>
     <string name="settings_behavior_title">Comportament</string>
     <string name="settings_default_directory_title">Dosar implicit</string>
     <string name="settings_standard_directories_title">Dosare standard</string>
     <string name="settings_standard_directories_summary_empty">Dosarele standard nu sunt pornite</string>
-    <string name="settings_bookmark_directory_screenshots">CapturÄƒ de ecran</string>
+    <string name="settings_bookmark_directory_screenshots">Captură de ecran</string>
     <string name="settings_bookmark_directories_title">Dosare cu marcaje</string>
-    <string name="settings_bookmark_directories_summary_empty">Nu existÄƒ dosare cu marcaje</string>
+    <string name="settings_bookmark_directories_summary_empty">Nu există dosare cu marcaje</string>
     <string name="settings_root_strategy_title">Mod de acces root</string>
     <plurals name="settings_root_strategy_message_format">
-        <item quantity="one">AveÈ›i %1$,d operaÈ›iune cu fiÈ™iere Ã®n desfÄƒÈ™urare È™i schimbarea accesului de root acum ar putea rezulta o eroare neaÈ™tetatÄƒ. EÈ™ti sigur cÄƒ doreÈ™ti sÄƒ facia ceastÄƒ schimbare acum ?</item>
-        <item quantity="few">AveÈ›i %1$,d operaÈ›iuni cu fiÈ™iere Ã®n desfÄƒÈ™urare È™i schimbarea accesului de root acum ar putea rezulta o eroare neaÈ™tetatÄƒ. EÈ™ti sigur cÄƒ doreÈ™ti sÄƒ facia ceastÄƒ schimbare acum ?</item>
-        <item quantity="other">Ai %1$,d operaÈ›iuni cu fiÈ™iere Ã®n desfÄƒÈ™urare È™i schimbarea accesului la root acum ar putea rezulta o eroare neaÈ™teptatÄƒ. EÈ™ti sigur cÄƒ doreÈ™ti sÄƒ faci aceastÄƒ schimbare acum?</item>
+        <item quantity="one">Aveți %1$,d operațiune cu fișiere în desfășurare și schimbarea accesului de root acum ar putea rezulta o eroare neaștetată. Ești sigur că dorești să facia ceastă schimbare acum ?</item>
+        <item quantity="few">Aveți %1$,d operațiuni cu fișiere în desfășurare și schimbarea accesului de root acum ar putea rezulta o eroare neaștetată. Ești sigur că dorești să facia ceastă schimbare acum ?</item>
+        <item quantity="other">Ai %1$,d operațiuni cu fișiere în desfășurare și schimbarea accesului la root acum ar putea rezulta o eroare neașteptată. Ești sigur că dorești să faci această schimbare acum?</item>
     </plurals>
     <string-array name="settings_root_strategy_entries">
         <item>Numai acces normal</item>
         <item>Automat</item>
         <item>Numai acces root</item>
     </string-array>
-    <string name="settings_archive_file_name_encoding_title">Codificarea numelui fiÈ™ierului arhivÄƒ</string>
+    <string name="settings_archive_file_name_encoding_title">Codificarea numelui fișierului arhivă</string>
     <string name="settings_open_apk_default_action_title">Deschide pachetul Android</string>
     <string-array name="settings_open_apk_default_action_entries">
-        <item>InstaleazÄƒ</item>
-        <item>VizualizeazÄƒ conÈ›inutul</item>
-        <item>ÃŽntreabÄƒ ce sÄƒ fac</item>
+        <item>Instalează</item>
+        <item>Vizualizează conținutul</item>
+        <item>Întreabă ce să fac</item>
     </string-array>
-    <string name="settings_show_pdf_thumbnail_pre_28_summary">Ar putea face aplicaÈ›ia instabilÄƒ pe versiunile vechi de Android</string>
-    <string name="settings_read_remote_files_for_thumbnail_title">CiteÈ™te fiÈ™iere la distanÈ›Äƒ pentru miniaturi</string>
+    <string name="settings_show_pdf_thumbnail_pre_28_summary">Ar putea face aplicația instabilă pe versiunile vechi de Android</string>
+    <string name="settings_read_remote_files_for_thumbnail_title">Citește fișiere la distanță pentru miniaturi</string>
 
     <string name="about_title">Despre</string>
     <string name="about_version_title">Versiune</string>
-    <string name="about_github_title">VizualizeazÄƒ pe GitHub</string>
-    <string name="about_licenses_title">LicenÈ›e</string>
-    <string name="about_privacy_policy_title">PoliticÄƒ de ConfidenÈ›ialitate</string>
+    <string name="about_github_title">Vizualizează pe GitHub</string>
+    <string name="about_licenses_title">Licențe</string>
+    <string name="about_privacy_policy_title">Politică de Confidențialitate</string>
     <string name="about_author_title">Autor</string>
     <string name="about_author_name_title">Hai Zhang</string>
-    <string name="about_author_github_title">UrmÄƒreÈ™te pe GitHub</string>
-    <string name="about_author_twitter_title">UrmÄƒreÈ™te pe Twitter</string>
+    <string name="about_author_github_title">Urmărește pe GitHub</string>
+    <string name="about_author_twitter_title">Urmărește pe Twitter</string>
 </resources>
