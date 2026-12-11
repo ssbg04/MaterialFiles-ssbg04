@@ -230,5 +230,21 @@ object LocalShareManager {
     fun addComment(token: String, author: String, text: String): LocalShareComment =
         store.addComment(token, author, text)
 
+    fun revokeAll() {
+        for (link in store.listLinks()) {
+            store.revoke(link.token)
+        }
+        _linksLiveData.postValue(emptyList())
+    }
+
+    fun getSummaryCount(context: android.content.Context): String {
+        val count = _linksLiveData.value?.size ?: store.listLinks().size
+        return context.resources.getQuantityString(
+            me.zhanghai.android.files.R.plurals.shared_links_count_format,
+            count,
+            count
+        )
+    }
+
     internal fun getStore(): LocalShareStore = store
 }

@@ -6,6 +6,7 @@ package me.zhanghai.android.files.localshare
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -26,6 +27,7 @@ import kotlinx.coroutines.launch
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.okHttpClient
 import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.util.WakeWifiLock
 import me.zhanghai.android.files.util.valueCompat
 import okhttp3.Request
 import okhttp3.Response
@@ -39,6 +41,7 @@ import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 
 /**
  * Foreground service hosting both the LAN HTTP share server (port 8765) and outbound
@@ -47,6 +50,13 @@ import java.util.concurrent.ConcurrentHashMap
 class LocalShareService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val handler by lazy { LocalShareRequestHandler(LocalShareManager.getStore()) }
+    private val relayClient by lazy {
+        okHttpClient.newBuilder()
+            .pingInterval(25, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
+            .build()
+    }
+    private lateinit var wakeWifiLock: WakeWifiLock
     private var serverSocket: ServerSocket? = null
     private val activeRelaySockets = ConcurrentHashMap<String, WebSocket>()
 
@@ -54,22 +64,44 @@ class LocalShareService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        wakeWifiLock = WakeWifiLock(LocalShareService::class.java.simpleName)
+        wakeWifiLock.isAcquired = true
         startForegroundNotification()
         startLanHttpServer()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP_SHARING) {
+            for (link in LocalShareManager.listLinks()) {
+                LocalShareManager.revoke(link.token)
+            }
+            stopSelf()
+            return START_NOT_STICKY
+        }
         val activeLinks = LocalShareManager.listLinks()
         if (activeLinks.isEmpty()) {
             stopSelf()
             return START_NOT_STICKY
         }
+        wakeWifiLock.isAcquired = true
         startForegroundNotification(activeLinks.size)
         syncCloudflareRelays(activeLinks)
         return START_STICKY
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        // Keep serving active share links even when the user leaves the app in Recents.
+        val activeLinks = LocalShareManager.listLinks()
+        if (activeLinks.isNotEmpty()) {
+            syncCloudflareRelays(activeLinks)
+        }
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
+        if (this::wakeWifiLock.isInitialized) {
+            wakeWifiLock.isAcquired = false
+        }
         for (ws in activeRelaySockets.values) {
             try {
                 ws.close(1000, "Service stopped")
@@ -96,14 +128,28 @@ class LocalShareService : Service() {
             )
             manager?.createNotificationChannel(channel)
         }
+        val openLinksIntent = PendingIntent.getActivity(
+            this,
+            0,
+            Intent(this, SharedLinksActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stopIntent = PendingIntent.getService(
+            this,
+            1,
+            Intent(this, LocalShareService::class.java).setAction(ACTION_STOP_SHARING),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.notification_icon)
             .setContentTitle(getString(R.string.local_share_notification_title))
             .setContentText(getString(R.string.local_share_notification_text, linkCount, DEFAULT_PORT))
+            .setContentIntent(openLinksIntent)
+            .addAction(0, getString(R.string.local_share_stop_action), stopIntent)
             .setOngoing(true)
             .build()
-        val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
         } else {
             0
         }
@@ -228,7 +274,7 @@ class LocalShareService : Service() {
         val request = Request.Builder()
             .url("$wsBase/host/${link.token}?hostKey=${link.hostKey}")
             .build()
-        val socket = okHttpClient.newWebSocket(
+        val socket = relayClient.newWebSocket(
             request,
             object : WebSocketListener() {
                 override fun onMessage(webSocket: WebSocket, text: String) {
@@ -307,6 +353,7 @@ class LocalShareService : Service() {
 
     companion object {
         const val DEFAULT_PORT = 8765
+        private const val ACTION_STOP_SHARING = "me.zhanghai.android.files.action.STOP_LOCAL_SHARING"
         private const val CHANNEL_ID = "local_share_channel"
         private const val NOTIFICATION_ID = 7301
         private const val MAX_BODY_BYTES = 25 * 1024 * 1024

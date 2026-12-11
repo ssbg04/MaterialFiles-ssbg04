@@ -127,4 +127,15 @@
     <string name="local_share_relay_url_hint">Worker URL (https://….workers.dev)</string>
     <string name="local_share_revoke">Revoke link</string>
     <string name="local_share_revoked_toast">Share link revoked</string>
+    <string name="shared_links_title">Shared links</string>
+    <string name="shared_links_empty">No active shared links</string>
+    <string name="shared_links_revoke_all">Revoke all</string>
+    <string name="shared_links_revoke_all_title">Revoke all shared links?</string>
+    <string name="shared_links_revoke_all_message">All active LAN and public links will stop working immediately.</string>
+    <string name="local_share_stop_action">Stop sharing</string>
+    <plurals name="shared_links_count_format">
+        <item quantity="zero">No active links</item>
+        <item quantity="one">%1$d active link</item>
+        <item quantity="other">%1$d active links</item>
+    </plurals>
 </resources>

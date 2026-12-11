@@ -26,6 +26,8 @@ import me.zhanghai.android.files.compat.pathCompat
 import me.zhanghai.android.files.file.JavaFile
 import me.zhanghai.android.files.file.asFileSize
 import me.zhanghai.android.files.ftpserver.FtpServerActivity
+import me.zhanghai.android.files.localshare.LocalShareManager
+import me.zhanghai.android.files.localshare.SharedLinksActivity
 import me.zhanghai.android.files.provider.cloud.client.CloudQuotaCache
 import me.zhanghai.android.files.recyclebin.RecycleBinActivity
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
@@ -391,12 +393,17 @@ private class BookmarkDirectoryItem(
 }
 
 private val menuItems: List<NavigationItem>
-    @Size(4)
+    @Size(5)
     get() = listOf(
         IntentMenuItem(
             R.drawable.delete_icon_control_normal_24dp, R.string.recycle_bin_title,
             RecycleBinActivity::class.createIntent(),
             subtitleProvider = { context -> RecycleBinManager.getSummaryCount(context) }
+        ),
+        IntentMenuItem(
+            R.drawable.shared_directory_icon_white_24dp, R.string.shared_links_title,
+            SharedLinksActivity::class.createIntent(),
+            subtitleProvider = { context -> LocalShareManager.getSummaryCount(context) }
         ),
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.navigation_ftp_server,

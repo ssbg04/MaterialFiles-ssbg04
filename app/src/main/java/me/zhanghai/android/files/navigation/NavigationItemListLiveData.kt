@@ -7,6 +7,7 @@ package me.zhanghai.android.files.navigation
 
 import androidx.lifecycle.MediatorLiveData
 import me.zhanghai.android.files.app.GitHubUpdater
+import me.zhanghai.android.files.localshare.LocalShareManager
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.storage.StorageVolumeListLiveData
@@ -23,6 +24,7 @@ object NavigationItemListLiveData : MediatorLiveData<List<NavigationItem?>>() {
         addSource(TabManager.activeTabIdLiveData) { loadValue() }
         addSource(GitHubUpdater.availableUpdateLiveData) { loadValue() }
         addSource(RecycleBinManager.itemCountLiveData) { loadValue() }
+        addSource(LocalShareManager.linksLiveData) { loadValue() }
     }
 
     private fun loadValue() {

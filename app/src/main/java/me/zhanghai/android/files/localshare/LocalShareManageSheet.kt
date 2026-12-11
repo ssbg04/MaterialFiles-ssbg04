@@ -6,6 +6,7 @@ package me.zhanghai.android.files.localshare
 
 import android.content.Context
 import android.view.View
+import java.io.File
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -32,7 +33,10 @@ import me.zhanghai.android.files.util.valueCompat
 
 object LocalShareManageSheet {
     fun show(context: Context, file: FileItem) {
-        val javaFile = file.path.toFile()
+        showForFile(context, file.path.toFile(), file.name)
+    }
+
+    fun showForFile(context: Context, javaFile: File, displayName: String) {
         var currentLink = LocalShareManager.getOrCreateDefaultLink(javaFile)
         LocalShareService.sync(context)
 
@@ -50,7 +54,7 @@ object LocalShareManageSheet {
         }
 
         val titleView = TextView(context).apply {
-            text = "${context.getString(R.string.cloud_access_title)} • ${file.name}"
+            text = "${context.getString(R.string.cloud_access_title)} • $displayName"
             textSize = 17f
             setTextColor(context.getColorByAttr(android.R.attr.textColorPrimary))
         }

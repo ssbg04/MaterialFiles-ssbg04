@@ -1,0 +1,292 @@
+/*
+ * Copyright (c) 2026 Material Files Fork
+ */
+
+package me.zhanghai.android.files.localshare
+
+import android.os.Bundle
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.isVisible
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import coil.dispose
+import coil.load
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import me.zhanghai.android.files.R
+import me.zhanghai.android.files.app.AppActivity
+import me.zhanghai.android.files.app.clipboardManager
+import me.zhanghai.android.files.databinding.FileItemListBinding
+import me.zhanghai.android.files.util.FrostedGlassHelper
+import me.zhanghai.android.files.util.copyText
+import me.zhanghai.android.files.util.getColorByAttr
+import me.zhanghai.android.files.util.showToast
+import java.io.File
+import java.util.Locale
+
+class SharedLinksActivity : AppActivity() {
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var emptyView: TextView
+    private lateinit var adapter: SharedLinksAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            fitsSystemWindows = true
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        val toolbar = MaterialToolbar(this).apply {
+            title = getString(R.string.shared_links_title)
+        }
+        root.addView(toolbar)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        val contentFrame = FrameLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1f
+            )
+        }
+
+        recyclerView = RecyclerView(this).apply {
+            layoutManager = LinearLayoutManager(this@SharedLinksActivity)
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+        adapter = SharedLinksAdapter(
+            onManage = { link ->
+                LocalShareManageSheet.showForFile(
+                    this@SharedLinksActivity,
+                    File(link.targetPath),
+                    link.displayName
+                )
+            },
+            onCopy = { link -> copyLink(link) },
+            onRevoke = { link ->
+                LocalShareManager.revoke(link.token)
+                LocalShareService.sync(this@SharedLinksActivity)
+                showToast(R.string.local_share_revoked_toast)
+            }
+        )
+        recyclerView.adapter = adapter
+        contentFrame.addView(recyclerView)
+
+        emptyView = TextView(this).apply {
+            text = getString(R.string.shared_links_empty)
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setTextColor(getColorByAttr(android.R.attr.textColorSecondary))
+            visibility = View.GONE
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        }
+        contentFrame.addView(emptyView)
+        root.addView(contentFrame)
+
+        setContentView(root)
+
+        LocalShareManager.linksLiveData.observe(this) { links ->
+            adapter.submit(links)
+            emptyView.visibility = if (links.isEmpty()) View.VISIBLE else View.GONE
+        }
+        LocalShareManager.listLinks()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menu.add(0, MENU_REVOKE_ALL_ID, 0, R.string.shared_links_revoke_all)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+                true
+            }
+            MENU_REVOKE_ALL_ID -> {
+                confirmRevokeAll()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+
+    private fun copyLink(link: LocalShareLink) {
+        LocalShareService.sync(this)
+        val url = if (link.publicRelayEnabled) {
+            LocalShareService.getPublicShareUrl(link.token)
+                ?: LocalShareService.getLanShareUrl(link.token)
+        } else {
+            LocalShareService.getLanShareUrl(link.token)
+        }
+        clipboardManager.copyText(url, this)
+        showToast(R.string.cloud_link_copied)
+    }
+
+    private fun confirmRevokeAll() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.shared_links_revoke_all_title)
+            .setMessage(R.string.shared_links_revoke_all_message)
+            .setPositiveButton(R.string.shared_links_revoke_all) { _, _ ->
+                LocalShareManager.revokeAll()
+                LocalShareService.sync(this)
+                showToast(R.string.local_share_revoked_toast)
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private class SharedLinksAdapter(
+        private val onManage: (LocalShareLink) -> Unit,
+        private val onCopy: (LocalShareLink) -> Unit,
+        private val onRevoke: (LocalShareLink) -> Unit
+    ) : RecyclerView.Adapter<SharedLinksAdapter.Holder>() {
+        private var items: List<LocalShareLink> = emptyList()
+
+        fun submit(newItems: List<LocalShareLink>) {
+            items = newItems
+            notifyDataSetChanged()
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+            val binding = FileItemListBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent,
+                false
+            )
+            return Holder(binding)
+        }
+
+        override fun getItemCount(): Int = items.size
+
+        override fun onBindViewHolder(holder: Holder, position: Int) {
+            val link = items[position]
+            val binding = holder.binding
+            val context = binding.root.context
+
+            binding.nameText.text = link.displayName
+            val roleLabel = when (link.role) {
+                LocalShareRole.VIEWER -> context.getString(R.string.local_share_role_viewer)
+                LocalShareRole.COMMENTER -> context.getString(R.string.local_share_role_commenter)
+                LocalShareRole.EDITOR -> context.getString(R.string.local_share_role_editor)
+            }
+            val accessLabel = if (link.access == LocalShareAccess.RESTRICTED) {
+                "PIN ${link.pin}"
+            } else {
+                "Anyone"
+            }
+            val scopeLabel = if (link.publicRelayEnabled) "Public" else "LAN"
+            val expiryLabel = formatRemaining(link.expiresAtMillis)
+            binding.descriptionText.text = "$roleLabel • $accessLabel • $scopeLabel • $expiryLabel"
+
+            binding.appIconBadgeImage.isVisible = false
+            binding.badgeImage.isVisible = false
+
+            val iconRes = if (link.isDirectory) {
+                R.drawable.directory_icon_white_24dp
+            } else {
+                R.drawable.file_icon_white_24dp
+            }
+            binding.iconImage.isVisible = true
+            binding.iconImage.setImageResource(iconRes)
+
+            val targetFile = File(link.targetPath)
+            val isImage = !link.isDirectory && isImageFileName(link.displayName)
+            binding.thumbnailImage.dispose()
+            binding.thumbnailImage.setImageDrawable(null)
+            binding.thumbnailImage.isVisible = isImage
+            if (isImage && targetFile.exists()) {
+                binding.thumbnailImage.load(targetFile) {
+                    listener(onSuccess = { _, _ ->
+                        binding.iconImage.isVisible = false
+                    })
+                }
+            }
+
+            binding.itemLayout.background = FrostedGlassHelper.createExpressiveListRowDrawable(
+                context,
+                isFirst = position == 0,
+                isLast = position == itemCount - 1,
+                isSelected = false
+            )
+            binding.itemLayout.clipToOutline = true
+            binding.itemLayout.setOnClickListener { onManage(link) }
+            binding.menuButton.setOnClickListener { anchor ->
+                PopupMenu(context, anchor).apply {
+                    menu.add(0, ACTION_COPY, 0, R.string.cloud_action_copy_link)
+                    menu.add(0, ACTION_MANAGE, 1, R.string.cloud_action_manage_access)
+                    menu.add(0, ACTION_REVOKE, 2, R.string.local_share_revoke)
+                    setOnMenuItemClickListener { menuItem ->
+                        when (menuItem.itemId) {
+                            ACTION_COPY -> {
+                                onCopy(link)
+                                true
+                            }
+                            ACTION_MANAGE -> {
+                                onManage(link)
+                                true
+                            }
+                            ACTION_REVOKE -> {
+                                onRevoke(link)
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+                    show()
+                }
+            }
+        }
+
+        private fun formatRemaining(expiresAtMillis: Long): String {
+            if (expiresAtMillis <= 0L) return "No expiry"
+            val remMs = (expiresAtMillis - System.currentTimeMillis()).coerceAtLeast(0L)
+            val mins = remMs / 60_000L
+            return when {
+                mins < 60L -> "${mins.coerceAtLeast(1)}m left"
+                mins < 24L * 60L -> "${mins / 60L}h left"
+                else -> "${mins / (24L * 60L)}d left"
+            }
+        }
+
+        private fun isImageFileName(name: String): Boolean {
+            val ext = name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+            return ext in IMAGE_EXTENSIONS
+        }
+
+        class Holder(val binding: FileItemListBinding) : RecyclerView.ViewHolder(binding.root)
+
+        companion object {
+            private const val ACTION_COPY = 1
+            private const val ACTION_MANAGE = 2
+            private const val ACTION_REVOKE = 3
+            private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif")
+        }
+    }
+
+    companion object {
+        private const val MENU_REVOKE_ALL_ID = 2001
+    }
+}

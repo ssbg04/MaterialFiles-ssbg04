@@ -332,6 +332,12 @@
             android:theme="@style/Theme.MaterialFiles" />
 
         <activity
+            android:name="me.zhanghai.android.files.localshare.SharedLinksActivity"
+            android:label="@string/shared_links_title"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MaterialFiles" />
+
+        <activity
             android:name="me.zhanghai.android.files.about.AboutActivity"
             android:label="@string/about_title"
             android:launchMode="singleTop"
@@ -423,7 +429,11 @@
         <service
             android:name="me.zhanghai.android.files.localshare.LocalShareService"
             android:exported="false"
-            android:foregroundServiceType="dataSync" />
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Serves user-initiated local LAN and tunneled file sharing links in the background while the app is in recents until links expire or are revoked by the user." />
+        </service>
 
         <service
             android:name="me.zhanghai.android.files.provider.cloud.client.OAuthLoopbackService"
