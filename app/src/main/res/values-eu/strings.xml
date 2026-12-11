@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <!--
   ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
@@ -7,7 +7,7 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
+    <string name="app_name">Filetalino</string>
 
     <string name="close">Itxi</string>
     <string name="copy">Kopiatu</string>
@@ -20,7 +20,7 @@
     <string name="error">Errorea</string>
     <string name="install">Instalatu</string>
     <string name="keep_editing">Jarraitu editatzen</string>
-    <string name="loading">Kargatzen…</string>
+    <string name="loading">Kargatzenâ€¦</string>
     <string name="maybe_later">Agian geroago</string>
     <string name="merge">Bateratu</string>
     <string name="none">Bat ere ez</string>
@@ -104,7 +104,7 @@
         <item quantity="one">Fitxategi %1$,d ezabatzeko prestatzen</item>
         <item quantity="other">%1$,d fitxategi ezabatzeko prestatzen</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format"> “%1$s” ezabatzen</string>
+    <string name="file_job_delete_notification_title_one_format"> â€œ%1$sâ€ ezabatzen</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
         <item quantity="one">Fitxategi %1$,d ezabatzen</item>
         <item quantity="other">%1$,d fitxategi ezabatzen</item>
@@ -155,9 +155,9 @@
         <item quantity="other">%1$,d fitxategien SELinux testuingurua aldatzen</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
-    <string name="file_job_write_notification_title_format">“%1$s” idazten</string>
+    <string name="file_job_write_notification_title_format">â€œ%1$sâ€ idazten</string>
     <string name="file_job_create_error_title">Errorea sortzean</string>
-    <string name="file_job_create_error_message_format">Errorea gertatu da “%1$s” sortzean.\n%2$s</string>
+    <string name="file_job_create_error_message_format">Errorea gertatu da â€œ%1$sâ€ sortzean.\n%2$s</string>
     <string name="file_job_cannot_copy_into_itself_title">Ezin da karpeta bat bere gainean kopiatu</string>
     <string name="file_job_cannot_extract_into_itself_title">Ezin da karpeta bat bere gainean erauzi</string>
     <string name="file_job_cannot_move_into_itself_title">Ezin da karpeta bat bere gainean mugitu</string>
@@ -166,7 +166,7 @@
     <string name="file_job_cannot_extract_over_itself_title">Ezin da fitxategi bat bere gainean erauzi</string>
     <string name="file_job_cannot_move_over_itself_title">Ezin da fitxategi bat bere gainean mugitu</string>
     <string name="file_job_cannot_copy_move_over_itself_message">Helmugak jatorrizko fitxategia gainidatziko luke.</string>
-    <string name="file_job_replace_title_format">Ordeztu “%1$s” fitxategia?</string>
+    <string name="file_job_replace_title_format">Ordeztu â€œ%1$sâ€ fitxategia?</string>
     <string name="file_job_replace_message_format">Badago izen bereko fitxategi bat hemen \"%1$s\".\nOrdezten bada edukiak gainidatziko dira</string>
     <string name="file_job_replace_target_name">Jatorrizko fitxategia</string>
     <string name="file_job_replace_source_name">Ordeztu honekin</string>
@@ -179,36 +179,36 @@
     <string name="file_job_conflict_show_name">Aukeratu izen berria helmugarentzat</string>
     <string name="file_job_conflict_name_hint">Izen berria</string>
     <string name="file_job_archive_error_title_format">Errorea \"%1$s\" konprimitzean</string>
-    <string name="file_job_archive_error_message_format">Errorea gertatu da “%1$s” konprimitzean.\n%2$s</string>
+    <string name="file_job_archive_error_message_format">Errorea gertatu da â€œ%1$sâ€ konprimitzean.\n%2$s</string>
     <string name="file_job_copy_error_title_format">Errorea \"%1$s\" kopiatzean</string>
-    <string name="file_job_copy_error_message_format">Errorea gertatu da fitxategia “%1$s”-ra kopiatzean.\n%2$s</string>
+    <string name="file_job_copy_error_message_format">Errorea gertatu da fitxategia â€œ%1$sâ€-ra kopiatzean.\n%2$s</string>
     <string name="file_job_extract_error_title_format">Errorea \"%1$s\" erauztean</string>
-    <string name="file_job_extract_error_message_format">Errorea gertatu da fitxategia “%1$s”-ra erauztean.\n%2$s</string>
+    <string name="file_job_extract_error_message_format">Errorea gertatu da fitxategia â€œ%1$sâ€-ra erauztean.\n%2$s</string>
     <string name="file_job_move_error_title_format">Errorea \"%1$s\" mugitzean</string>
-    <string name="file_job_move_error_message_format">Errorea gertatu da fitxategia “%1$s”-ra mugitzean.\n%2$s</string>
+    <string name="file_job_move_error_message_format">Errorea gertatu da fitxategia â€œ%1$sâ€-ra mugitzean.\n%2$s</string>
     <string name="file_job_delete_error_title">Errorea ezabatzean</string>
-    <string name="file_job_delete_error_message_format">Errorea gertatu da “%1$s” ezabatzean.\n%2$s</string>
+    <string name="file_job_delete_error_message_format">Errorea gertatu da â€œ%1$sâ€ ezabatzean.\n%2$s</string>
     <string name="file_job_set_owner_error_title_format">Errorea \"%1$s\"-ren jabetza aldatzean</string>
-    <string name="file_job_set_owner_error_message_format">Errorea gertatu da “%1$s”-ren jabetza aldatzean.\n%2$s</string>
+    <string name="file_job_set_owner_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren jabetza aldatzean.\n%2$s</string>
     <string name="file_job_set_group_error_title_format">Errorea \"%1$s\"-ren taldea aldatzean</string>
-    <string name="file_job_set_group_error_message_format">Errorea gertatu da “%1$s”-ren taldea aldatzean.\n%2$s</string>
+    <string name="file_job_set_group_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren taldea aldatzean.\n%2$s</string>
     <string name="file_job_set_mode_error_title_format">Errorea \"%1$s\"-ren modua aldatzean</string>
-    <string name="file_job_set_mode_error_message_format">Errorea gertatu da “%1$s”-ren modua aldatzean.\n%2$s</string>
+    <string name="file_job_set_mode_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren modua aldatzean.\n%2$s</string>
     <string name="file_job_set_selinux_context_error_title_format">Errorea \"%1$s\"-ren SELinux testuingurua aldatzean</string>
-    <string name="file_job_set_selinux_context_error_message_format">Errorea gertatu da “%1$s”-ren SELinux testuingurua aldatzean.\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren SELinux testuingurua aldatzean.\n%2$s</string>
     <string name="file_job_restore_selinux_context_error_title">Errorea SELinux testuingurua berrezartzean</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Errorea gertatu da “%1$s”-ren SELinux testuingurua berrezartzean.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren SELinux testuingurua berrezartzean.\n%2$s</string>
     <string name="file_job_write_error_title">Errorea idaztean</string>
-    <string name="file_job_write_error_message_format">Errorea gertatu da “%1$s” idaztean.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Errorea gertatu da “%1$s”-ren informazioa jasotzean.</string>
+    <string name="file_job_write_error_message_format">Errorea gertatu da â€œ%1$sâ€ idaztean.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Errorea gertatu da â€œ%1$sâ€-ren informazioa jasotzean.</string>
     <string name="file_job_remount_format">Birmuntatu \"%1$s\" irakurri-idatzi moduan </string>
-    <string name="file_job_remount_loading_format">\"%1$s\" irakurri-idatzi moduan birmuntatzen…</string>
+    <string name="file_job_remount_loading_format">\"%1$s\" irakurri-idatzi moduan birmuntatzenâ€¦</string>
     <string name="file_job_remount_success_format">\"%1$s\" irakurri-idatzi moduan birmuntatu da</string>
     <string name="file_job_action_all">Aplikatu ekintza hau fitxategi guztiei</string>
 
     <string name="file_open_apk_message">Hau Android pakete bat da. Instalatu nahi duzu, ala edukiak ikusi?</string>
-    <string name="file_open_as_title">Ireki honela…</string>
-    <string name="file_open_as_title_format">Ireki “%1$s” honela</string>
+    <string name="file_open_as_title">Ireki honelaâ€¦</string>
+    <string name="file_open_as_title_format">Ireki â€œ%1$sâ€ honela</string>
     <string name="file_open_as_type_text">Testua</string>
     <string name="file_open_as_type_image">Irudia</string>
     <string name="file_open_as_type_audio">Audioa</string>
@@ -222,7 +222,7 @@
     <string name="file_name_error_empty">Fitxategiaren izena ezin da hutsik egon</string>
     <string name="file_name_error_invalid">Fitxategi-izen baliogabea</string>
     <string name="file_name_error_already_exists">Badago izen bereko fitxategi bat aurretik</string>
-    <string name="file_delete_message_file_format">Ezabatu “%1$s”?</string>
+    <string name="file_delete_message_file_format">Ezabatu â€œ%1$sâ€?</string>
     <string name="file_delete_message_directory_format">Ezabatu \"%1$s\" karpeta eta bere edukiak?</string>
     <string name="file_create_archive_title">Sortu artxiboa</string>
     <string name="file_create_archive_type_zip">.zip</string>
@@ -270,7 +270,7 @@
     <string name="file_item_action_archive">Konprimitu</string>
     <string name="file_item_action_properties">Propietateak</string>
 
-    <string name="file_properties_title_format">“%1$s” propietateak</string>
+    <string name="file_properties_title_format">â€œ%1$sâ€ propietateak</string>
     <string name="file_properties_basic">Oinarrizkoa</string>
     <string name="file_properties_basic_name">Izena</string>
     <string name="file_properties_basic_type">Mota</string>
@@ -287,7 +287,7 @@
     <string name="file_properties_basic_free_space">Espazio librea</string>
     <string name="storage_file_system_root_title">Erroa</string>
     <string name="navigation_storage_subtitle_format">%1$s libre %2$s guztira</string>
-    <string name="navigation_add_storage">Gehitu biltegia…</string>
+    <string name="navigation_add_storage">Gehitu biltegiaâ€¦</string>
     <string name="navigation_standard_directory_alarms">Alarmak</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
     <string name="navigation_standard_directory_documents">Dokumentuak</string>
@@ -315,9 +315,9 @@
 
     <string name="ftp_server_title">FTP zerbitzaria</string>
     <string name="ftp_server_state_title">Egoera</string>
-    <string name="ftp_server_state_summary_starting">Hasten…</string>
+    <string name="ftp_server_state_summary_starting">Hastenâ€¦</string>
     <string name="ftp_server_state_summary_running">Abian</string>
-    <string name="ftp_server_state_summary_stopping">Gelditzen…</string>
+    <string name="ftp_server_state_summary_stopping">Gelditzenâ€¦</string>
     <string name="ftp_server_state_summary_stopped">Hasi gabe</string>
     <string name="ftp_server_url_title">URLa</string>
     <string name="ftp_server_url_menu_copy_url">Kopiatu URLa</string>

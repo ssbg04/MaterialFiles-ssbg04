@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <!--
   ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
@@ -7,10 +7,10 @@
 
 <resources>
 
-    <string name="app_name">Material-bestanden</string>
+    <string name="app_name">Filetalino</string>
 
     <string name="close">Sluiten</string>
-    <string name="copy">Kopiëren</string>
+    <string name="copy">KopiÃ«ren</string>
     <string name="cut">Knippen</string>
     <string name="default_">Standaard</string>
     <string name="delete">Verwijderen</string>
@@ -22,7 +22,7 @@
     <string name="hide">Verbergen</string>
     <string name="install">Installeren</string>
     <string name="keep_editing">Doorgaan met bewerken</string>
-    <string name="loading">Bezig met laden…</string>
+    <string name="loading">Bezig met ladenâ€¦</string>
     <string name="maybe_later">Misschien later</string>
     <string name="merge">Samenvoegen</string>
     <string name="none">Geen</string>
@@ -59,11 +59,11 @@
 
     <string name="all_files_access_rationale_message">Deze app heeft toegang nodig tot je bestanden. Sta de toegang toe op het volgende scherm.</string>
     <!-- The allow button before Android 10 was in all-caps. -->
-    <string name="storage_permission_rationale_message">Deze app heeft toegang nodig tot je bestanden. Druk op het volgende schermpje op ‘TOESTAAN’.</string>
-    <string name="storage_permission_permanently_denied_message">Deze app heeft toegang nodig tot je bestanden. Verleen het recht ‘Opslag’ in de systeeminstellingen.</string>
+    <string name="storage_permission_rationale_message">Deze app heeft toegang nodig tot je bestanden. Druk op het volgende schermpje op â€˜TOESTAANâ€™.</string>
+    <string name="storage_permission_permanently_denied_message">Deze app heeft toegang nodig tot je bestanden. Verleen het recht â€˜Opslagâ€™ in de systeeminstellingen.</string>
     <!-- The allow button is in sentence case now. -->
-    <string name="notification_permission_rationale_message">Deze app heeft toegang nodig tot je meldingen. Druk op het volgende schermpje op ‘TOESTAAN’.</string>
-    <string name="notification_permission_permanently_denied_message">Deze app heeft toegang nodig tot je meldingen. Verleen het recht ‘Meldingen’ in de systeeminstellingen.</string>
+    <string name="notification_permission_rationale_message">Deze app heeft toegang nodig tot je meldingen. Druk op het volgende schermpje op â€˜TOESTAANâ€™.</string>
+    <string name="notification_permission_permanently_denied_message">Deze app heeft toegang nodig tot je meldingen. Verleen het recht â€˜Meldingenâ€™ in de systeeminstellingen.</string>
 
     <string name="notification_channel_background_activity_start_name">Achtergrondtaken</string>
     <string name="notification_channel_background_activity_start_description">Neem taken aan terwijl de app op de achtergrond draait</string>
@@ -73,44 +73,44 @@
     <string name="notification_channel_ftp_server_description">Toon en beheer de FTP-server</string>
 
     <string name="file_action_archive_password_title">Wachtwoord vereist</string>
-    <string name="file_action_archive_password_message_format">‘%1$s’ is beveiligd met een wachtwoord.</string>
+    <string name="file_action_archive_password_message_format">â€˜%1$sâ€™ is beveiligd met een wachtwoord.</string>
     <string name="file_action_archive_password_error_empty">Voer een wachtwoord in</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand (%2$s)</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Bezig met toevoegen van ‘%1$s’ aan ‘%2$s’</string>
+    <string name="file_job_archive_notification_title_one_format">Bezig met toevoegen van â€˜%1$sâ€™ aan â€˜%2$sâ€™</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="one">Bezig met toevoegen van %1$,d bestand aan ‘%2$s’</item>
-        <item quantity="other">Bezig met toevoegen van %1$,d bestanden aan ‘%2$s’</item>
+        <item quantity="one">Bezig met toevoegen van %1$,d bestand aan â€˜%2$sâ€™</item>
+        <item quantity="other">Bezig met toevoegen van %1$,d bestanden aan â€˜%2$sâ€™</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand (%2$s)</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Bezig met kopiëren van ‘%1$s’ naar ‘%2$s’</string>
+    <string name="file_job_copy_notification_title_one_format">Bezig met kopiÃ«ren van â€˜%1$sâ€™ naar â€˜%2$sâ€™</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="one">Bezig met kopiëren van %1$,d bestand naar ‘%2$s’</item>
-        <item quantity="other">Bezig met kopiëren van %1$,d bestanden naar ‘%2$s’</item>
+        <item quantity="one">Bezig met kopiÃ«ren van %1$,d bestand naar â€˜%2$sâ€™</item>
+        <item quantity="other">Bezig met kopiÃ«ren van %1$,d bestanden naar â€˜%2$sâ€™</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand (%2$s)</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Bezig met uitpakken van ‘%1$s’ naar ‘%2$s’</string>
+    <string name="file_job_extract_notification_title_one_format">Bezig met uitpakken van â€˜%1$sâ€™ naar â€˜%2$sâ€™</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="one">Bezig met uitpakken van %1$,d bestand naar ‘%2$s’</item>
-        <item quantity="other">Bezig met uitpakken van %1$,d bestanden naar ‘%2$s’</item>
+        <item quantity="one">Bezig met uitpakken van %1$,d bestand naar â€˜%2$sâ€™</item>
+        <item quantity="other">Bezig met uitpakken van %1$,d bestanden naar â€˜%2$sâ€™</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand (%2$s)</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">Bezig met verplaatsen van ‘%1$s’ naar ‘%2$s’</string>
+    <string name="file_job_move_notification_title_one_format">Bezig met verplaatsen van â€˜%1$sâ€™ naar â€˜%2$sâ€™</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="one">Bezig met verplaatsen van %1$,d bestand naar ‘%2$s’</item>
-        <item quantity="other">Bezig met verplaatsen van %1$,d bestanden naar ‘%2$s’</item>
+        <item quantity="one">Bezig met verplaatsen van %1$,d bestand naar â€˜%2$sâ€™</item>
+        <item quantity="other">Bezig met verplaatsen van %1$,d bestanden naar â€˜%2$sâ€™</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
@@ -118,7 +118,7 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Bezig met verwijderen van ‘%1$s’</string>
+    <string name="file_job_delete_notification_title_one_format">Bezig met verwijderen van â€˜%1$sâ€™</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
         <item quantity="one">Bezig met verwijderen van %1$,d bestand</item>
         <item quantity="other">Bezig met verwijderen van %1$,d bestanden</item>
@@ -127,7 +127,7 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_set_owner_notification_title_one_format">Bezig met veranderen van eigenaar van ‘%1$s’</string>
+    <string name="file_job_set_owner_notification_title_one_format">Bezig met veranderen van eigenaar van â€˜%1$sâ€™</string>
     <plurals name="file_job_set_owner_notification_title_multiple_format">
         <item quantity="one">Bezig met veranderen van eigenaar van %1$,d bestand</item>
         <item quantity="other">Bezig met veranderen van eigenaar van %1$,d bestanden</item>
@@ -136,7 +136,7 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_set_group_notification_title_one_format">Bezig met veranderen van groep van ‘%1$s’</string>
+    <string name="file_job_set_group_notification_title_one_format">Bezig met veranderen van groep van â€˜%1$sâ€™</string>
     <plurals name="file_job_set_group_notification_title_multiple_format">
         <item quantity="one">Bezig met veranderen van groep van %1$,d bestand</item>
         <item quantity="other">Bezig met veranderen van groep van %1$,d bestanden</item>
@@ -145,7 +145,7 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_set_mode_notification_title_one_format">Bezig met aanpassen van modus van ‘%1$s’</string>
+    <string name="file_job_set_mode_notification_title_one_format">Bezig met aanpassen van modus van â€˜%1$sâ€™</string>
     <plurals name="file_job_set_mode_notification_title_multiple_format">
         <item quantity="one">Bezig met aanpassen van modus van %1$,d bestand</item>
         <item quantity="other">Bezig met aanpassen van modus van %1$,d bestanden</item>
@@ -154,7 +154,7 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_set_selinux_context_notification_title_one_format">Bezig met aanpassen van SELinux-context van ‘%1$s’</string>
+    <string name="file_job_set_selinux_context_notification_title_one_format">Bezig met aanpassen van SELinux-context van â€˜%1$sâ€™</string>
     <plurals name="file_job_set_selinux_context_notification_title_multiple_format">
         <item quantity="one">Bezig met aanpassen van SELinux-context van %1$,d bestand</item>
         <item quantity="other">Bezig met aanpassen van SELinux-context van %1$,d bestanden</item>
@@ -163,15 +163,15 @@
         <item quantity="one">Bezig met voorbereiden van %1$,d bestand</item>
         <item quantity="other">Bezig met voorbereiden van %1$,d bestanden</item>
     </plurals>
-    <string name="file_job_restore_selinux_context_notification_title_one_format">Bezig met herstellen van SELinux-context van ‘%1$s’</string>
+    <string name="file_job_restore_selinux_context_notification_title_one_format">Bezig met herstellen van SELinux-context van â€˜%1$sâ€™</string>
     <plurals name="file_job_restore_selinux_context_notification_title_multiple_format">
         <item quantity="one">Bezig met herstellen van SELinux-context van %1$,d bestand</item>
         <item quantity="other">Bezig met herstellen van SELinux-context van %1$,d bestanden</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
-    <string name="file_job_write_notification_title_format">Bezig met wegschrijven van ‘%1$s’</string>
+    <string name="file_job_write_notification_title_format">Bezig met wegschrijven van â€˜%1$sâ€™</string>
     <string name="file_job_create_error_title">Fout tijdens aanmaken</string>
-    <string name="file_job_create_error_message_format">Er is een fout opgetreden tijdens het aanmaken van ‘%1$s’.\n%2$s</string>
+    <string name="file_job_create_error_message_format">Er is een fout opgetreden tijdens het aanmaken van â€˜%1$sâ€™.\n%2$s</string>
     <string name="file_job_cannot_copy_into_itself_title">Een map kan niet naar zichzelf worden gekopieerd</string>
     <string name="file_job_cannot_extract_into_itself_title">Een map kan niet naar zichzelf worden uitgepakt</string>
     <string name="file_job_cannot_move_into_itself_title">Een map kan niet naar zichzelf worden verplaatst</string>
@@ -180,67 +180,67 @@
     <string name="file_job_cannot_extract_over_itself_title">Een bestand kan niet naar zichzelf worden uitgepakt</string>
     <string name="file_job_cannot_move_over_itself_title">Een bestand kan niet naar zichzelf worden verplaatst</string>
     <string name="file_job_cannot_copy_move_over_itself_message">Het bronbestand zou worden overschreven door de bestemming.</string>
-    <string name="file_job_replace_title_format">Wil je ‘%1$s’ vervangen?</string>
-    <string name="file_job_replace_message_format">Er is al een bestand met deze naam in ‘%1$s’.\nDoor het te vervangen wordt de inhoud ervan overschreven.</string>
+    <string name="file_job_replace_title_format">Wil je â€˜%1$sâ€™ vervangen?</string>
+    <string name="file_job_replace_message_format">Er is al een bestand met deze naam in â€˜%1$sâ€™.\nDoor het te vervangen wordt de inhoud ervan overschreven.</string>
     <string name="file_job_replace_target_name">Oorspronkelijk bestand</string>
     <string name="file_job_replace_source_name">Vervangen door</string>
-    <string name="file_job_merge_title_format">Wil je ‘%1$s’ samenvoegen?</string>
-    <string name="file_job_merge_copy_message_format">Er wordt om bevestiging gevraagd alvorens het samenvoegen wegens mogelijke bestandsconflicten tijdens het kopiëren.</string>
+    <string name="file_job_merge_title_format">Wil je â€˜%1$sâ€™ samenvoegen?</string>
+    <string name="file_job_merge_copy_message_format">Er wordt om bevestiging gevraagd alvorens het samenvoegen wegens mogelijke bestandsconflicten tijdens het kopiÃ«ren.</string>
     <string name="file_job_merge_extract_message_format">Er wordt om bevestiging gevraagd alvorens het samenvoegen wegens mogelijke bestandsconflicten tijdens het uitpakken.</string>
     <string name="file_job_merge_move_message_format">Er wordt om bevestiging gevraagd alvorens het samenvoegen wegens mogelijke bestandsconflicten tijdens het verplaatsen.</string>
     <string name="file_job_merge_target_name">Oorspronkelijke map</string>
     <string name="file_job_merge_source_name">Samenvoegen met</string>
     <string name="file_job_conflict_show_name">Voer een nieuwe naam in</string>
     <string name="file_job_conflict_name_hint">Nieuwe naam</string>
-    <string name="file_job_archive_error_title_format">Fout tijdens inpakken van ‘%1$s’</string>
-    <string name="file_job_archive_error_message_format">Er is een fout opgetreden tijdens het inpakken in ‘%1$s’.\n%2$s</string>
-    <string name="file_job_copy_error_title_format">Fout tijdens kopiëren van ‘%1$s’</string>
-    <string name="file_job_copy_error_message_format">Er is een fout opgetreden tijdens het kopiëren naar ‘%1$s’.\n%2$s</string>
-    <string name="file_job_extract_error_title_format">Fout tijdens uitpakken van ‘%1$s’</string>
-    <string name="file_job_extract_error_message_format">Er is een fout opgetreden tijdens het uitpakken naar ‘%1$s’.\n%2$s</string>
-    <string name="file_job_move_error_title_format">Fout tijdens verplaatsen van ‘%1$s’</string>
-    <string name="file_job_move_error_message_format">Er is een fout opgetreden tijdens het verplaatsen naar ‘%1$s’.\n%2$s</string>
+    <string name="file_job_archive_error_title_format">Fout tijdens inpakken van â€˜%1$sâ€™</string>
+    <string name="file_job_archive_error_message_format">Er is een fout opgetreden tijdens het inpakken in â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_copy_error_title_format">Fout tijdens kopiÃ«ren van â€˜%1$sâ€™</string>
+    <string name="file_job_copy_error_message_format">Er is een fout opgetreden tijdens het kopiÃ«ren naar â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_extract_error_title_format">Fout tijdens uitpakken van â€˜%1$sâ€™</string>
+    <string name="file_job_extract_error_message_format">Er is een fout opgetreden tijdens het uitpakken naar â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_move_error_title_format">Fout tijdens verplaatsen van â€˜%1$sâ€™</string>
+    <string name="file_job_move_error_message_format">Er is een fout opgetreden tijdens het verplaatsen naar â€˜%1$sâ€™.\n%2$s</string>
     <string name="file_job_delete_error_title">Fout tijdens verwijderen</string>
-    <string name="file_job_delete_error_message_format">Er is een fout opgetreden tijdens het verwijderen van ‘%1$s’.\n%2$s</string>
-    <string name="file_job_rename_error_title_format">Fout tijdens verplaatsen van ‘%1$s’</string>
-    <string name="file_job_rename_error_message_format">Er is een fout opgetreden tijdens het wijzigen van de naam in ‘%1$s’.\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">Fout tijdens veranderen van eigenaar van ‘%1$s’</string>
-    <string name="file_job_set_owner_error_message_format">Er is een fout opgetreden tijdens het veranderen van de eigenaar naar ‘%1$s’.\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">Fout tijdens veranderen van groep van ‘%1$s’</string>
-    <string name="file_job_set_group_error_message_format">Er is een fout opgetreden tijdens het veranderen van de groep naar ‘%1$s’.\n%2$s</string>
-    <string name="file_job_set_mode_error_title_format">Fout tijdens aanpassen van modus van ‘%1$s’</string>
-    <string name="file_job_set_mode_error_message_format">Er is een fout opgetreden tijdens het aanpassen van de modus naar ‘%1$s’.\n%2$s</string>
-    <string name="file_job_set_selinux_context_error_title_format">Fout tijdens aanpassen van SELinux-context van ‘%1$s’</string>
-    <string name="file_job_set_selinux_context_error_message_format">Er is een fout opgetreden tijdens het aanpassen van de SELinux-context naar ‘%1$s’.\n%2$s</string>
+    <string name="file_job_delete_error_message_format">Er is een fout opgetreden tijdens het verwijderen van â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_rename_error_title_format">Fout tijdens verplaatsen van â€˜%1$sâ€™</string>
+    <string name="file_job_rename_error_message_format">Er is een fout opgetreden tijdens het wijzigen van de naam in â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">Fout tijdens veranderen van eigenaar van â€˜%1$sâ€™</string>
+    <string name="file_job_set_owner_error_message_format">Er is een fout opgetreden tijdens het veranderen van de eigenaar naar â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">Fout tijdens veranderen van groep van â€˜%1$sâ€™</string>
+    <string name="file_job_set_group_error_message_format">Er is een fout opgetreden tijdens het veranderen van de groep naar â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_set_mode_error_title_format">Fout tijdens aanpassen van modus van â€˜%1$sâ€™</string>
+    <string name="file_job_set_mode_error_message_format">Er is een fout opgetreden tijdens het aanpassen van de modus naar â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_title_format">Fout tijdens aanpassen van SELinux-context van â€˜%1$sâ€™</string>
+    <string name="file_job_set_selinux_context_error_message_format">Er is een fout opgetreden tijdens het aanpassen van de SELinux-context naar â€˜%1$sâ€™.\n%2$s</string>
     <string name="file_job_restore_selinux_context_error_title">Fout tijdens herstellen van SELinux-context</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Er is een fout opgetreden tijdens het herstellen van de SELinux-context van ‘%1$s’.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Er is een fout opgetreden tijdens het herstellen van de SELinux-context van â€˜%1$sâ€™.\n%2$s</string>
     <string name="file_job_write_error_title">Fout tijdens wegschrijven</string>
-    <string name="file_job_write_error_message_format">Er is een fout opgetreden tijdens het wegschrijven van ‘%1$s’.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Er is een fout opgetreden tijdens het verkrijgen van informatie over ‘%1$s’.</string>
-    <string name="file_job_remount_format">‘%1$s’ opnieuw aankoppelen als beschrijfbaar</string>
-    <string name="file_job_remount_loading_format">Bezig met opnieuw aankoppelen van ‘%1$s’…</string>
-    <string name="file_job_remount_success_format">‘%1$s’ is opnieuw aangekoppeld als beschrijfbaar</string>
+    <string name="file_job_write_error_message_format">Er is een fout opgetreden tijdens het wegschrijven van â€˜%1$sâ€™.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Er is een fout opgetreden tijdens het verkrijgen van informatie over â€˜%1$sâ€™.</string>
+    <string name="file_job_remount_format">â€˜%1$sâ€™ opnieuw aankoppelen als beschrijfbaar</string>
+    <string name="file_job_remount_loading_format">Bezig met opnieuw aankoppelen van â€˜%1$sâ€™â€¦</string>
+    <string name="file_job_remount_success_format">â€˜%1$sâ€™ is opnieuw aangekoppeld als beschrijfbaar</string>
     <string name="file_job_action_all">Toepassen op alle bestanden</string>
 
     <string name="file_open_apk_message">Dit bestand is een Android-pakket. Wil je het installeren of de inhoud ervan bekijken?</string>
-    <string name="file_open_as_title">Openen als…</string>
-    <string name="file_open_as_title_format">‘%1$s’ openen als</string>
+    <string name="file_open_as_title">Openen alsâ€¦</string>
+    <string name="file_open_as_title_format">â€˜%1$sâ€™ openen als</string>
     <string name="file_open_as_type_text">Tekst</string>
     <string name="file_open_as_type_image">Afbeelding</string>
     <string name="file_open_as_type_audio">Audio</string>
     <string name="file_open_as_type_video">Video</string>
     <string name="file_open_as_type_directory">Map</string>
     <string name="file_open_as_type_any">Anders</string>
-    <string name="file_install_apk_from_background_title_format">‘%1$s’ kan nu worden geïnstalleerd</string>
+    <string name="file_install_apk_from_background_title_format">â€˜%1$sâ€™ kan nu worden geÃ¯nstalleerd</string>
     <string name="file_install_apk_from_background_text">Druk om te installeren</string>
-    <string name="file_open_from_background_title_format">‘%1$s’ kan nu worden geopend</string>
+    <string name="file_open_from_background_title_format">â€˜%1$sâ€™ kan nu worden geopend</string>
     <string name="file_open_from_background_text">Druk om te openen</string>
     <string name="file_name_error_empty">Voer een bestandsnaam in</string>
     <string name="file_name_error_invalid">Ongeldige bestandsnaam</string>
     <string name="file_name_error_already_exists">Er is al een bestand met deze naam</string>
-    <string name="file_replace_message_format">Wil je ‘%1$s’ vervangen?</string>
-    <string name="file_delete_message_file_format">‘%1$s’ verwijderen?</string>
-    <string name="file_delete_message_directory_format">Wil je de map ‘%1$s’ en alle inhoud ervan verwijderen?</string>
+    <string name="file_replace_message_format">Wil je â€˜%1$sâ€™ vervangen?</string>
+    <string name="file_delete_message_file_format">â€˜%1$sâ€™ verwijderen?</string>
+    <string name="file_delete_message_directory_format">Wil je de map â€˜%1$sâ€™ en alle inhoud ervan verwijderen?</string>
     <plurals name="file_delete_message_multiple_files_format">
         <item quantity="one">%1$,d bestand verwijderen?</item>
         <item quantity="other">%1$,d bestanden verwijderen?</item>
@@ -284,29 +284,29 @@
     <string name="file_list_path_error_empty">Voer een locatie in</string>
     <string name="file_list_path_error_invalid">Ongeldige locatie</string>
     <string name="file_list_action_view_sort">Weergave en sortering</string>
-    <string name="file_list_action_view_list">Lĳst</string>
+    <string name="file_list_action_view_list">LÄ³st</string>
     <string name="file_list_action_view_grid">Rooster</string>
     <string name="file_list_action_sort_by_name">Naam</string>
     <string name="file_list_action_sort_by_type">Soort</string>
     <string name="file_list_action_sort_by_size">Grootte</string>
     <string name="file_list_action_sort_by_last_modified">Aangepast op</string>
     <string name="file_list_action_sort_order_ascending">Oplopend</string>
-    <string name="file_list_action_sort_directories_first">Mappen vóór bestanden</string>
+    <string name="file_list_action_sort_directories_first">Mappen vÃ³Ã³r bestanden</string>
     <string name="file_list_action_view_sort_path_specific">Alleen in deze map</string>
     <string name="file_list_action_new_task">Nieuw venster</string>
     <string name="file_list_action_navigate_up">Ga omhoog</string>
     <string name="file_list_action_navigate_to">Ga naar</string>
     <string name="file_list_action_show_hidden_files">Verborgen bestanden tonen</string>
-    <string name="file_list_action_copy_path">Locatie kopiëren</string>
+    <string name="file_list_action_copy_path">Locatie kopiÃ«ren</string>
     <string name="file_list_action_open_in_terminal">Openen in terminalvenster</string>
     <string name="file_list_action_add_bookmark">Bladwijzer toevoegen</string>
     <string name="file_list_action_create_shortcut">Snelkoppeling maken</string>
     <string name="file_list_breadcrumb_action_open_in_new_task">Openen in nieuw venster</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Bestandsnaam</string>
-    <string name="file_list_open_current_directory_format">‘%1$s’ selecteren</string>
+    <string name="file_list_open_current_directory_format">â€˜%1$sâ€™ selecteren</string>
     <string name="file_list_paste_move_title_format">Bezig met verplaatsen van %1$,d</string>
-    <string name="file_list_paste_copy_title_format">Bezig met kopiëren van %1$,d</string>
+    <string name="file_list_paste_copy_title_format">Bezig met kopiÃ«ren van %1$,d</string>
     <string name="file_list_paste_extract_title_format">Bezig met uitpakken van %1$,d</string>
     <string name="file_list_paste_action_extract_here">Hier uitpakken</string>
     <string name="file_list_empty">Geen bestanden</string>
@@ -319,7 +319,7 @@
     <string name="file_item_action_archive">Inpakken</string>
     <string name="file_item_action_properties">Eigenschappen</string>
 
-    <string name="file_properties_title_format">Eigenschappen van ‘%1$s’</string>
+    <string name="file_properties_title_format">Eigenschappen van â€˜%1$sâ€™</string>
     <string name="file_properties_basic">Informatie</string>
     <string name="file_properties_basic_name">Naam</string>
     <string name="file_properties_basic_type">Soort</string>
@@ -375,7 +375,7 @@
     <string name="file_properties_media_dimensions">Afmetingen</string>
     <string name="file_properties_media_dimensions_format">%1$d \u00d7 %2$d</string>
     <string name="file_properties_media_date_time">Genomen op</string>
-    <string name="file_properties_media_coordinates">Coördinaten</string>
+    <string name="file_properties_media_coordinates">CoÃ¶rdinaten</string>
     <string name="file_properties_media_coordinates_format">%1$.3f, %2$.3f</string>
     <string name="file_properties_media_address">Locatie</string>
     <string name="file_properties_image_gps_altitude">Hoogte</string>
@@ -500,16 +500,16 @@
     <string name="storage_edit_sftp_server_username">Gebruikersnaam</string>
     <string name="storage_edit_sftp_server_username_error_empty">Voer een gebruikersnaam in</string>
     <string name="storage_edit_sftp_server_password">Wachtwoord</string>
-    <string name="storage_edit_sftp_server_private_key">Privésleutel</string>
+    <string name="storage_edit_sftp_server_private_key">PrivÃ©sleutel</string>
     <string name="storage_edit_sftp_server_private_key_open_file">Bestand openen</string>
-    <string name="storage_edit_sftp_server_private_key_error_empty">Voer een privésleutel in</string>
-    <string name="storage_edit_sftp_server_private_key_error_invalid">Ongeldige privésleutel</string>
-    <string name="storage_edit_sftp_server_private_key_password">Privésleutel</string>
+    <string name="storage_edit_sftp_server_private_key_error_empty">Voer een privÃ©sleutel in</string>
+    <string name="storage_edit_sftp_server_private_key_error_invalid">Ongeldige privÃ©sleutel</string>
+    <string name="storage_edit_sftp_server_private_key_password">PrivÃ©sleutel</string>
     <string name="storage_edit_sftp_server_private_key_password_placeholder">Mag leeg worden gelaten</string>
-    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Ongeldige privésleutel</string>
+    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Ongeldige privÃ©sleutel</string>
     <string name="storage_edit_sftp_server_connect_and_add">Verbinden en toevoegen</string>
     <string name="storage_edit_sftp_server_add">Toevoegen</string>
-    <string name="storage_add_lan_smb_server_loading">Bezig met zoeken naar smb-servers…</string>
+    <string name="storage_add_lan_smb_server_loading">Bezig met zoeken naar smb-serversâ€¦</string>
     <string name="storage_add_lan_smb_server_add">Handmatig toevoegen</string>
     <string name="storage_edit_smb_server_title_edit">SMB-server bewerken</string>
     <string name="storage_edit_smb_server_title_add">SMB-server toevoegen</string>
@@ -561,7 +561,7 @@
     <string name="storage_edit_webdav_server_add">Toevoegen</string>
 
     <string name="navigation_storage_subtitle_format">%1$s van %2$s vrij</string>
-    <string name="navigation_add_storage">Opslagmedium toevoegen…</string>
+    <string name="navigation_add_storage">Opslagmedium toevoegenâ€¦</string>
     <string name="navigation_standard_directory_alarms">Wekkers</string>
     <string name="navigation_standard_directory_dcim">Camerafoto\'s</string>
     <string name="navigation_standard_directory_documents">Documenten</string>
@@ -583,7 +583,7 @@
     <string name="image_viewer_subtitle_format">%1$,d/%2$,d</string>
     <string name="save_as_title">Opslaan als</string>
     <string name="save_as_error">Fout tijdens opslaan van bestand</string>
-    <string name="save_as_success_format">“%1$s” is opgeslagen in ‘%2$s’</string>
+    <string name="save_as_success_format">â€œ%1$sâ€ is opgeslagen in â€˜%2$sâ€™</string>
     <string name="text_editor_title">Tekstbewerker</string>
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
@@ -594,14 +594,14 @@
 
     <string name="ftp_server_title">FTP-server</string>
     <string name="ftp_server_state_title">Status</string>
-    <string name="ftp_server_state_summary_starting">Bezig met starten…</string>
+    <string name="ftp_server_state_summary_starting">Bezig met startenâ€¦</string>
     <string name="ftp_server_state_summary_running">Draait</string>
-    <string name="ftp_server_state_summary_stopping">Bezig met stoppen…</string>
+    <string name="ftp_server_state_summary_stopping">Bezig met stoppenâ€¦</string>
     <string name="ftp_server_state_summary_stopped">Niet gestart</string>
     <string name="ftp_server_url_title">URL</string>
     <string name="ftp_server_url_summary_no_local_inet_address">Het lokale ip-adres is onbekend</string>
-    <string name="ftp_server_url_menu_copy_url">URL kopiëren</string>
-    <string name="ftp_server_url_menu_copy_password">Wachtwoord kopiëren</string>
+    <string name="ftp_server_url_menu_copy_url">URL kopiÃ«ren</string>
+    <string name="ftp_server_url_menu_copy_password">Wachtwoord kopiÃ«ren</string>
     <string name="ftp_server_add_tile_title">Toevoegen aan snelle instellingen</string>
     <string name="ftp_server_add_tile_result_added">De ftp-server is toegevoegd aan de snelle instellingen</string>
     <string name="ftp_server_add_tile_result_already_added">De ftp-server is al toegevoegd aan de snelle instellingen</string>

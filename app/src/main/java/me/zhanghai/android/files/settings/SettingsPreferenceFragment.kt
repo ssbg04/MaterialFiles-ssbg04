@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.theme.custom.CustomThemeHelper
+import me.zhanghai.android.files.theme.custom.LauncherIconHelper
 import me.zhanghai.android.files.theme.custom.ThemeColor
 import me.zhanghai.android.files.theme.night.NightMode
 import me.zhanghai.android.files.theme.night.NightModeHelper
@@ -49,6 +50,7 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
     }
 
     private fun onThemeColorChanged(themeColor: ThemeColor) {
+        LauncherIconHelper.sync(requireContext(), themeColor)
         CustomThemeHelper.sync()
     }
 

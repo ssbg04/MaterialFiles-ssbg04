@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-  ~ Copyright (c) 2022 Hai Zhang <dreaming.in.code.zh@gmail.com>
-  ~ All Rights Reserved.
-  -->
-
-<vector
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="90dp"
-    android:height="90dp"
-    android:viewportWidth="90"
-    android:viewportHeight="90">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
 
     <path
         android:fillColor="@android:color/white"
-        android:pathData="m 40.472,35.4 3.2,3.2 H 57.8 v 16 H 32.2 V 35.4 h 8.272 M 41.8,32.2 h -9.6 c -1.76,0 -3.184,1.44 -3.184,3.2 L 29,54.6 c 0,1.76 1.44,3.2 3.2,3.2 h 25.6 c 1.76,0 3.2,-1.44 3.2,-3.2 v -16 c 0,-1.76 -1.44,-3.2 -3.2,-3.2 H 45 Z" />
+        android:pathData="M36,33 C32.69,33 30,35.69 30,39 L30,68 C30,71.31 32.69,74 36,74 L72,74 C75.31,74 78,71.31 78,68 L78,44 C78,40.69 75.31,38 72,38 L56,38 L52.73,34.77 C51.6,33.64 50.1,33 48.5,33 Z M54,47 C55.2,52.6 58.1,55.5 63.7,56.7 C58.1,57.9 55.2,60.8 54,66.4 C52.8,60.8 49.9,57.9 44.3,56.7 C49.9,55.5 52.8,52.6 54,47 Z" />
 </vector>

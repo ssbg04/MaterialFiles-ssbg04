@@ -159,4 +159,58 @@ class LocalShareHandlerTest {
         assertEquals("256", rangeResp.headers["Content-Length"])
         assertEquals(0L..255L, rangeResp.bodyRange)
     }
+
+    @Test
+    fun paginationAndDocumentMusicTextViewers() {
+        val storeDir = tempFolder.newFolder("store4")
+        val bigDir = tempFolder.newFolder("big")
+        for (i in 1..35) {
+            File(bigDir, "file_%02d.txt".format(i)).writeText("Line $i content")
+        }
+        File(bigDir, "song.mp3").writeBytes(ByteArray(64))
+        File(bigDir, "manual.pdf").writeBytes(ByteArray(64))
+        File(bigDir, "installer.apk").writeBytes(ByteArray(64))
+
+        val store = LocalShareStore(storeDir)
+        store.upsert(
+            LocalShareLink(
+                token = "pag1234567890",
+                hostKey = "hostkey1234567890",
+                targetPath = bigDir.absolutePath,
+                displayName = "big",
+                isDirectory = true,
+                role = LocalShareRole.VIEWER,
+                access = LocalShareAccess.ANYONE_WITH_LINK,
+                pin = "123456",
+                expiresAtMillis = 0L,
+                createdAtMillis = 1000L,
+                publicRelayEnabled = true
+            )
+        )
+        val handler = LocalShareRequestHandler(store)
+
+        val page1 = handler.handle(SimpleHttpRequest("GET", "/s/pag1234567890", "", emptyMap(), ByteArray(0)))
+        val html1 = page1.body.toString(Charsets.UTF_8)
+        assertEquals(200, page1.status)
+        assertTrue(html1.contains("Filetalino"))
+        assertTrue(html1.contains("Page 1 / 2"))
+        assertTrue(html1.contains("file_01.txt"))
+        assertFalse(html1.contains("song.mp3"))
+
+        val page2 = handler.handle(SimpleHttpRequest("GET", "/s/pag1234567890", "page=2", emptyMap(), ByteArray(0)))
+        val html2 = page2.body.toString(Charsets.UTF_8)
+        assertEquals(200, page2.status)
+        assertTrue(html2.contains("Page 2 / 2"))
+        assertTrue(html2.contains("song.mp3"))
+        assertTrue(html2.contains("openMedia('audio'"))
+        assertTrue(html2.contains("manual.pdf"))
+        assertTrue(html2.contains("openMedia('pdf'"))
+        assertTrue(html2.contains("installer.apk"))
+
+        val textResp = handler.handle(
+            SimpleHttpRequest("GET", "/s/pag1234567890/text", "p=file_01.txt", emptyMap(), ByteArray(0))
+        )
+        assertEquals(200, textResp.status)
+        assertEquals("Line 1 content", textResp.body.toString(Charsets.UTF_8))
+    }
 }

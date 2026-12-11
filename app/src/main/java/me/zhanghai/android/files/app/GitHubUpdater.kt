@@ -113,7 +113,7 @@ object GitHubUpdater {
         val request = Request.Builder()
             .url(LATEST_RELEASE_API_URL)
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "MaterialFiles-Updater")
+            .header("User-Agent", "Filetalino-Updater")
             .build()
         okHttpClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {
@@ -366,10 +366,10 @@ object GitHubUpdater {
                 val apkFile = withContext(Dispatchers.IO) {
                     val updatesDir = File(activity.cacheDir, "updates").apply { mkdirs() }
                     updatesDir.listFiles()?.forEach { it.delete() }
-                    val targetFile = File(updatesDir, "MaterialFiles-${release.versionName}.apk")
+                    val targetFile = File(updatesDir, "Filetalino-${release.versionName}.apk")
                     val request = Request.Builder()
                         .url(downloadUrl)
-                        .header("User-Agent", "MaterialFiles-Updater")
+                        .header("User-Agent", "Filetalino-Updater")
                         .build()
                     okHttpClient.newCall(request).execute().use { response ->
                         if (!response.isSuccessful) {

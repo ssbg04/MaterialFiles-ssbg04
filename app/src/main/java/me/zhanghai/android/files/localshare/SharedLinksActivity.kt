@@ -88,6 +88,13 @@ class SharedLinksActivity : AppActivity() {
             }
         )
         recyclerView.adapter = adapter
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                if (dy > 0 && !rv.canScrollVertically(1)) {
+                    adapter.loadNextPage()
+                }
+            }
+        })
         contentFrame.addView(recyclerView)
 
         emptyView = TextView(this).apply {
@@ -163,11 +170,20 @@ class SharedLinksActivity : AppActivity() {
         private val onCopy: (LocalShareLink) -> Unit,
         private val onRevoke: (LocalShareLink) -> Unit
     ) : RecyclerView.Adapter<SharedLinksAdapter.Holder>() {
-        private var items: List<LocalShareLink> = emptyList()
+        private var allItems: List<LocalShareLink> = emptyList()
+        private var visibleCount: Int = PAGE_SIZE
 
         fun submit(newItems: List<LocalShareLink>) {
-            items = newItems
+            allItems = newItems
+            visibleCount = minOf(newItems.size, maxOf(PAGE_SIZE, visibleCount))
             notifyDataSetChanged()
+        }
+
+        fun loadNextPage() {
+            if (visibleCount >= allItems.size) return
+            val oldCount = visibleCount
+            visibleCount = minOf(allItems.size, visibleCount + PAGE_SIZE)
+            notifyItemRangeInserted(oldCount, visibleCount - oldCount)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
@@ -179,10 +195,10 @@ class SharedLinksActivity : AppActivity() {
             return Holder(binding)
         }
 
-        override fun getItemCount(): Int = items.size
+        override fun getItemCount(): Int = minOf(visibleCount, allItems.size)
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
-            val link = items[position]
+            val link = allItems[position]
             val binding = holder.binding
             val context = binding.root.context
 
@@ -204,20 +220,16 @@ class SharedLinksActivity : AppActivity() {
             binding.appIconBadgeImage.isVisible = false
             binding.badgeImage.isVisible = false
 
-            val iconRes = if (link.isDirectory) {
-                R.drawable.directory_icon_white_24dp
-            } else {
-                R.drawable.file_icon_white_24dp
-            }
+            val iconRes = resolveFileIconRes(link.displayName, link.isDirectory)
             binding.iconImage.isVisible = true
             binding.iconImage.setImageResource(iconRes)
 
             val targetFile = File(link.targetPath)
-            val isImage = !link.isDirectory && isImageFileName(link.displayName)
+            val supportsThumb = !link.isDirectory && (isImageFileName(link.displayName) || isVideoFileName(link.displayName))
             binding.thumbnailImage.dispose()
             binding.thumbnailImage.setImageDrawable(null)
-            binding.thumbnailImage.isVisible = isImage
-            if (isImage && targetFile.exists()) {
+            binding.thumbnailImage.isVisible = supportsThumb
+            if (supportsThumb && targetFile.exists()) {
                 binding.thumbnailImage.load(targetFile) {
                     listener(onSuccess = { _, _ ->
                         binding.iconImage.isVisible = false
@@ -271,18 +283,41 @@ class SharedLinksActivity : AppActivity() {
             }
         }
 
+        private fun resolveFileIconRes(name: String, isDirectory: Boolean): Int {
+            if (isDirectory) return R.drawable.directory_icon_white_24dp
+            val ext = name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+            return when (ext) {
+                in IMAGE_EXTENSIONS -> R.drawable.image_icon_white_24dp
+                in VIDEO_EXTENSIONS -> R.drawable.video_icon_white_24dp
+                in AUDIO_EXTENSIONS -> R.drawable.audio_icon_white_24dp
+                in DOCUMENT_EXTENSIONS -> R.drawable.document_icon_white_24dp
+                in TEXT_EXTENSIONS -> R.drawable.text_file_icon_white_24dp
+                else -> R.drawable.file_icon_white_24dp
+            }
+        }
+
         private fun isImageFileName(name: String): Boolean {
             val ext = name.substringAfterLast('.', "").lowercase(Locale.ROOT)
             return ext in IMAGE_EXTENSIONS
         }
 
+        private fun isVideoFileName(name: String): Boolean {
+            val ext = name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+            return ext in VIDEO_EXTENSIONS
+        }
+
         class Holder(val binding: FileItemListBinding) : RecyclerView.ViewHolder(binding.root)
 
         companion object {
+            private const val PAGE_SIZE = 20
             private const val ACTION_COPY = 1
             private const val ACTION_MANAGE = 2
             private const val ACTION_REVOKE = 3
             private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif")
+            private val VIDEO_EXTENSIONS = setOf("mp4", "m4v", "webm", "mkv", "mov", "3gp", "avi")
+            private val AUDIO_EXTENSIONS = setOf("mp3", "m4a", "aac", "wav", "ogg", "opus", "flac")
+            private val DOCUMENT_EXTENSIONS = setOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "rtf")
+            private val TEXT_EXTENSIONS = setOf("txt", "md", "log", "csv", "json", "xml", "kt", "java", "py", "js", "ts", "html", "css", "yml", "yaml")
         }
     }
 

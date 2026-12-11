@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <!--
   ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
@@ -7,670 +7,670 @@
 
 <resources>
 
-    <string name="app_name">Αρχεία Υλικού</string>
+    <string name="app_name">Filetalino</string>
 
-    <string name="close">Κλείσιμο</string>
-    <string name="copy">Αντιγραφή</string>
-    <string name="cut">Αποκοπή</string>
-    <string name="default_">Προεπιλογή</string>
-    <string name="delete">Διαγραφή</string>
-    <string name="discard">Απόρριψη</string>
-    <string name="edit">Επεξεργασία</string>
-    <string name="empty">Κενό</string>
-    <string name="empty_placeholder">(Κενό)</string>
-    <string name="error">Σφάλμα</string>
-    <string name="hide">Απόκρυψη</string>
-    <string name="install">Εγκατάσταση</string>
-    <string name="keep_editing">Συνέχεια επεξεργασίας</string>
-    <string name="loading">Φόρτωση…</string>
-    <string name="maybe_later">Ίσως αργότερα</string>
-    <string name="merge">Συγχώνευση</string>
-    <string name="none">Χωρίς</string>
-    <string name="open_navigation_drawer">Άνοιγμα συρταριού πλοήγησης</string>
-    <string name="paste">Επικόλληση</string>
-    <string name="refresh">Ανανέωση</string>
-    <string name="reload">Επαναφόρτωση</string>
-    <string name="remove">Αφαίρεση</string>
-    <string name="rename">Μετονομασία</string>
-    <string name="replace">Αντικατάσταση</string>
-    <string name="reset">Επαναφορά</string>
-    <string name="retry">Επανάληψη</string>
-    <string name="save">Αποθήκευση</string>
-    <string name="search">Αναζήτηση</string>
-    <string name="select">Επιλογή</string>
-    <string name="select_all">Επιλογή όλων</string>
-    <string name="share">Κοινή χρήση</string>
-    <string name="show">Εμφάνιση</string>
-    <string name="skip">Παράλειψη</string>
-    <string name="stop">Να σταματήσει</string>
-    <string name="system_default">Προεπιλογή συστήματος</string>
-    <string name="unknown">Άγνωστο</string>
-    <string name="view">Προβολή</string>
+    <string name="close">ÎšÎ»ÎµÎ¯ÏƒÎ¹Î¼Î¿</string>
+    <string name="copy">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î®</string>
+    <string name="cut">Î‘Ï€Î¿ÎºÎ¿Ï€Î®</string>
+    <string name="default_">Î ÏÎ¿ÎµÏ€Î¹Î»Î¿Î³Î®</string>
+    <string name="delete">Î”Î¹Î±Î³ÏÎ±Ï†Î®</string>
+    <string name="discard">Î‘Ï€ÏŒÏÏÎ¹ÏˆÎ·</string>
+    <string name="edit">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î±</string>
+    <string name="empty">ÎšÎµÎ½ÏŒ</string>
+    <string name="empty_placeholder">(ÎšÎµÎ½ÏŒ)</string>
+    <string name="error">Î£Ï†Î¬Î»Î¼Î±</string>
+    <string name="hide">Î‘Ï€ÏŒÎºÏÏ…ÏˆÎ·</string>
+    <string name="install">Î•Î³ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</string>
+    <string name="keep_editing">Î£Ï…Î½Î­Ï‡ÎµÎ¹Î± ÎµÏ€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î±Ï‚</string>
+    <string name="loading">Î¦ÏŒÏÏ„Ï‰ÏƒÎ·â€¦</string>
+    <string name="maybe_later">ÎŠÏƒÏ‰Ï‚ Î±ÏÎ³ÏŒÏ„ÎµÏÎ±</string>
+    <string name="merge">Î£Ï…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ·</string>
+    <string name="none">Î§Ï‰ÏÎ¯Ï‚</string>
+    <string name="open_navigation_drawer">Î†Î½Î¿Î¹Î³Î¼Î± ÏƒÏ…ÏÏ„Î±ÏÎ¹Î¿Ï Ï€Î»Î¿Î®Î³Î·ÏƒÎ·Ï‚</string>
+    <string name="paste">Î•Ï€Î¹ÎºÏŒÎ»Î»Î·ÏƒÎ·</string>
+    <string name="refresh">Î‘Î½Î±Î½Î­Ï‰ÏƒÎ·</string>
+    <string name="reload">Î•Ï€Î±Î½Î±Ï†ÏŒÏÏ„Ï‰ÏƒÎ·</string>
+    <string name="remove">Î‘Ï†Î±Î¯ÏÎµÏƒÎ·</string>
+    <string name="rename">ÎœÎµÏ„Î¿Î½Î¿Î¼Î±ÏƒÎ¯Î±</string>
+    <string name="replace">Î‘Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</string>
+    <string name="reset">Î•Ï€Î±Î½Î±Ï†Î¿ÏÎ¬</string>
+    <string name="retry">Î•Ï€Î±Î½Î¬Î»Î·ÏˆÎ·</string>
+    <string name="save">Î‘Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·</string>
+    <string name="search">Î‘Î½Î±Î¶Î®Ï„Î·ÏƒÎ·</string>
+    <string name="select">Î•Ï€Î¹Î»Î¿Î³Î®</string>
+    <string name="select_all">Î•Ï€Î¹Î»Î¿Î³Î® ÏŒÎ»Ï‰Î½</string>
+    <string name="share">ÎšÎ¿Î¹Î½Î® Ï‡ÏÎ®ÏƒÎ·</string>
+    <string name="show">Î•Î¼Ï†Î¬Î½Î¹ÏƒÎ·</string>
+    <string name="skip">Î Î±ÏÎ¬Î»ÎµÎ¹ÏˆÎ·</string>
+    <string name="stop">ÎÎ± ÏƒÏ„Î±Î¼Î±Ï„Î®ÏƒÎµÎ¹</string>
+    <string name="system_default">Î ÏÎ¿ÎµÏ€Î¹Î»Î¿Î³Î® ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚</string>
+    <string name="unknown">Î†Î³Î½Ï‰ÏƒÏ„Î¿</string>
+    <string name="view">Î ÏÎ¿Î²Î¿Î»Î®</string>
 
     <!-- android.R.string.app_not_found -->
-    <string name="activity_not_found">Δεν βρέθηκε εφαρμογή για να χειριστεί αυτή την ενέργεια</string>
-    <string name="open_settings">Άνοιγμα ρυθμίσεων</string>
-    <string name="shortcut_created">Δημιουργήθηκε συντόμευση</string>
+    <string name="activity_not_found">Î”ÎµÎ½ Î²ÏÎ­Î¸Î·ÎºÎµ ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Î³Î¹Î± Î½Î± Ï‡ÎµÎ¹ÏÎ¹ÏƒÏ„ÎµÎ¯ Î±Ï…Ï„Î® Ï„Î·Î½ ÎµÎ½Î­ÏÎ³ÎµÎ¹Î±</string>
+    <string name="open_settings">Î†Î½Î¿Î¹Î³Î¼Î± ÏÏ…Î¸Î¼Î¯ÏƒÎµÏ‰Î½</string>
+    <string name="shortcut_created">Î”Î·Î¼Î¹Î¿Ï…ÏÎ³Î®Î¸Î·ÎºÎµ ÏƒÏ…Î½Ï„ÏŒÎ¼ÎµÏ…ÏƒÎ·</string>
 
     <plurals name="size_in_bytes_format">
         <item quantity="one">%1$,d byte</item>
         <item quantity="other">%1$,d byte</item>
     </plurals>
 
-    <string name="all_files_access_rationale_message">Η εφαρμογή χρειάζεται πρόσβαση για τη διαχείριση όλων των αρχείων. Παρακαλούμε επιτρέψτε την πρόσβαση στην ρύθμιση συστήματος που ακολουθεί.</string>
+    <string name="all_files_access_rationale_message">Î— ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Ï‡ÏÎµÎ¹Î¬Î¶ÎµÏ„Î±Î¹ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ· Î³Î¹Î± Ï„Î· Î´Î¹Î±Ï‡ÎµÎ¯ÏÎ¹ÏƒÎ· ÏŒÎ»Ï‰Î½ Ï„Ï‰Î½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½. Î Î±ÏÎ±ÎºÎ±Î»Î¿ÏÎ¼Îµ ÎµÏ€Î¹Ï„ÏÎ­ÏˆÏ„Îµ Ï„Î·Î½ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ· ÏƒÏ„Î·Î½ ÏÏÎ¸Î¼Î¹ÏƒÎ· ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚ Ï€Î¿Ï… Î±ÎºÎ¿Î»Î¿Ï…Î¸ÎµÎ¯.</string>
     <!-- The allow button before Android 10 was in all-caps. -->
-    <string name="storage_permission_rationale_message">Η εφαρμογή χρειάζεται άδεια πρόσβασης στα αρχεία. Παρακαλούμε πατήστε “Αποδοχή” στον διάλογο συστήματος που ακολουθεί.</string>
-    <string name="storage_permission_permanently_denied_message">Η εφαρμογή χρειάζεται άδεια πρόσβασης στα αρχεία. Παρακαλούμε παραχωρήστε την άδεια “Αποθηκευτικός Χώρος” στις ρυθμίσεις συστήματος.</string>
+    <string name="storage_permission_rationale_message">Î— ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Ï‡ÏÎµÎ¹Î¬Î¶ÎµÏ„Î±Î¹ Î¬Î´ÎµÎ¹Î± Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚ ÏƒÏ„Î± Î±ÏÏ‡ÎµÎ¯Î±. Î Î±ÏÎ±ÎºÎ±Î»Î¿ÏÎ¼Îµ Ï€Î±Ï„Î®ÏƒÏ„Îµ â€œÎ‘Ï€Î¿Î´Î¿Ï‡Î®â€ ÏƒÏ„Î¿Î½ Î´Î¹Î¬Î»Î¿Î³Î¿ ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚ Ï€Î¿Ï… Î±ÎºÎ¿Î»Î¿Ï…Î¸ÎµÎ¯.</string>
+    <string name="storage_permission_permanently_denied_message">Î— ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Ï‡ÏÎµÎ¹Î¬Î¶ÎµÏ„Î±Î¹ Î¬Î´ÎµÎ¹Î± Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚ ÏƒÏ„Î± Î±ÏÏ‡ÎµÎ¯Î±. Î Î±ÏÎ±ÎºÎ±Î»Î¿ÏÎ¼Îµ Ï€Î±ÏÎ±Ï‡Ï‰ÏÎ®ÏƒÏ„Îµ Ï„Î·Î½ Î¬Î´ÎµÎ¹Î± â€œÎ‘Ï€Î¿Î¸Î·ÎºÎµÏ…Ï„Î¹ÎºÏŒÏ‚ Î§ÏŽÏÎ¿Ï‚â€ ÏƒÏ„Î¹Ï‚ ÏÏ…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚ ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚.</string>
     <!-- The allow button is in sentence case now. -->
-    <string name="notification_permission_rationale_message">Η εφαρμογή χρειάζεται άδεια εμφάνισης ειδοποιήσεων για λειτουργίες αρχείων. Παρακαλούμε πατήστε “Αποδοχή” στον διάλογο συστήματος που ακολουθεί.</string>
-    <string name="notification_permission_permanently_denied_message">Η εφαρμογή χρειάζεται άδεια εμφάνισης ειδοποιήσεων για λειτουργίες αρχείων. Παρακαλούμε παραχωρήστε την άδεια “Ειδοποιήσεις” στις ρυθμίσεις συστήματος.</string>
+    <string name="notification_permission_rationale_message">Î— ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Ï‡ÏÎµÎ¹Î¬Î¶ÎµÏ„Î±Î¹ Î¬Î´ÎµÎ¹Î± ÎµÎ¼Ï†Î¬Î½Î¹ÏƒÎ·Ï‚ ÎµÎ¹Î´Î¿Ï€Î¿Î¹Î®ÏƒÎµÏ‰Î½ Î³Î¹Î± Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯ÎµÏ‚ Î±ÏÏ‡ÎµÎ¯Ï‰Î½. Î Î±ÏÎ±ÎºÎ±Î»Î¿ÏÎ¼Îµ Ï€Î±Ï„Î®ÏƒÏ„Îµ â€œÎ‘Ï€Î¿Î´Î¿Ï‡Î®â€ ÏƒÏ„Î¿Î½ Î´Î¹Î¬Î»Î¿Î³Î¿ ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚ Ï€Î¿Ï… Î±ÎºÎ¿Î»Î¿Ï…Î¸ÎµÎ¯.</string>
+    <string name="notification_permission_permanently_denied_message">Î— ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Ï‡ÏÎµÎ¹Î¬Î¶ÎµÏ„Î±Î¹ Î¬Î´ÎµÎ¹Î± ÎµÎ¼Ï†Î¬Î½Î¹ÏƒÎ·Ï‚ ÎµÎ¹Î´Î¿Ï€Î¿Î¹Î®ÏƒÎµÏ‰Î½ Î³Î¹Î± Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯ÎµÏ‚ Î±ÏÏ‡ÎµÎ¯Ï‰Î½. Î Î±ÏÎ±ÎºÎ±Î»Î¿ÏÎ¼Îµ Ï€Î±ÏÎ±Ï‡Ï‰ÏÎ®ÏƒÏ„Îµ Ï„Î·Î½ Î¬Î´ÎµÎ¹Î± â€œÎ•Î¹Î´Î¿Ï€Î¿Î¹Î®ÏƒÎµÎ¹Ï‚â€ ÏƒÏ„Î¹Ï‚ ÏÏ…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚ ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚.</string>
 
-    <string name="notification_channel_background_activity_start_name">Ενέργειες στο παρασκήνιο</string>
-    <string name="notification_channel_background_activity_start_description">Να προβαίνει σε ενέργειες ενώ η εφαρμογή βρίσκεται στο παρασκήνιο</string>
-    <string name="notification_channel_file_job_name">Λειτουργίες αρχείων</string>
-    <string name="notification_channel_file_job_description">Προβολή και έλεγχος λειτουργιών αρχείων</string>
-    <string name="notification_channel_ftp_server_name">Διακομιστής FTP</string>
-    <string name="notification_channel_ftp_server_description">Προβολή και έλεγχος του διακομιστή FTP</string>
+    <string name="notification_channel_background_activity_start_name">Î•Î½Î­ÏÎ³ÎµÎ¹ÎµÏ‚ ÏƒÏ„Î¿ Ï€Î±ÏÎ±ÏƒÎºÎ®Î½Î¹Î¿</string>
+    <string name="notification_channel_background_activity_start_description">ÎÎ± Ï€ÏÎ¿Î²Î±Î¯Î½ÎµÎ¹ ÏƒÎµ ÎµÎ½Î­ÏÎ³ÎµÎ¹ÎµÏ‚ ÎµÎ½ÏŽ Î· ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Î²ÏÎ¯ÏƒÎºÎµÏ„Î±Î¹ ÏƒÏ„Î¿ Ï€Î±ÏÎ±ÏƒÎºÎ®Î½Î¹Î¿</string>
+    <string name="notification_channel_file_job_name">Î›ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯ÎµÏ‚ Î±ÏÏ‡ÎµÎ¯Ï‰Î½</string>
+    <string name="notification_channel_file_job_description">Î ÏÎ¿Î²Î¿Î»Î® ÎºÎ±Î¹ Î­Î»ÎµÎ³Ï‡Î¿Ï‚ Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¹ÏŽÎ½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½</string>
+    <string name="notification_channel_ftp_server_name">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTP</string>
+    <string name="notification_channel_ftp_server_description">Î ÏÎ¿Î²Î¿Î»Î® ÎºÎ±Î¹ Î­Î»ÎµÎ³Ï‡Î¿Ï‚ Ï„Î¿Ï… Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® FTP</string>
 
-    <string name="file_action_archive_password_title">Απαιτείται κωδικός</string>
-    <string name="file_action_archive_password_message_format">Το “%1$s” προστατεύεται από κωδικό.</string>
-    <string name="file_action_archive_password_error_empty">Ο κωδικός δεν μπορεί να είναι άδειος</string>
+    <string name="file_action_archive_password_title">Î‘Ï€Î±Î¹Ï„ÎµÎ¯Ï„Î±Î¹ ÎºÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="file_action_archive_password_message_format">Î¤Î¿ â€œ%1$sâ€ Ï€ÏÎ¿ÏƒÏ„Î±Ï„ÎµÏÎµÏ„Î±Î¹ Î±Ï€ÏŒ ÎºÏ‰Î´Î¹ÎºÏŒ.</string>
+    <string name="file_action_archive_password_error_empty">ÎŸ ÎºÏ‰Î´Î¹ÎºÏŒÏ‚ Î´ÎµÎ½ Î¼Ï€Î¿ÏÎµÎ¯ Î½Î± ÎµÎ¯Î½Î±Î¹ Î¬Î´ÎµÎ¹Î¿Ï‚</string>
 
     <plurals name="file_job_archive_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία για συμπίεση %1$,d αρχείο (%2$s)</item>
-        <item quantity="other">Προετοιμασία για συμπίεση %1$,d αρχείων (%2$s)</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± ÏƒÏ…Î¼Ï€Î¯ÎµÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ (%2$s)</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± ÏƒÏ…Î¼Ï€Î¯ÎµÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ (%2$s)</item>
     </plurals>
-    <string name="file_job_archive_notification_title_one_format">Συμπίεση “%1$s” σε “%2$s”</string>
+    <string name="file_job_archive_notification_title_one_format">Î£Ï…Î¼Ï€Î¯ÎµÏƒÎ· â€œ%1$sâ€ ÏƒÎµ â€œ%2$sâ€</string>
     <plurals name="file_job_archive_notification_title_multiple_format">
-        <item quantity="one">Συμπίεση %1$,d αρχείο σε “%2$s”</item>
-        <item quantity="other">Συμπίεση %1$,d αρχείων σε “%2$s”</item>
+        <item quantity="one">Î£Ï…Î¼Ï€Î¯ÎµÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ ÏƒÎµ â€œ%2$sâ€</item>
+        <item quantity="other">Î£Ï…Î¼Ï€Î¯ÎµÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÎµ â€œ%2$sâ€</item>
     </plurals>
     <plurals name="file_job_copy_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία αντιγραφής %1$,d αρχείο (%2$s)</item>
-        <item quantity="other">Προετοιμασία αντιγραφής %1$,d αρχείων (%2$s)</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î®Ï‚ %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ (%2$s)</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î®Ï‚ %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ (%2$s)</item>
     </plurals>
-    <string name="file_job_copy_notification_title_one_format">Αντιγραφή “%1$s” σε “%2$s”</string>
+    <string name="file_job_copy_notification_title_one_format">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® â€œ%1$sâ€ ÏƒÎµ â€œ%2$sâ€</string>
     <plurals name="file_job_copy_notification_title_multiple_format">
-        <item quantity="one">Αντιγραφή %1$,d αρχείο σε “%2$s”</item>
-        <item quantity="other">Αντιγραφή %1$,d αρχείων σε “%2$s”</item>
+        <item quantity="one">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ ÏƒÎµ â€œ%2$sâ€</item>
+        <item quantity="other">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÎµ â€œ%2$sâ€</item>
     </plurals>
     <plurals name="file_job_extract_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία για εξαγωγή %1$,d αρχείο (%2$s)</item>
-        <item quantity="other">Προετοιμασία για εξαγωγή %1$,d αρχείων (%2$s)</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± ÎµÎ¾Î±Î³Ï‰Î³Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ (%2$s)</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± ÎµÎ¾Î±Î³Ï‰Î³Î® %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ (%2$s)</item>
     </plurals>
-    <string name="file_job_extract_notification_title_one_format">Εξαγωγή “%1$s” σε “%2$s”</string>
+    <string name="file_job_extract_notification_title_one_format">Î•Î¾Î±Î³Ï‰Î³Î® â€œ%1$sâ€ ÏƒÎµ â€œ%2$sâ€</string>
     <plurals name="file_job_extract_notification_title_multiple_format">
-        <item quantity="one">Εξαγωγή %1$,d αρχείο σε “%2$s”</item>
-        <item quantity="other">Εξαγωγή %1$,d αρχείων σε “%2$s”</item>
+        <item quantity="one">Î•Î¾Î±Î³Ï‰Î³Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ ÏƒÎµ â€œ%2$sâ€</item>
+        <item quantity="other">Î•Î¾Î±Î³Ï‰Î³Î® %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÎµ â€œ%2$sâ€</item>
     </plurals>
     <plurals name="file_job_move_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία για μετακίνηση %1$,d αρχείο (%2$s)</item>
-        <item quantity="other">Προετοιμασία για μετακίνηση %1$,d αρχείων (%2$s)</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ (%2$s)</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ (%2$s)</item>
     </plurals>
-    <string name="file_job_move_notification_title_one_format">Μετακίνηση “%1$s” σε “%2$s”</string>
+    <string name="file_job_move_notification_title_one_format">ÎœÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· â€œ%1$sâ€ ÏƒÎµ â€œ%2$sâ€</string>
     <plurals name="file_job_move_notification_title_multiple_format">
-        <item quantity="one">Μετακίνηση %1$,d αρχείο σε “%2$s”</item>
-        <item quantity="other">Μετακίνηση %1$,d αρχείων σε “%2$s”</item>
+        <item quantity="one">ÎœÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ ÏƒÎµ â€œ%2$sâ€</item>
+        <item quantity="other">ÎœÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÎµ â€œ%2$sâ€</item>
     </plurals>
     <string name="file_job_transfer_size_notification_text_one_format">%1$s / %2$s</string>
     <string name="file_job_transfer_size_notification_text_multiple_format">%1$,d / %2$,d</string>
     <plurals name="file_job_delete_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία για διαγραφή %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία για διαγραφή %1$,d αρχείων</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± Î´Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î³Î¹Î± Î´Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½</item>
     </plurals>
-    <string name="file_job_delete_notification_title_one_format">Διαγραφή “%1$s”</string>
+    <string name="file_job_delete_notification_title_one_format">Î”Î¹Î±Î³ÏÎ±Ï†Î® â€œ%1$sâ€</string>
     <plurals name="file_job_delete_notification_title_multiple_format">
-        <item quantity="one">Διαγραφή %1$,d αρχείο</item>
-        <item quantity="other">Διαγραφή %1$,d αρχείων</item>
+        <item quantity="one">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Ï‰Î½</item>
     </plurals>
     <plurals name="file_job_set_owner_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία αλλαγής κατόχου για %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία αλλαγής κατόχου για %1$,d αρχεία</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_job_set_owner_notification_title_one_format">Αλλαγή κατόχου για “%1$s”</string>
+    <string name="file_job_set_owner_notification_title_one_format">Î‘Î»Î»Î±Î³Î® ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± â€œ%1$sâ€</string>
     <plurals name="file_job_set_owner_notification_title_multiple_format">
-        <item quantity="one">Αλλαγή κατόχου για %1$,d αρχείο</item>
-        <item quantity="other">Αλλαγή κατόχου για %1$,d αρχεία</item>
+        <item quantity="one">Î‘Î»Î»Î±Î³Î® ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î‘Î»Î»Î±Î³Î® ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <plurals name="file_job_set_group_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία αλλαγής ομάδας για %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία αλλαγής ομάδας για %1$,d αρχεία</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_job_set_group_notification_title_one_format">Αλλαγή ομάδας για “%1$s”</string>
+    <string name="file_job_set_group_notification_title_one_format">Î‘Î»Î»Î±Î³Î® Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± â€œ%1$sâ€</string>
     <plurals name="file_job_set_group_notification_title_multiple_format">
-        <item quantity="one">Αλλαγή ομάδας για %1$,d αρχείο</item>
-        <item quantity="other">Αλλαγή ομάδας για %1$,d αρχεία</item>
+        <item quantity="one">Î‘Î»Î»Î±Î³Î® Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î‘Î»Î»Î±Î³Î® Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <plurals name="file_job_set_mode_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία αλλαγής λειτουργίας για %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία αλλαγής λειτουργίας για %1$,d αρχεία</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_job_set_mode_notification_title_one_format">Αλλαγή λειτουργίας για “%1$s”</string>
+    <string name="file_job_set_mode_notification_title_one_format">Î‘Î»Î»Î±Î³Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± â€œ%1$sâ€</string>
     <plurals name="file_job_set_mode_notification_title_multiple_format">
-        <item quantity="one">Αλλαγή λειτουργίας για %1$,d αρχείο</item>
-        <item quantity="other">Αλλαγή λειτουργίας για %1$,d αρχεία</item>
+        <item quantity="one">Î‘Î»Î»Î±Î³Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î‘Î»Î»Î±Î³Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <plurals name="file_job_set_selinux_context_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία αλλαγής SELinux context για %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία αλλαγής SELinux context για %1$,d αρχεία</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± Î±Î»Î»Î±Î³Î®Ï‚ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_job_set_selinux_context_notification_title_one_format">Αλλαγή SELinux context για “%1$s”</string>
+    <string name="file_job_set_selinux_context_notification_title_one_format">Î‘Î»Î»Î±Î³Î® SELinux context Î³Î¹Î± â€œ%1$sâ€</string>
     <plurals name="file_job_set_selinux_context_notification_title_multiple_format">
-        <item quantity="one">Αλλαγή SELinux context για %1$,d αρχείο</item>
-        <item quantity="other">Αλλαγή SELinux context για %1$,d αρχεία</item>
+        <item quantity="one">Î‘Î»Î»Î±Î³Î® SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î‘Î»Î»Î±Î³Î® SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <plurals name="file_job_restore_selinux_context_scan_notification_title_format">
-        <item quantity="one">Προετοιμασία επαναφοράς SELinux context για %1$,d αρχείο</item>
-        <item quantity="other">Προετοιμασία επαναφοράς SELinux context για %1$,d αρχεία</item>
+        <item quantity="one">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± ÎµÏ€Î±Î½Î±Ï†Î¿ÏÎ¬Ï‚ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î ÏÎ¿ÎµÏ„Î¿Î¹Î¼Î±ÏƒÎ¯Î± ÎµÏ€Î±Î½Î±Ï†Î¿ÏÎ¬Ï‚ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_job_restore_selinux_context_notification_title_one_format">Επαναφορά SELinux context για “%1$s”</string>
+    <string name="file_job_restore_selinux_context_notification_title_one_format">Î•Ï€Î±Î½Î±Ï†Î¿ÏÎ¬ SELinux context Î³Î¹Î± â€œ%1$sâ€</string>
     <plurals name="file_job_restore_selinux_context_notification_title_multiple_format">
-        <item quantity="one">Επαναφορά SELinux context για %1$,d αρχείο</item>
-        <item quantity="other">Επαναφορά SELinux context για %1$,d αρχεία</item>
+        <item quantity="one">Î•Ï€Î±Î½Î±Ï†Î¿ÏÎ¬ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î•Ï€Î±Î½Î±Ï†Î¿ÏÎ¬ SELinux context Î³Î¹Î± %1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <string name="file_job_transfer_count_notification_text_multiple_format">%1$,d / %2$,d</string>
-    <string name="file_job_write_notification_title_format">Εγγραφή “%1$s”</string>
-    <string name="file_job_create_error_title">Σφάλμα κατά τη δημιουργία</string>
-    <string name="file_job_create_error_message_format">Υπήρξε σφάλμα δημιουργίας “%1$s”.\n%2$s</string>
-    <string name="file_job_cannot_copy_into_itself_title">Αδύνατη η αντιγραφή ενός φακέλου στον εαυτό του</string>
-    <string name="file_job_cannot_extract_into_itself_title">Αδύνατη η εξαγωγή φακέλου στον εαυτό του</string>
-    <string name="file_job_cannot_move_into_itself_title">Αδύνατη η μετακίνηση φακέλου στον εαυτό του</string>
-    <string name="file_job_cannot_copy_move_into_itself_message">Ο φάκελος προορισμού βρίσκεται μέσα στο φάκελο προέλευσης.</string>
-    <string name="file_job_cannot_copy_over_itself_title">Αδύνατη η αντιγραφή ενός αρχείου στον εαυτό του</string>
-    <string name="file_job_cannot_extract_over_itself_title">Αδύνατη η εξαγωγή ενός αρχείου στον εαυτό του</string>
-    <string name="file_job_cannot_move_over_itself_title">Αδύνατη η μετακίνηση ενός αρχείου στον εαυτό του</string>
-    <string name="file_job_cannot_copy_move_over_itself_message">Το αρχείο προέλευσης θα αντικαθιστόταν από τον προορισμό.</string>
-    <string name="file_job_replace_title_format">Αντικατάσταση αρχείου “%1$s”;</string>
-    <string name="file_job_replace_message_format">Υπάρχει ήδη ένα άλλο αρχείο με το ίδιο όνομα στο “%1$s”.\nΗ αντικατάστασή του θα αντικαταστήσει το περιεχόμενό του.</string>
-    <string name="file_job_replace_target_name">Αρχικό αρχείο</string>
-    <string name="file_job_replace_source_name">Αντικατάσταση με</string>
-    <string name="file_job_merge_title_format">Συγχώνευση φακέλου “%1$s”;</string>
-    <string name="file_job_merge_copy_message_format">Η συγχώνευση θα ζητήσει επιβεβαίωση πριν από την αντικατάσταση τυχόν αρχείων στο φάκελο που έρχονται σε σύγκρουση με τα αρχεία που αντιγράφονται.</string>
-    <string name="file_job_merge_extract_message_format">Η συγχώνευση θα ζητήσει επιβεβαίωση πριν από την αντικατάσταση τυχόν αρχείων στο φάκελο που έρχονται σε σύγκρουση με τα αρχεία που εξάγονται.</string>
-    <string name="file_job_merge_move_message_format">Η συγχώνευση θα ζητήσει επιβεβαίωση πριν αντικαταστήσει τυχόν αρχεία στο φάκελο που έρχονται σε σύγκρουση με τα αρχεία που μετακινούνται.</string>
-    <string name="file_job_merge_target_name">Αρχικός φάκελος</string>
-    <string name="file_job_merge_source_name">Συγχώνευση με</string>
-    <string name="file_job_conflict_show_name">Επιλέξτε ένα νέο όνομα για τον προορισμό</string>
-    <string name="file_job_conflict_name_hint">Νέο όνομα</string>
-    <string name="file_job_archive_error_title_format">Σφάλμα κατά τη συμπίεση “%1$s”</string>
-    <string name="file_job_archive_error_message_format">Υπήρξε σφάλμα συμπίεσης του αρχείου σε “%1$s”.\n%2$s</string>
-    <string name="file_job_copy_error_title_format">Σφάλμα κατά την αντιγραφή “%1$s”</string>
-    <string name="file_job_copy_error_message_format">Υπήρξε σφάλμα κατά την αντιγραφή του αρχείου στο “%1$s”.\n%2$s</string>
-    <string name="file_job_extract_error_title_format">Σφάλμα κατά την εξαγωγή “%1$s”</string>
-    <string name="file_job_extract_error_message_format">Υπήρξε σφάλμα κατά την εξαγωγή του αρχείου στο “%1$s”.\n%2$s</string>
-    <string name="file_job_move_error_title_format">Σφάλμα κατά τη μετακίνηση “%1$s”</string>
-    <string name="file_job_move_error_message_format">Υπήρξε σφάλμα κατά τη μετακίνηση του αρχείου στο “%1$s”.\n%2$s</string>
-    <string name="file_job_delete_error_title">Σφάλμα κατά τη διαγραφή</string>
-    <string name="file_job_delete_error_message_format">Υπήρξε σφάλμα κατά τη διαγραφή “%1$s”.\n%2$s</string>
-    <string name="file_job_rename_error_title_format">Σφάλμα κατά τη μετονομασία “%1$s”</string>
-    <string name="file_job_rename_error_message_format">Υπήρξε σφάλμα κατά τη μετονομασία του αρχείου σε “%1$s”.\n%2$s</string>
-    <string name="file_job_set_owner_error_title_format">Σφάλμα κατά την αλλαγή κατόχου για “%1$s”</string>
-    <string name="file_job_set_owner_error_message_format">Υπήρξε ένα σφάλμα αλλαγής του κατόχου σε “%1$s”.\n%2$s</string>
-    <string name="file_job_set_group_error_title_format">Σφάλμα κατά την αλλαγή ομάδας για “%1$s”</string>
-    <string name="file_job_set_group_error_message_format">Υπήρξε σφάλμα στην αλλαγή της ομάδας σε “%1$s”.\n%2$s</string>
-    <string name="file_job_set_mode_error_title_format">Σφάλμα κατά την αλλαγή λειτουργίας για “%1$s”</string>
-    <string name="file_job_set_mode_error_message_format">Υπήρξε σφάλμα κατά την αλλαγή του τρόπου λειτουργίας σε “%1$s”.\n%2$s</string>
-    <string name="file_job_set_selinux_context_error_title_format">Σφάλμα κατά την αλλαγή SELinux context για “%1$s”</string>
-    <string name="file_job_set_selinux_context_error_message_format">Υπήρξε σφάλμα κατά την αλλαγή του SELinux context σε “%1$s”.\n%2$s</string>
-    <string name="file_job_restore_selinux_context_error_title">Σφάλμα κατά την επαναφορά SELinux context</string>
-    <string name="file_job_restore_selinux_context_error_message_format">Υπήρξε σφάλμα κατά την επαναφορά του SELinux context για “%1$s”.\n%2$s</string>
-    <string name="file_job_write_error_title">Σφάλμα κατά την εγγραφή</string>
-    <string name="file_job_write_error_message_format">Υπήρξε σφάλμα κατά την εγγραφή “%1$s”.\n%2$s</string>
-    <string name="file_job_get_information_error_message_format">Υπήρξε σφάλμα στη λήψη πληροφοριών για “%1$s”.</string>
-    <string name="file_job_remount_format">Επαναπροσάρτηση “%1$s” ως read-write</string>
-    <string name="file_job_remount_loading_format">Γίνεται επαναπροσάρτηση “%1$s” ως read-write…</string>
-    <string name="file_job_remount_success_format">“%1$s” έχει επαναπροσαρτηθεί ως read-write</string>
-    <string name="file_job_action_all">Εφαρμογή αυτής της ενέργειας σε όλα τα αρχεία</string>
+    <string name="file_job_write_notification_title_format">Î•Î³Î³ÏÎ±Ï†Î® â€œ%1$sâ€</string>
+    <string name="file_job_create_error_title">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î´Î·Î¼Î¹Î¿Ï…ÏÎ³Î¯Î±</string>
+    <string name="file_job_create_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± Î´Î·Î¼Î¹Î¿Ï…ÏÎ³Î¯Î±Ï‚ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_cannot_copy_into_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î® ÎµÎ½ÏŒÏ‚ Ï†Î±ÎºÎ­Î»Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_extract_into_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· ÎµÎ¾Î±Î³Ï‰Î³Î® Ï†Î±ÎºÎ­Î»Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_move_into_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· Ï†Î±ÎºÎ­Î»Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_copy_move_into_itself_message">ÎŸ Ï†Î¬ÎºÎµÎ»Î¿Ï‚ Ï€ÏÎ¿Î¿ÏÎ¹ÏƒÎ¼Î¿Ï Î²ÏÎ¯ÏƒÎºÎµÏ„Î±Î¹ Î¼Î­ÏƒÎ± ÏƒÏ„Î¿ Ï†Î¬ÎºÎµÎ»Î¿ Ï€ÏÎ¿Î­Î»ÎµÏ…ÏƒÎ·Ï‚.</string>
+    <string name="file_job_cannot_copy_over_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î® ÎµÎ½ÏŒÏ‚ Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_extract_over_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· ÎµÎ¾Î±Î³Ï‰Î³Î® ÎµÎ½ÏŒÏ‚ Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_move_over_itself_title">Î‘Î´ÏÎ½Î±Ï„Î· Î· Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· ÎµÎ½ÏŒÏ‚ Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿Î½ ÎµÎ±Ï…Ï„ÏŒ Ï„Î¿Ï…</string>
+    <string name="file_job_cannot_copy_move_over_itself_message">Î¤Î¿ Î±ÏÏ‡ÎµÎ¯Î¿ Ï€ÏÎ¿Î­Î»ÎµÏ…ÏƒÎ·Ï‚ Î¸Î± Î±Î½Ï„Î¹ÎºÎ±Î¸Î¹ÏƒÏ„ÏŒÏ„Î±Î½ Î±Ï€ÏŒ Ï„Î¿Î½ Ï€ÏÎ¿Î¿ÏÎ¹ÏƒÎ¼ÏŒ.</string>
+    <string name="file_job_replace_title_format">Î‘Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ· Î±ÏÏ‡ÎµÎ¯Î¿Ï… â€œ%1$sâ€;</string>
+    <string name="file_job_replace_message_format">Î¥Ï€Î¬ÏÏ‡ÎµÎ¹ Î®Î´Î· Î­Î½Î± Î¬Î»Î»Î¿ Î±ÏÏ‡ÎµÎ¯Î¿ Î¼Îµ Ï„Î¿ Î¯Î´Î¹Î¿ ÏŒÎ½Î¿Î¼Î± ÏƒÏ„Î¿ â€œ%1$sâ€.\nÎ— Î±Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ® Ï„Î¿Ï… Î¸Î± Î±Î½Ï„Î¹ÎºÎ±Ï„Î±ÏƒÏ„Î®ÏƒÎµÎ¹ Ï„Î¿ Ï€ÎµÏÎ¹ÎµÏ‡ÏŒÎ¼ÎµÎ½ÏŒ Ï„Î¿Ï….</string>
+    <string name="file_job_replace_target_name">Î‘ÏÏ‡Î¹ÎºÏŒ Î±ÏÏ‡ÎµÎ¯Î¿</string>
+    <string name="file_job_replace_source_name">Î‘Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ· Î¼Îµ</string>
+    <string name="file_job_merge_title_format">Î£Ï…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ· Ï†Î±ÎºÎ­Î»Î¿Ï… â€œ%1$sâ€;</string>
+    <string name="file_job_merge_copy_message_format">Î— ÏƒÏ…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ· Î¸Î± Î¶Î·Ï„Î®ÏƒÎµÎ¹ ÎµÏ€Î¹Î²ÎµÎ²Î±Î¯Ï‰ÏƒÎ· Ï€ÏÎ¹Î½ Î±Ï€ÏŒ Ï„Î·Î½ Î±Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ· Ï„Ï…Ï‡ÏŒÎ½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÏ„Î¿ Ï†Î¬ÎºÎµÎ»Î¿ Ï€Î¿Ï… Î­ÏÏ‡Î¿Î½Ï„Î±Î¹ ÏƒÎµ ÏƒÏÎ³ÎºÏÎ¿Ï…ÏƒÎ· Î¼Îµ Ï„Î± Î±ÏÏ‡ÎµÎ¯Î± Ï€Î¿Ï… Î±Î½Ï„Î¹Î³ÏÎ¬Ï†Î¿Î½Ï„Î±Î¹.</string>
+    <string name="file_job_merge_extract_message_format">Î— ÏƒÏ…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ· Î¸Î± Î¶Î·Ï„Î®ÏƒÎµÎ¹ ÎµÏ€Î¹Î²ÎµÎ²Î±Î¯Ï‰ÏƒÎ· Ï€ÏÎ¹Î½ Î±Ï€ÏŒ Ï„Î·Î½ Î±Î½Ï„Î¹ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ· Ï„Ï…Ï‡ÏŒÎ½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½ ÏƒÏ„Î¿ Ï†Î¬ÎºÎµÎ»Î¿ Ï€Î¿Ï… Î­ÏÏ‡Î¿Î½Ï„Î±Î¹ ÏƒÎµ ÏƒÏÎ³ÎºÏÎ¿Ï…ÏƒÎ· Î¼Îµ Ï„Î± Î±ÏÏ‡ÎµÎ¯Î± Ï€Î¿Ï… ÎµÎ¾Î¬Î³Î¿Î½Ï„Î±Î¹.</string>
+    <string name="file_job_merge_move_message_format">Î— ÏƒÏ…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ· Î¸Î± Î¶Î·Ï„Î®ÏƒÎµÎ¹ ÎµÏ€Î¹Î²ÎµÎ²Î±Î¯Ï‰ÏƒÎ· Ï€ÏÎ¹Î½ Î±Î½Ï„Î¹ÎºÎ±Ï„Î±ÏƒÏ„Î®ÏƒÎµÎ¹ Ï„Ï…Ï‡ÏŒÎ½ Î±ÏÏ‡ÎµÎ¯Î± ÏƒÏ„Î¿ Ï†Î¬ÎºÎµÎ»Î¿ Ï€Î¿Ï… Î­ÏÏ‡Î¿Î½Ï„Î±Î¹ ÏƒÎµ ÏƒÏÎ³ÎºÏÎ¿Ï…ÏƒÎ· Î¼Îµ Ï„Î± Î±ÏÏ‡ÎµÎ¯Î± Ï€Î¿Ï… Î¼ÎµÏ„Î±ÎºÎ¹Î½Î¿ÏÎ½Ï„Î±Î¹.</string>
+    <string name="file_job_merge_target_name">Î‘ÏÏ‡Î¹ÎºÏŒÏ‚ Ï†Î¬ÎºÎµÎ»Î¿Ï‚</string>
+    <string name="file_job_merge_source_name">Î£Ï…Î³Ï‡ÏŽÎ½ÎµÏ…ÏƒÎ· Î¼Îµ</string>
+    <string name="file_job_conflict_show_name">Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Î­Î½Î± Î½Î­Î¿ ÏŒÎ½Î¿Î¼Î± Î³Î¹Î± Ï„Î¿Î½ Ï€ÏÎ¿Î¿ÏÎ¹ÏƒÎ¼ÏŒ</string>
+    <string name="file_job_conflict_name_hint">ÎÎ­Î¿ ÏŒÎ½Î¿Î¼Î±</string>
+    <string name="file_job_archive_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· ÏƒÏ…Î¼Ï€Î¯ÎµÏƒÎ· â€œ%1$sâ€</string>
+    <string name="file_job_archive_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÏƒÏ…Î¼Ï€Î¯ÎµÏƒÎ·Ï‚ Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_copy_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î® â€œ%1$sâ€</string>
+    <string name="file_job_copy_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î½Ï„Î¹Î³ÏÎ±Ï†Î® Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_extract_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÎ¾Î±Î³Ï‰Î³Î® â€œ%1$sâ€</string>
+    <string name="file_job_extract_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÎ¾Î±Î³Ï‰Î³Î® Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_move_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· â€œ%1$sâ€</string>
+    <string name="file_job_move_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î¼ÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÏ„Î¿ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_delete_error_title">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î´Î¹Î±Î³ÏÎ±Ï†Î®</string>
+    <string name="file_job_delete_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î´Î¹Î±Î³ÏÎ±Ï†Î® â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_rename_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î¼ÎµÏ„Î¿Î½Î¿Î¼Î±ÏƒÎ¯Î± â€œ%1$sâ€</string>
+    <string name="file_job_rename_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î· Î¼ÎµÏ„Î¿Î½Î¿Î¼Î±ÏƒÎ¯Î± Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï… ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_set_owner_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… Î³Î¹Î± â€œ%1$sâ€</string>
+    <string name="file_job_set_owner_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ Î­Î½Î± ÏƒÏ†Î¬Î»Î¼Î± Î±Î»Î»Î±Î³Î®Ï‚ Ï„Î¿Ï… ÎºÎ±Ï„ÏŒÏ‡Î¿Ï… ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_set_group_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® Î¿Î¼Î¬Î´Î±Ï‚ Î³Î¹Î± â€œ%1$sâ€</string>
+    <string name="file_job_set_group_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÏƒÏ„Î·Î½ Î±Î»Î»Î±Î³Î® Ï„Î·Ï‚ Î¿Î¼Î¬Î´Î±Ï‚ ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_set_mode_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Î³Î¹Î± â€œ%1$sâ€</string>
+    <string name="file_job_set_mode_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® Ï„Î¿Ï… Ï„ÏÏŒÏ€Î¿Ï… Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_set_selinux_context_error_title_format">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® SELinux context Î³Î¹Î± â€œ%1$sâ€</string>
+    <string name="file_job_set_selinux_context_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Î»Î»Î±Î³Î® Ï„Î¿Ï… SELinux context ÏƒÎµ â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_restore_selinux_context_error_title">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÏ€Î±Î½Î±Ï†Î¿ÏÎ¬ SELinux context</string>
+    <string name="file_job_restore_selinux_context_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÏ€Î±Î½Î±Ï†Î¿ÏÎ¬ Ï„Î¿Ï… SELinux context Î³Î¹Î± â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_write_error_title">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÎ³Î³ÏÎ±Ï†Î®</string>
+    <string name="file_job_write_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ ÎµÎ³Î³ÏÎ±Ï†Î® â€œ%1$sâ€.\n%2$s</string>
+    <string name="file_job_get_information_error_message_format">Î¥Ï€Î®ÏÎ¾Îµ ÏƒÏ†Î¬Î»Î¼Î± ÏƒÏ„Î· Î»Î®ÏˆÎ· Ï€Î»Î·ÏÎ¿Ï†Î¿ÏÎ¹ÏŽÎ½ Î³Î¹Î± â€œ%1$sâ€.</string>
+    <string name="file_job_remount_format">Î•Ï€Î±Î½Î±Ï€ÏÎ¿ÏƒÎ¬ÏÏ„Î·ÏƒÎ· â€œ%1$sâ€ Ï‰Ï‚ read-write</string>
+    <string name="file_job_remount_loading_format">Î“Î¯Î½ÎµÏ„Î±Î¹ ÎµÏ€Î±Î½Î±Ï€ÏÎ¿ÏƒÎ¬ÏÏ„Î·ÏƒÎ· â€œ%1$sâ€ Ï‰Ï‚ read-writeâ€¦</string>
+    <string name="file_job_remount_success_format">â€œ%1$sâ€ Î­Ï‡ÎµÎ¹ ÎµÏ€Î±Î½Î±Ï€ÏÎ¿ÏƒÎ±ÏÏ„Î·Î¸ÎµÎ¯ Ï‰Ï‚ read-write</string>
+    <string name="file_job_action_all">Î•Ï†Î±ÏÎ¼Î¿Î³Î® Î±Ï…Ï„Î®Ï‚ Ï„Î·Ï‚ ÎµÎ½Î­ÏÎ³ÎµÎ¹Î±Ï‚ ÏƒÎµ ÏŒÎ»Î± Ï„Î± Î±ÏÏ‡ÎµÎ¯Î±</string>
 
-    <string name="file_open_apk_message">Αυτό το αρχείο είναι ένα πακέτο Android. Θέλετε να το εγκαταστήσετε ή να προβάλετε τα περιεχόμενά του;</string>
-    <string name="file_open_as_title">Άνοιγμα ως…</string>
-    <string name="file_open_as_title_format">Άνοιγμα “%1$s” ως</string>
-    <string name="file_open_as_type_text">Κείμενο</string>
-    <string name="file_open_as_type_image">Εικόνα</string>
-    <string name="file_open_as_type_audio">Ήχος</string>
-    <string name="file_open_as_type_video">Βίντεο</string>
-    <string name="file_open_as_type_directory">Φάκελος</string>
-    <string name="file_open_as_type_any">Άλλο</string>
-    <string name="file_install_apk_from_background_title_format">“%1$s” είναι έτοιμο για εγκατάσταση</string>
-    <string name="file_install_apk_from_background_text">Πατήστε για εγκατάσταση</string>
-    <string name="file_open_from_background_title_format">“%1$s” είναι έτοιμο για άνοιγμα</string>
-    <string name="file_open_from_background_text">Πατήστε για άνοιγμα</string>
-    <string name="file_name_error_empty">Το όνομα αρχείου δεν μπορεί να είναι κενό</string>
-    <string name="file_name_error_invalid">Άκυρο όνομα αρχείου</string>
-    <string name="file_name_error_already_exists">Υπάρχει ήδη ένα αρχείο με αυτό το όνομα</string>
-    <string name="file_replace_message_format">Να αντικατασταθεί “%1$s”;</string>
-    <string name="file_delete_message_file_format">Διαγραφή “%1$s”?</string>
-    <string name="file_delete_message_directory_format">Διαγραφή φακέλου “%1$s” και των περιεχομένων του;</string>
+    <string name="file_open_apk_message">Î‘Ï…Ï„ÏŒ Ï„Î¿ Î±ÏÏ‡ÎµÎ¯Î¿ ÎµÎ¯Î½Î±Î¹ Î­Î½Î± Ï€Î±ÎºÎ­Ï„Î¿ Android. Î˜Î­Î»ÎµÏ„Îµ Î½Î± Ï„Î¿ ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î®ÏƒÎµÏ„Îµ Î® Î½Î± Ï€ÏÎ¿Î²Î¬Î»ÎµÏ„Îµ Ï„Î± Ï€ÎµÏÎ¹ÎµÏ‡ÏŒÎ¼ÎµÎ½Î¬ Ï„Î¿Ï…;</string>
+    <string name="file_open_as_title">Î†Î½Î¿Î¹Î³Î¼Î± Ï‰Ï‚â€¦</string>
+    <string name="file_open_as_title_format">Î†Î½Î¿Î¹Î³Î¼Î± â€œ%1$sâ€ Ï‰Ï‚</string>
+    <string name="file_open_as_type_text">ÎšÎµÎ¯Î¼ÎµÎ½Î¿</string>
+    <string name="file_open_as_type_image">Î•Î¹ÎºÏŒÎ½Î±</string>
+    <string name="file_open_as_type_audio">Î‰Ï‡Î¿Ï‚</string>
+    <string name="file_open_as_type_video">Î’Î¯Î½Ï„ÎµÎ¿</string>
+    <string name="file_open_as_type_directory">Î¦Î¬ÎºÎµÎ»Î¿Ï‚</string>
+    <string name="file_open_as_type_any">Î†Î»Î»Î¿</string>
+    <string name="file_install_apk_from_background_title_format">â€œ%1$sâ€ ÎµÎ¯Î½Î±Î¹ Î­Ï„Î¿Î¹Î¼Î¿ Î³Î¹Î± ÎµÎ³ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</string>
+    <string name="file_install_apk_from_background_text">Î Î±Ï„Î®ÏƒÏ„Îµ Î³Î¹Î± ÎµÎ³ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</string>
+    <string name="file_open_from_background_title_format">â€œ%1$sâ€ ÎµÎ¯Î½Î±Î¹ Î­Ï„Î¿Î¹Î¼Î¿ Î³Î¹Î± Î¬Î½Î¿Î¹Î³Î¼Î±</string>
+    <string name="file_open_from_background_text">Î Î±Ï„Î®ÏƒÏ„Îµ Î³Î¹Î± Î¬Î½Î¿Î¹Î³Î¼Î±</string>
+    <string name="file_name_error_empty">Î¤Î¿ ÏŒÎ½Î¿Î¼Î± Î±ÏÏ‡ÎµÎ¯Î¿Ï… Î´ÎµÎ½ Î¼Ï€Î¿ÏÎµÎ¯ Î½Î± ÎµÎ¯Î½Î±Î¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="file_name_error_invalid">Î†ÎºÏ…ÏÎ¿ ÏŒÎ½Î¿Î¼Î± Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
+    <string name="file_name_error_already_exists">Î¥Ï€Î¬ÏÏ‡ÎµÎ¹ Î®Î´Î· Î­Î½Î± Î±ÏÏ‡ÎµÎ¯Î¿ Î¼Îµ Î±Ï…Ï„ÏŒ Ï„Î¿ ÏŒÎ½Î¿Î¼Î±</string>
+    <string name="file_replace_message_format">ÎÎ± Î±Î½Ï„Î¹ÎºÎ±Ï„Î±ÏƒÏ„Î±Î¸ÎµÎ¯ â€œ%1$sâ€;</string>
+    <string name="file_delete_message_file_format">Î”Î¹Î±Î³ÏÎ±Ï†Î® â€œ%1$sâ€?</string>
+    <string name="file_delete_message_directory_format">Î”Î¹Î±Î³ÏÎ±Ï†Î® Ï†Î±ÎºÎ­Î»Î¿Ï… â€œ%1$sâ€ ÎºÎ±Î¹ Ï„Ï‰Î½ Ï€ÎµÏÎ¹ÎµÏ‡Î¿Î¼Î­Î½Ï‰Î½ Ï„Î¿Ï…;</string>
     <plurals name="file_delete_message_multiple_files_format">
-        <item quantity="one">Διαγραφή %1$,d αρχείο?</item>
-        <item quantity="other">Διαγραφή %1$,d αρχεία?</item>
+        <item quantity="one">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î¿?</item>
+        <item quantity="other">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Î±ÏÏ‡ÎµÎ¯Î±?</item>
     </plurals>
     <plurals name="file_delete_message_multiple_directories_format">
-        <item quantity="one">Διαγραφή %1$,d φακέλου και του περιεχομένου του;</item>
-        <item quantity="other">Διαγραφή %1$,d φακέλων και των περιεχομένων τους;</item>
+        <item quantity="one">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Ï†Î±ÎºÎ­Î»Î¿Ï… ÎºÎ±Î¹ Ï„Î¿Ï… Ï€ÎµÏÎ¹ÎµÏ‡Î¿Î¼Î­Î½Î¿Ï… Ï„Î¿Ï…;</item>
+        <item quantity="other">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d Ï†Î±ÎºÎ­Î»Ï‰Î½ ÎºÎ±Î¹ Ï„Ï‰Î½ Ï€ÎµÏÎ¹ÎµÏ‡Î¿Î¼Î­Î½Ï‰Î½ Ï„Î¿Ï…Ï‚;</item>
     </plurals>
     <plurals name="file_delete_message_multiple_mixed_format">
-        <item quantity="one">Διαγραφή %1$,d στοιχείου;</item>
-        <item quantity="other">Διαγραφή %1$,d στοιχείων;</item>
+        <item quantity="one">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Î¿Ï…;</item>
+        <item quantity="other">Î”Î¹Î±Î³ÏÎ±Ï†Î® %1$,d ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Ï‰Î½;</item>
     </plurals>
-    <string name="file_create_archive_title">Δημιουργία αρχειοθήκης</string>
+    <string name="file_create_archive_title">Î”Î·Î¼Î¹Î¿Ï…ÏÎ³Î¯Î± Î±ÏÏ‡ÎµÎ¹Î¿Î¸Î®ÎºÎ·Ï‚</string>
     <string name="file_create_archive_type_zip">.zip</string>
     <string name="file_create_archive_type_tar_xz">.tar.xz</string>
     <string name="file_create_archive_type_7z">.7z</string>
-    <string name="file_create_archive_password">Κωδικός (προαιρετικά)</string>
-    <string name="file_add_bookmark_success">Προστέθηκε σελιδοδείκτης</string>
-    <string name="file_create_file_title">Νέο αρχείο</string>
-    <string name="file_create_directory_title">Νέος φάκελος</string>
+    <string name="file_create_archive_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚ (Ï€ÏÎ¿Î±Î¹ÏÎµÏ„Î¹ÎºÎ¬)</string>
+    <string name="file_add_bookmark_success">Î ÏÎ¿ÏƒÏ„Î­Î¸Î·ÎºÎµ ÏƒÎµÎ»Î¹Î´Î¿Î´ÎµÎ¯ÎºÏ„Î·Ï‚</string>
+    <string name="file_create_file_title">ÎÎ­Î¿ Î±ÏÏ‡ÎµÎ¯Î¿</string>
+    <string name="file_create_directory_title">ÎÎ­Î¿Ï‚ Ï†Î¬ÎºÎµÎ»Î¿Ï‚</string>
 
-    <string name="file_list_title">Αρχεία</string>
+    <string name="file_list_title">Î‘ÏÏ‡ÎµÎ¯Î±</string>
     <plurals name="file_list_title_open_file">
-        <item quantity="one">Επιλέξτε ένα αρχείο</item>
-        <item quantity="other">Επιλέξτε αρχεία</item>
+        <item quantity="one">Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Î­Î½Î± Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
-    <string name="file_list_title_create_file">Αποθήκευση αρχείου</string>
+    <string name="file_list_title_create_file">Î‘Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ· Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
     <plurals name="file_list_title_open_directory">
-        <item quantity="one">Επιλέξτε έναν φάκελο</item>
-        <item quantity="other">Επιλέξτε φακέλους</item>
+        <item quantity="one">Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Î­Î½Î±Î½ Ï†Î¬ÎºÎµÎ»Î¿</item>
+        <item quantity="other">Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Ï†Î±ÎºÎ­Î»Î¿Ï…Ï‚</item>
     </plurals>
     <plurals name="file_list_subtitle_directory_count_format">
-        <item quantity="one">%1$,d φάκελος</item>
-        <item quantity="other">%1$,d φάκελοι</item>
+        <item quantity="one">%1$,d Ï†Î¬ÎºÎµÎ»Î¿Ï‚</item>
+        <item quantity="other">%1$,d Ï†Î¬ÎºÎµÎ»Î¿Î¹</item>
     </plurals>
     <plurals name="file_list_subtitle_file_count_format">
-        <item quantity="one">%1$,d αρχείο</item>
-        <item quantity="other">%1$,d αρχεία</item>
+        <item quantity="one">%1$,d Î±ÏÏ‡ÎµÎ¯Î¿</item>
+        <item quantity="other">%1$,d Î±ÏÏ‡ÎµÎ¯Î±</item>
     </plurals>
     <string name="file_list_subtitle_separator">,\u0020</string>
-    <string name="file_list_path_error_empty">Η διαδρομή δεν μπορεί να είναι κενή</string>
-    <string name="file_list_path_error_invalid">Άκυρη διαδρομή</string>
-    <string name="file_list_action_view_sort">Προβολή και ταξινόμηση</string>
-    <string name="file_list_action_view_list">Λίστα</string>
-    <string name="file_list_action_view_grid">Πλέγμα</string>
-    <string name="file_list_action_sort_by_name">Όνομα</string>
-    <string name="file_list_action_sort_by_type">Τύπος</string>
-    <string name="file_list_action_sort_by_size">Μέγεθος</string>
-    <string name="file_list_action_sort_by_last_modified">Τελευταία τροποποίηση</string>
-    <string name="file_list_action_sort_order_ascending">Αύξουσα</string>
-    <string name="file_list_action_sort_directories_first">Πρώτα οι φάκελοι</string>
-    <string name="file_list_action_view_sort_path_specific">Μόνο για αυτό τον φάκελο</string>
-    <string name="file_list_action_new_task">Νέο παράθυρο</string>
-    <string name="file_list_action_navigate_up">Μετάβαση επάνω</string>
-    <string name="file_list_action_navigate_to">Μετάβαση σε</string>
-    <string name="file_list_action_show_hidden_files">Εμφάνιση κρυφών αρχείων</string>
-    <string name="file_list_action_copy_path">Αντιγραφή διαδρομής</string>
-    <string name="file_list_action_open_in_terminal">Άνοιγμα στο τερματικό</string>
-    <string name="file_list_action_add_bookmark">Προσθήκη σελιδοδείκτη</string>
-    <string name="file_list_action_create_shortcut">Δημιουργία συντόμευσης</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Άνοιγμα σε νέο παράθυρο</string>
+    <string name="file_list_path_error_empty">Î— Î´Î¹Î±Î´ÏÎ¿Î¼Î® Î´ÎµÎ½ Î¼Ï€Î¿ÏÎµÎ¯ Î½Î± ÎµÎ¯Î½Î±Î¹ ÎºÎµÎ½Î®</string>
+    <string name="file_list_path_error_invalid">Î†ÎºÏ…ÏÎ· Î´Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="file_list_action_view_sort">Î ÏÎ¿Î²Î¿Î»Î® ÎºÎ±Î¹ Ï„Î±Î¾Î¹Î½ÏŒÎ¼Î·ÏƒÎ·</string>
+    <string name="file_list_action_view_list">Î›Î¯ÏƒÏ„Î±</string>
+    <string name="file_list_action_view_grid">Î Î»Î­Î³Î¼Î±</string>
+    <string name="file_list_action_sort_by_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="file_list_action_sort_by_type">Î¤ÏÏ€Î¿Ï‚</string>
+    <string name="file_list_action_sort_by_size">ÎœÎ­Î³ÎµÎ¸Î¿Ï‚</string>
+    <string name="file_list_action_sort_by_last_modified">Î¤ÎµÎ»ÎµÏ…Ï„Î±Î¯Î± Ï„ÏÎ¿Ï€Î¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
+    <string name="file_list_action_sort_order_ascending">Î‘ÏÎ¾Î¿Ï…ÏƒÎ±</string>
+    <string name="file_list_action_sort_directories_first">Î ÏÏŽÏ„Î± Î¿Î¹ Ï†Î¬ÎºÎµÎ»Î¿Î¹</string>
+    <string name="file_list_action_view_sort_path_specific">ÎœÏŒÎ½Î¿ Î³Î¹Î± Î±Ï…Ï„ÏŒ Ï„Î¿Î½ Ï†Î¬ÎºÎµÎ»Î¿</string>
+    <string name="file_list_action_new_task">ÎÎ­Î¿ Ï€Î±ÏÎ¬Î¸Ï…ÏÎ¿</string>
+    <string name="file_list_action_navigate_up">ÎœÎµÏ„Î¬Î²Î±ÏƒÎ· ÎµÏ€Î¬Î½Ï‰</string>
+    <string name="file_list_action_navigate_to">ÎœÎµÏ„Î¬Î²Î±ÏƒÎ· ÏƒÎµ</string>
+    <string name="file_list_action_show_hidden_files">Î•Î¼Ï†Î¬Î½Î¹ÏƒÎ· ÎºÏÏ…Ï†ÏŽÎ½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½</string>
+    <string name="file_list_action_copy_path">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® Î´Î¹Î±Î´ÏÎ¿Î¼Î®Ï‚</string>
+    <string name="file_list_action_open_in_terminal">Î†Î½Î¿Î¹Î³Î¼Î± ÏƒÏ„Î¿ Ï„ÎµÏÎ¼Î±Ï„Î¹ÎºÏŒ</string>
+    <string name="file_list_action_add_bookmark">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· ÏƒÎµÎ»Î¹Î´Î¿Î´ÎµÎ¯ÎºÏ„Î·</string>
+    <string name="file_list_action_create_shortcut">Î”Î·Î¼Î¹Î¿Ï…ÏÎ³Î¯Î± ÏƒÏ…Î½Ï„ÏŒÎ¼ÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="file_list_breadcrumb_action_open_in_new_task">Î†Î½Î¿Î¹Î³Î¼Î± ÏƒÎµ Î½Î­Î¿ Ï€Î±ÏÎ¬Î¸Ï…ÏÎ¿</string>
     <string name="file_list_select_title_format">%1$,d</string>
-    <string name="file_list_create_file_name_hint">Όνομα αρχείου</string>
-    <string name="file_list_open_current_directory_format">Επιλογή “%1$s”</string>
-    <string name="file_list_paste_move_title_format">Μετακίνηση %1$,d</string>
-    <string name="file_list_paste_copy_title_format">Αντιγραφή %1$,d</string>
-    <string name="file_list_paste_extract_title_format">Εξαγωγή %1$,d</string>
-    <string name="file_list_paste_action_extract_here">Εξαγωγή εδώ</string>
-    <string name="file_list_empty">Χωρίς αρχεία</string>
-    <string name="file_list_action_create_file">Αρχείο</string>
-    <string name="file_list_action_create_directory">Φάκελος</string>
+    <string name="file_list_create_file_name_hint">ÎŒÎ½Î¿Î¼Î± Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
+    <string name="file_list_open_current_directory_format">Î•Ï€Î¹Î»Î¿Î³Î® â€œ%1$sâ€</string>
+    <string name="file_list_paste_move_title_format">ÎœÎµÏ„Î±ÎºÎ¯Î½Î·ÏƒÎ· %1$,d</string>
+    <string name="file_list_paste_copy_title_format">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® %1$,d</string>
+    <string name="file_list_paste_extract_title_format">Î•Î¾Î±Î³Ï‰Î³Î® %1$,d</string>
+    <string name="file_list_paste_action_extract_here">Î•Î¾Î±Î³Ï‰Î³Î® ÎµÎ´ÏŽ</string>
+    <string name="file_list_empty">Î§Ï‰ÏÎ¯Ï‚ Î±ÏÏ‡ÎµÎ¯Î±</string>
+    <string name="file_list_action_create_file">Î‘ÏÏ‡ÎµÎ¯Î¿</string>
+    <string name="file_list_action_create_directory">Î¦Î¬ÎºÎµÎ»Î¿Ï‚</string>
 
     <string name="file_item_description_separator">\u0020\u0020\u0020\u0020</string>
-    <string name="file_item_action_open_with">Άνοιγμα με</string>
-    <string name="file_item_action_extract">Εξαγωγή</string>
-    <string name="file_item_action_archive">Συμπίεση</string>
-    <string name="file_item_action_properties">Ιδιότητες</string>
+    <string name="file_item_action_open_with">Î†Î½Î¿Î¹Î³Î¼Î± Î¼Îµ</string>
+    <string name="file_item_action_extract">Î•Î¾Î±Î³Ï‰Î³Î®</string>
+    <string name="file_item_action_archive">Î£Ï…Î¼Ï€Î¯ÎµÏƒÎ·</string>
+    <string name="file_item_action_properties">Î™Î´Î¹ÏŒÏ„Î·Ï„ÎµÏ‚</string>
 
-    <string name="file_properties_title_format">Ιδιότητες “%1$s”</string>
-    <string name="file_properties_basic">Βασικές</string>
-    <string name="file_properties_basic_name">Όνομα</string>
-    <string name="file_properties_basic_type">Τύπος</string>
+    <string name="file_properties_title_format">Î™Î´Î¹ÏŒÏ„Î·Ï„ÎµÏ‚ â€œ%1$sâ€</string>
+    <string name="file_properties_basic">Î’Î±ÏƒÎ¹ÎºÎ­Ï‚</string>
+    <string name="file_properties_basic_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="file_properties_basic_type">Î¤ÏÏ€Î¿Ï‚</string>
     <string name="file_properties_basic_type_format">%1$s (%2$s)</string>
-    <string name="file_properties_basic_type_symbolic_link_format">Σύνδεση με %1$s (%2$s)</string>
-    <string name="file_properties_basic_symbolic_link_target">Προορισμός Σύνδεσης</string>
-    <string name="file_properties_basic_size">Μέγεθος</string>
+    <string name="file_properties_basic_type_symbolic_link_format">Î£ÏÎ½Î´ÎµÏƒÎ· Î¼Îµ %1$s (%2$s)</string>
+    <string name="file_properties_basic_symbolic_link_target">Î ÏÎ¿Î¿ÏÎ¹ÏƒÎ¼ÏŒÏ‚ Î£ÏÎ½Î´ÎµÏƒÎ·Ï‚</string>
+    <string name="file_properties_basic_size">ÎœÎ­Î³ÎµÎ¸Î¿Ï‚</string>
     <string name="file_properties_basic_size_with_human_readable_format">%1$s (%2$s)</string>
-    <string name="file_properties_basic_contents">Περιεχόμενα</string>
+    <string name="file_properties_basic_contents">Î ÎµÏÎ¹ÎµÏ‡ÏŒÎ¼ÎµÎ½Î±</string>
     <plurals name="file_properties_basic_contents_format">
-        <item quantity="one">%1$,d στοιχείο, με μέγεθος %2$s</item>
-        <item quantity="other">%1$,d στοιχεία, συνολικά %2$s</item>
+        <item quantity="one">%1$,d ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Î¿, Î¼Îµ Î¼Î­Î³ÎµÎ¸Î¿Ï‚ %2$s</item>
+        <item quantity="other">%1$,d ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Î±, ÏƒÏ…Î½Î¿Î»Î¹ÎºÎ¬ %2$s</item>
     </plurals>
-    <string name="file_properties_basic_last_modification_time">Τελευταία Τροποποίηση</string>
-    <string name="file_properties_basic_parent_directory">Γονικός Φάκελος</string>
-    <string name="file_properties_basic_archive_file">Αρχειοθέτηση Αρχείου</string>
-    <string name="file_properties_basic_archive_entry">Καταχώρηση Αρχειοθήκης</string>
-    <string name="file_properties_basic_free_space">Ελεύθερος Χώρος</string>
-    <string name="file_properties_permission">Δικαιώματα</string>
-    <string name="file_properties_permission_owner">Κάτοχος</string>
-    <string name="file_properties_permission_group">Ομάδα</string>
+    <string name="file_properties_basic_last_modification_time">Î¤ÎµÎ»ÎµÏ…Ï„Î±Î¯Î± Î¤ÏÎ¿Ï€Î¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
+    <string name="file_properties_basic_parent_directory">Î“Î¿Î½Î¹ÎºÏŒÏ‚ Î¦Î¬ÎºÎµÎ»Î¿Ï‚</string>
+    <string name="file_properties_basic_archive_file">Î‘ÏÏ‡ÎµÎ¹Î¿Î¸Î­Ï„Î·ÏƒÎ· Î‘ÏÏ‡ÎµÎ¯Î¿Ï…</string>
+    <string name="file_properties_basic_archive_entry">ÎšÎ±Ï„Î±Ï‡ÏŽÏÎ·ÏƒÎ· Î‘ÏÏ‡ÎµÎ¹Î¿Î¸Î®ÎºÎ·Ï‚</string>
+    <string name="file_properties_basic_free_space">Î•Î»ÎµÏÎ¸ÎµÏÎ¿Ï‚ Î§ÏŽÏÎ¿Ï‚</string>
+    <string name="file_properties_permission">Î”Î¹ÎºÎ±Î¹ÏŽÎ¼Î±Ï„Î±</string>
+    <string name="file_properties_permission_owner">ÎšÎ¬Ï„Î¿Ï‡Î¿Ï‚</string>
+    <string name="file_properties_permission_group">ÎŸÎ¼Î¬Î´Î±</string>
     <string name="file_properties_permission_principal_format">%1$s (%2$d)</string>
-    <string name="file_properties_permission_set_owner_title">Αλλαγή κατόχου</string>
-    <string name="file_properties_permission_set_group_title">Αλλαγή ομάδας</string>
-    <string name="file_properties_permission_set_principal_filter_hint">Εισάγετε ένα όνομα ή αναγνωριστικό</string>
-    <string name="file_properties_permission_set_principal_system">Σύστημα</string>
-    <string name="file_properties_permission_mode">Λειτουργία</string>
+    <string name="file_properties_permission_set_owner_title">Î‘Î»Î»Î±Î³Î® ÎºÎ±Ï„ÏŒÏ‡Î¿Ï…</string>
+    <string name="file_properties_permission_set_group_title">Î‘Î»Î»Î±Î³Î® Î¿Î¼Î¬Î´Î±Ï‚</string>
+    <string name="file_properties_permission_set_principal_filter_hint">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Î® Î±Î½Î±Î³Î½Ï‰ÏÎ¹ÏƒÏ„Î¹ÎºÏŒ</string>
+    <string name="file_properties_permission_set_principal_system">Î£ÏÏƒÏ„Î·Î¼Î±</string>
+    <string name="file_properties_permission_mode">Î›ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±</string>
     <string name="file_properties_permission_mode_format">%1$s (%2$04o)</string>
-    <string name="file_properties_permission_set_mode_title">Αλλαγή λειτουργίας</string>
-    <string name="file_properties_permission_set_mode_others">Άλλα</string>
+    <string name="file_properties_permission_set_mode_title">Î‘Î»Î»Î±Î³Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚</string>
+    <string name="file_properties_permission_set_mode_others">Î†Î»Î»Î±</string>
     <string-array name="file_properties_permission_set_mode_normal_mode_bits_file">
-        <item>Ανάγνωση</item>
-        <item>Εγγραφή</item>
-        <item>Εκτέλεση</item>
+        <item>Î‘Î½Î¬Î³Î½Ï‰ÏƒÎ·</item>
+        <item>Î•Î³Î³ÏÎ±Ï†Î®</item>
+        <item>Î•ÎºÏ„Î­Î»ÎµÏƒÎ·</item>
     </string-array>
     <string-array name="file_properties_permission_set_mode_normal_mode_bits_directory">
-        <item>Ανάγνωση</item>
-        <item>Εγγραφή</item>
-        <item>Αναζήτηση</item>
+        <item>Î‘Î½Î¬Î³Î½Ï‰ÏƒÎ·</item>
+        <item>Î•Î³Î³ÏÎ±Ï†Î®</item>
+        <item>Î‘Î½Î±Î¶Î®Ï„Î·ÏƒÎ·</item>
     </string-array>
-    <string name="file_properties_permission_set_mode_special">Ειδικά</string>
+    <string name="file_properties_permission_set_mode_special">Î•Î¹Î´Î¹ÎºÎ¬</string>
     <string-array name="file_properties_permission_set_mode_special_mode_bits">
-        <item>Ορισμός UID</item>
-        <item>Ορισμός GID</item>
+        <item>ÎŸÏÎ¹ÏƒÎ¼ÏŒÏ‚ UID</item>
+        <item>ÎŸÏÎ¹ÏƒÎ¼ÏŒÏ‚ GID</item>
         <item>Sticky bit</item>
     </string-array>
-    <string name="file_properties_permission_set_mode_uppercase_x">Χωρίς προσθήκη “Εκτέλεση“ για τα εσώκλειστα αρχεία</string>
+    <string name="file_properties_permission_set_mode_uppercase_x">Î§Ï‰ÏÎ¯Ï‚ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ· â€œÎ•ÎºÏ„Î­Î»ÎµÏƒÎ·â€œ Î³Î¹Î± Ï„Î± ÎµÏƒÏŽÎºÎ»ÎµÎ¹ÏƒÏ„Î± Î±ÏÏ‡ÎµÎ¯Î±</string>
     <string name="file_properties_permission_selinux_context">SELinux Context</string>
-    <string name="file_properties_permission_set_selinux_context_title">Αλλαγή SELinux context</string>
-    <string name="file_properties_permission_set_selinux_context_restore">Επαναφορά</string>
-    <string name="file_properties_permission_recursive">Εφαρμογή στα εσώκλειστα αρχεία</string>
-    <string name="file_properties_image">Εικόνα</string>
-    <string name="file_properties_media_dimensions">Διαστάσεις</string>
+    <string name="file_properties_permission_set_selinux_context_title">Î‘Î»Î»Î±Î³Î® SELinux context</string>
+    <string name="file_properties_permission_set_selinux_context_restore">Î•Ï€Î±Î½Î±Ï†Î¿ÏÎ¬</string>
+    <string name="file_properties_permission_recursive">Î•Ï†Î±ÏÎ¼Î¿Î³Î® ÏƒÏ„Î± ÎµÏƒÏŽÎºÎ»ÎµÎ¹ÏƒÏ„Î± Î±ÏÏ‡ÎµÎ¯Î±</string>
+    <string name="file_properties_image">Î•Î¹ÎºÏŒÎ½Î±</string>
+    <string name="file_properties_media_dimensions">Î”Î¹Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚</string>
     <string name="file_properties_media_dimensions_format">%1$d \u00d7 %2$d</string>
-    <string name="file_properties_media_date_time">Λήφθηκε στις</string>
-    <string name="file_properties_media_coordinates">Συντεταγμένες</string>
+    <string name="file_properties_media_date_time">Î›Î®Ï†Î¸Î·ÎºÎµ ÏƒÏ„Î¹Ï‚</string>
+    <string name="file_properties_media_coordinates">Î£Ï…Î½Ï„ÎµÏ„Î±Î³Î¼Î­Î½ÎµÏ‚</string>
     <string name="file_properties_media_coordinates_format">%1$.3f, %2$.3f</string>
-    <string name="file_properties_media_address">Τοποθεσία</string>
-    <string name="file_properties_image_gps_altitude">Υψόμετρο</string>
+    <string name="file_properties_media_address">Î¤Î¿Ï€Î¿Î¸ÎµÏƒÎ¯Î±</string>
+    <string name="file_properties_image_gps_altitude">Î¥ÏˆÏŒÎ¼ÎµÏ„ÏÎ¿</string>
     <string name="file_properties_image_gps_altitude_format">%1$,.3f m</string>
-    <string name="file_properties_image_equipment">Κάμερα</string>
+    <string name="file_properties_image_equipment">ÎšÎ¬Î¼ÎµÏÎ±</string>
     <string name="file_properties_image_equipment_format">%1$s %2$s</string>
-    <string name="file_properties_image_f_number">Διάφραγμα</string>
-    <string name="file_properties_image_shutter_speed">Ταχύτητα κλείστρου</string>
-    <string name="file_properties_image_focal_length">Εστιακό μήκος</string>
+    <string name="file_properties_image_f_number">Î”Î¹Î¬Ï†ÏÎ±Î³Î¼Î±</string>
+    <string name="file_properties_image_shutter_speed">Î¤Î±Ï‡ÏÏ„Î·Ï„Î± ÎºÎ»ÎµÎ¯ÏƒÏ„ÏÎ¿Ï…</string>
+    <string name="file_properties_image_focal_length">Î•ÏƒÏ„Î¹Î±ÎºÏŒ Î¼Î®ÎºÎ¿Ï‚</string>
     <string name="file_properties_image_focal_length_format">%1$.2f mm</string>
-    <string name="file_properties_image_photographic_sensitivity">ISO ισοδύναμο</string>
+    <string name="file_properties_image_photographic_sensitivity">ISO Î¹ÏƒÎ¿Î´ÏÎ½Î±Î¼Î¿</string>
     <string name="file_properties_image_photographic_sensitivity_format">ISO %1$d</string>
-    <string name="file_properties_image_software">Λογισμικό</string>
-    <string name="file_properties_image_description">Περιγραφή</string>
-    <string name="file_properties_image_artist">Δημιουργός</string>
-    <string name="file_properties_image_copyright">Πνευματικά δικαιώματα</string>
-    <string name="file_properties_audio">Ήχος</string>
-    <string name="file_properties_media_title">Τίτλος</string>
-    <string name="file_properties_audio_artist">Καλλιτέχνης</string>
-    <string name="file_properties_audio_album">Άλμπουμ</string>
-    <string name="file_properties_audio_album_artist">Καλλιτέχνης άλμπουμ</string>
-    <string name="file_properties_audio_composer">Συνθέτης</string>
-    <string name="file_properties_audio_disc_number">Δίσκος</string>
-    <string name="file_properties_audio_track_number">Κομμάτι</string>
-    <string name="file_properties_audio_year">Έτος</string>
-    <string name="file_properties_audio_genre">Είδος</string>
-    <string name="file_properties_media_duration">Διάρκεια</string>
-    <string name="file_properties_media_bit_rate">Ρυθμός μετάδοσης</string>
+    <string name="file_properties_image_software">Î›Î¿Î³Î¹ÏƒÎ¼Î¹ÎºÏŒ</string>
+    <string name="file_properties_image_description">Î ÎµÏÎ¹Î³ÏÎ±Ï†Î®</string>
+    <string name="file_properties_image_artist">Î”Î·Î¼Î¹Î¿Ï…ÏÎ³ÏŒÏ‚</string>
+    <string name="file_properties_image_copyright">Î Î½ÎµÏ…Î¼Î±Ï„Î¹ÎºÎ¬ Î´Î¹ÎºÎ±Î¹ÏŽÎ¼Î±Ï„Î±</string>
+    <string name="file_properties_audio">Î‰Ï‡Î¿Ï‚</string>
+    <string name="file_properties_media_title">Î¤Î¯Ï„Î»Î¿Ï‚</string>
+    <string name="file_properties_audio_artist">ÎšÎ±Î»Î»Î¹Ï„Î­Ï‡Î½Î·Ï‚</string>
+    <string name="file_properties_audio_album">Î†Î»Î¼Ï€Î¿Ï…Î¼</string>
+    <string name="file_properties_audio_album_artist">ÎšÎ±Î»Î»Î¹Ï„Î­Ï‡Î½Î·Ï‚ Î¬Î»Î¼Ï€Î¿Ï…Î¼</string>
+    <string name="file_properties_audio_composer">Î£Ï…Î½Î¸Î­Ï„Î·Ï‚</string>
+    <string name="file_properties_audio_disc_number">Î”Î¯ÏƒÎºÎ¿Ï‚</string>
+    <string name="file_properties_audio_track_number">ÎšÎ¿Î¼Î¼Î¬Ï„Î¹</string>
+    <string name="file_properties_audio_year">ÎˆÏ„Î¿Ï‚</string>
+    <string name="file_properties_audio_genre">Î•Î¯Î´Î¿Ï‚</string>
+    <string name="file_properties_media_duration">Î”Î¹Î¬ÏÎºÎµÎ¹Î±</string>
+    <string name="file_properties_media_bit_rate">Î¡Ï…Î¸Î¼ÏŒÏ‚ Î¼ÎµÏ„Î¬Î´Î¿ÏƒÎ·Ï‚</string>
     <string name="file_properties_media_bit_rate_format">%1$d kbps</string>
-    <string name="file_properties_audio_sample_rate">Ρυθμός δειγματοληψίας</string>
+    <string name="file_properties_audio_sample_rate">Î¡Ï…Î¸Î¼ÏŒÏ‚ Î´ÎµÎ¹Î³Î¼Î±Ï„Î¿Î»Î·ÏˆÎ¯Î±Ï‚</string>
     <string name="file_properties_audio_sample_rate_format">%1$d Hz</string>
-    <string name="file_properties_video">Βίντεο</string>
+    <string name="file_properties_video">Î’Î¯Î½Ï„ÎµÎ¿</string>
     <string name="file_properties_apk">APK</string>
-    <string name="file_properties_apk_label">Όνομα</string>
-    <string name="file_properties_apk_package_name">Όνομα πακέτου</string>
-    <string name="file_properties_apk_version">Έκδοση</string>
+    <string name="file_properties_apk_label">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="file_properties_apk_package_name">ÎŒÎ½Î¿Î¼Î± Ï€Î±ÎºÎ­Ï„Î¿Ï…</string>
+    <string name="file_properties_apk_version">ÎˆÎºÎ´Î¿ÏƒÎ·</string>
     <string name="file_properties_apk_version_format">%1$s (%2$d)</string>
-    <string name="file_properties_apk_min_sdk_version">Ελάχιστη έκδοση συστήματος</string>
-    <string name="file_properties_apk_target_sdk_version">Στόχος έκδοσης συστήματος</string>
+    <string name="file_properties_apk_min_sdk_version">Î•Î»Î¬Ï‡Î¹ÏƒÏ„Î· Î­ÎºÎ´Î¿ÏƒÎ· ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚</string>
+    <string name="file_properties_apk_target_sdk_version">Î£Ï„ÏŒÏ‡Î¿Ï‚ Î­ÎºÎ´Î¿ÏƒÎ·Ï‚ ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î¿Ï‚</string>
     <string name="file_properites_apk_sdk_version_format">%1$s (%2$s, %3$d)</string>
-    <string name="file_properties_apk_requested_permissions">Δικαιώματα</string>
-    <string name="file_properties_apk_requested_permissions_zero">Δεν ζητήθηκαν δικαιώματα</string>
+    <string name="file_properties_apk_requested_permissions">Î”Î¹ÎºÎ±Î¹ÏŽÎ¼Î±Ï„Î±</string>
+    <string name="file_properties_apk_requested_permissions_zero">Î”ÎµÎ½ Î¶Î·Ï„Î®Î¸Î·ÎºÎ±Î½ Î´Î¹ÎºÎ±Î¹ÏŽÎ¼Î±Ï„Î±</string>
     <plurals name="file_properties_apk_requested_permissions_positive_format">
-        <item quantity="one">%1$,d απαιτούμενο δικαίωμα</item>
-        <item quantity="other">%1$,d δικαιώματα ζητήθηκαν</item>
+        <item quantity="one">%1$,d Î±Ï€Î±Î¹Ï„Î¿ÏÎ¼ÎµÎ½Î¿ Î´Î¹ÎºÎ±Î¯Ï‰Î¼Î±</item>
+        <item quantity="other">%1$,d Î´Î¹ÎºÎ±Î¹ÏŽÎ¼Î±Ï„Î± Î¶Î·Ï„Î®Î¸Î·ÎºÎ±Î½</item>
     </plurals>
-    <string name="file_properties_apk_signature_digests">Υπογραφές</string>
-    <string name="file_properties_apk_signature_digests_empty">Χωρίς έγκυρες υπογραφές</string>
-    <string name="file_properties_apk_past_signature_digests">Παλιές υπογραφές</string>
-    <string name="file_properties_checksum">Αθροίσματα ελέγχου</string>
-    <string name="file_properties_checksum_compare">Σύγκριση</string>
-    <string name="file_properties_checksum_compare_placeholder">Οποιοδήποτε άθροισμα ελέγχου</string>
-    <string name="file_properties_checksum_compare_match_format">Ταιρίαζει με το άθροισμα ελέγχου %1$s</string>
-    <string name="file_properties_checksum_compare_prefix_match_format">Ταιριάζει με το πρόθεμα αθροίσματος ελέγχου %1$s</string>
-    <string name="file_properties_checksum_compare_no_match">Δεν βρέθηκε άθροισμα ελέγχου που ταιριάζει</string>
-    <string name="storage_file_system_root_title">Ρίζα</string>
-    <string name="storage_list_title">Χώρος αποθήκευσης</string>
-    <string name="storage_list_empty">Χωρίς χώρο αποθήκευσης</string>
-    <string name="storage_add_storage_title">Προσθήκη χώρου αποθήκευσης</string>
-    <string name="storage_add_storage_document_tree">Εξωτερικός χώρος αποθήκευσης</string>
-    <string name="storage_add_storage_ftp_server">Διακομιστής FTP</string>
-    <string name="storage_add_storage_sftp_server">Διακομιστής SFTP</string>
-    <string name="storage_add_storage_smb_server">Διακομιστής SMB</string>
-    <string name="storage_add_storage_webdav_server">Διακομιστής WebDAV</string>
-    <string name="storage_edit_device_storage_title">Επεξεργασία χώρου αποθήκευσης συσκευής</string>
-    <string name="storage_edit_device_storage_name">Όνομα</string>
-    <string name="storage_edit_device_storage_path">Διαδρομή</string>
-    <string name="storage_add_external_storage_shortcut_title">Προσθήκη συντόμευσης εξωτερικού χώρου αποθήκευσης</string>
-    <string name="storage_edit_external_storage_shortcut_title">Επεξεργασία συντόμευσης εξωτερικού χώρου αποθήκευσης</string>
-    <string name="storage_edit_external_storage_shortcut_root_id">Τόμος χώρου αποθήκευσης</string>
-    <string name="storage_edit_external_storage_shortcut_root_id_error_empty">Εισάγετε έναν τόμο χώρου αποθήκευσης</string>
-    <string name="storage_edit_external_storage_shortcut_path">Διαδρομή</string>
-    <string name="storage_add_document_tree_title">Προσθήκη εξωτερικού χώρου αποθήκευσης</string>
-    <string name="storage_edit_document_tree_title">Επεξεργασία εξωτερικού χώρου αποθήκευσης</string>
-    <string name="storage_edit_document_tree_name">Όνομα</string>
+    <string name="file_properties_apk_signature_digests">Î¥Ï€Î¿Î³ÏÎ±Ï†Î­Ï‚</string>
+    <string name="file_properties_apk_signature_digests_empty">Î§Ï‰ÏÎ¯Ï‚ Î­Î³ÎºÏ…ÏÎµÏ‚ Ï…Ï€Î¿Î³ÏÎ±Ï†Î­Ï‚</string>
+    <string name="file_properties_apk_past_signature_digests">Î Î±Î»Î¹Î­Ï‚ Ï…Ï€Î¿Î³ÏÎ±Ï†Î­Ï‚</string>
+    <string name="file_properties_checksum">Î‘Î¸ÏÎ¿Î¯ÏƒÎ¼Î±Ï„Î± ÎµÎ»Î­Î³Ï‡Î¿Ï…</string>
+    <string name="file_properties_checksum_compare">Î£ÏÎ³ÎºÏÎ¹ÏƒÎ·</string>
+    <string name="file_properties_checksum_compare_placeholder">ÎŸÏ€Î¿Î¹Î¿Î´Î®Ï€Î¿Ï„Îµ Î¬Î¸ÏÎ¿Î¹ÏƒÎ¼Î± ÎµÎ»Î­Î³Ï‡Î¿Ï…</string>
+    <string name="file_properties_checksum_compare_match_format">Î¤Î±Î¹ÏÎ¯Î±Î¶ÎµÎ¹ Î¼Îµ Ï„Î¿ Î¬Î¸ÏÎ¿Î¹ÏƒÎ¼Î± ÎµÎ»Î­Î³Ï‡Î¿Ï… %1$s</string>
+    <string name="file_properties_checksum_compare_prefix_match_format">Î¤Î±Î¹ÏÎ¹Î¬Î¶ÎµÎ¹ Î¼Îµ Ï„Î¿ Ï€ÏÏŒÎ¸ÎµÎ¼Î± Î±Î¸ÏÎ¿Î¯ÏƒÎ¼Î±Ï„Î¿Ï‚ ÎµÎ»Î­Î³Ï‡Î¿Ï… %1$s</string>
+    <string name="file_properties_checksum_compare_no_match">Î”ÎµÎ½ Î²ÏÎ­Î¸Î·ÎºÎµ Î¬Î¸ÏÎ¿Î¹ÏƒÎ¼Î± ÎµÎ»Î­Î³Ï‡Î¿Ï… Ï€Î¿Ï… Ï„Î±Î¹ÏÎ¹Î¬Î¶ÎµÎ¹</string>
+    <string name="storage_file_system_root_title">Î¡Î¯Î¶Î±</string>
+    <string name="storage_list_title">Î§ÏŽÏÎ¿Ï‚ Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_list_empty">Î§Ï‰ÏÎ¯Ï‚ Ï‡ÏŽÏÎ¿ Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_add_storage_title">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_add_storage_document_tree">Î•Î¾Ï‰Ï„ÎµÏÎ¹ÎºÏŒÏ‚ Ï‡ÏŽÏÎ¿Ï‚ Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_add_storage_ftp_server">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTP</string>
+    <string name="storage_add_storage_sftp_server">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ SFTP</string>
+    <string name="storage_add_storage_smb_server">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ SMB</string>
+    <string name="storage_add_storage_webdav_server">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ WebDAV</string>
+    <string name="storage_edit_device_storage_title">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚ ÏƒÏ…ÏƒÎºÎµÏ…Î®Ï‚</string>
+    <string name="storage_edit_device_storage_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="storage_edit_device_storage_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_add_external_storage_shortcut_title">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· ÏƒÏ…Î½Ï„ÏŒÎ¼ÎµÏ…ÏƒÎ·Ï‚ ÎµÎ¾Ï‰Ï„ÎµÏÎ¹ÎºÎ¿Ï Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_external_storage_shortcut_title">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± ÏƒÏ…Î½Ï„ÏŒÎ¼ÎµÏ…ÏƒÎ·Ï‚ ÎµÎ¾Ï‰Ï„ÎµÏÎ¹ÎºÎ¿Ï Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_external_storage_shortcut_root_id">Î¤ÏŒÎ¼Î¿Ï‚ Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_external_storage_shortcut_root_id_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î±Î½ Ï„ÏŒÎ¼Î¿ Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_external_storage_shortcut_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_add_document_tree_title">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· ÎµÎ¾Ï‰Ï„ÎµÏÎ¹ÎºÎ¿Ï Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_document_tree_title">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± ÎµÎ¾Ï‰Ï„ÎµÏÎ¹ÎºÎ¿Ï Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_document_tree_name">ÎŒÎ½Î¿Î¼Î±</string>
     <string name="storage_edit_document_tree_uri">URI</string>
-    <string name="storage_edit_document_tree_path">Διαδρομή</string>
-    <string name="storage_edit_ftp_server_title_edit">Επεξεργασία διακομιστή FTP</string>
-    <string name="storage_edit_ftp_server_title_add">Προσθήκη διακομιστή FTP</string>
-    <string name="storage_edit_ftp_server_host">Όνομα υπολογιστή</string>
-    <string name="storage_edit_ftp_server_host_error_empty">Εισάγετε ένα όνομα υπολογιστή</string>
-    <string name="storage_edit_ftp_server_host_error_invalid">Μη έγκυρο όνομα υπολογιστή</string>
-    <string name="storage_edit_ftp_server_port">Θύρα</string>
-    <string name="storage_edit_ftp_server_port_error_invalid">Μη έγκυρη θύρα</string>
-    <string name="storage_edit_ftp_server_path">Διαδρομή</string>
-    <string name="storage_edit_ftp_server_path_placeholder">Μπορεί να μείνει κενό</string>
-    <string name="storage_edit_ftp_server_name">Όνομα</string>
-    <string name="storage_edit_ftp_server_name_placeholder">Χρήση ονόματος υπολογιστή</string>
-    <string name="storage_edit_ftp_server_protocol">Πρωτόκολλο</string>
-    <string name="storage_edit_ftp_server_authentication_type">Αυθεντικοποίηση</string>
+    <string name="storage_edit_document_tree_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_edit_ftp_server_title_edit">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® FTP</string>
+    <string name="storage_edit_ftp_server_title_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® FTP</string>
+    <string name="storage_edit_ftp_server_host">ÎŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_ftp_server_host_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_ftp_server_host_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿ ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_ftp_server_port">Î˜ÏÏÎ±</string>
+    <string name="storage_edit_ftp_server_port_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ· Î¸ÏÏÎ±</string>
+    <string name="storage_edit_ftp_server_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_edit_ftp_server_path_placeholder">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± Î¼ÎµÎ¯Î½ÎµÎ¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="storage_edit_ftp_server_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="storage_edit_ftp_server_name_placeholder">Î§ÏÎ®ÏƒÎ· Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_ftp_server_protocol">Î ÏÏ‰Ï„ÏŒÎºÎ¿Î»Î»Î¿</string>
+    <string name="storage_edit_ftp_server_authentication_type">Î‘Ï…Î¸ÎµÎ½Ï„Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
     <string-array name="storage_edit_ftp_server_authentication_type_entries">
-        <item>Κωδικός</item>
-        <item>Ανώνυμα</item>
+        <item>ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</item>
+        <item>Î‘Î½ÏŽÎ½Ï…Î¼Î±</item>
     </string-array>
-    <string name="storage_edit_ftp_server_username">Όνομα χρήστη</string>
-    <string name="storage_edit_ftp_server_username_error_empty">Εισάγετε ένα όνομα χρήστη</string>
-    <string name="storage_edit_ftp_server_password">Κωδικός</string>
-    <string name="storage_edit_ftp_server_mode">Λειτουργία</string>
+    <string name="storage_edit_ftp_server_username">ÎŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_ftp_server_username_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_ftp_server_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="storage_edit_ftp_server_mode">Î›ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±</string>
     <string-array name="storage_edit_ftp_server_mode_entries">
-        <item>Ενεργός</item>
-        <item>Παθητικός</item>
+        <item>Î•Î½ÎµÏÎ³ÏŒÏ‚</item>
+        <item>Î Î±Î¸Î·Ï„Î¹ÎºÏŒÏ‚</item>
     </string-array>
-    <string name="storage_edit_ftp_server_encoding">Κωδικοποίηση</string>
-    <string name="storage_edit_ftp_server_connect_and_add">Σύνδεση και προσθήκη</string>
-    <string name="storage_edit_ftp_server_add">Προσθήκη</string>
-    <string name="storage_edit_sftp_server_title_edit">Επεξεργασία διακομιστή SFTP</string>
-    <string name="storage_edit_sftp_server_title_add">Προσθήκη διακομιστή SFTP</string>
-    <string name="storage_edit_sftp_server_host">Όνομα υπολογιστή</string>
-    <string name="storage_edit_sftp_server_host_error_empty">Εισάγετε ένα όνομα υπολογιστή</string>
-    <string name="storage_edit_sftp_server_host_error_invalid">Μη έγκυρο όνομα υπολογιστή</string>
-    <string name="storage_edit_sftp_server_port">Θύρα</string>
-    <string name="storage_edit_sftp_server_port_error_invalid">Μη έγκυρη θύρα</string>
-    <string name="storage_edit_sftp_server_path">Διαδρομή</string>
-    <string name="storage_edit_sftp_server_path_placeholder">Μπορεί να μείνει κενό</string>
-    <string name="storage_edit_sftp_server_name">Όνομα</string>
-    <string name="storage_edit_sftp_server_name_placeholder">Χρήση ονόματος υπολογιστή</string>
-    <string name="storage_edit_sftp_server_authentication_type">Αυθεντικοποίηση</string>
+    <string name="storage_edit_ftp_server_encoding">ÎšÏ‰Î´Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
+    <string name="storage_edit_ftp_server_connect_and_add">Î£ÏÎ½Î´ÎµÏƒÎ· ÎºÎ±Î¹ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_ftp_server_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_sftp_server_title_edit">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® SFTP</string>
+    <string name="storage_edit_sftp_server_title_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® SFTP</string>
+    <string name="storage_edit_sftp_server_host">ÎŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_sftp_server_host_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_sftp_server_host_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿ ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_sftp_server_port">Î˜ÏÏÎ±</string>
+    <string name="storage_edit_sftp_server_port_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ· Î¸ÏÏÎ±</string>
+    <string name="storage_edit_sftp_server_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_edit_sftp_server_path_placeholder">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± Î¼ÎµÎ¯Î½ÎµÎ¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="storage_edit_sftp_server_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="storage_edit_sftp_server_name_placeholder">Î§ÏÎ®ÏƒÎ· Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_sftp_server_authentication_type">Î‘Ï…Î¸ÎµÎ½Ï„Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
     <string-array name="storage_edit_sftp_server_authentication_type_entries">
-        <item>Κωδικός</item>
-        <item>Δημόσιο κλειδί</item>
+        <item>ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</item>
+        <item>Î”Î·Î¼ÏŒÏƒÎ¹Î¿ ÎºÎ»ÎµÎ¹Î´Î¯</item>
     </string-array>
-    <string name="storage_edit_sftp_server_username">Όνομα χρήστη</string>
-    <string name="storage_edit_sftp_server_username_error_empty">Εισάγετε ένα όνομα χρήστη</string>
-    <string name="storage_edit_sftp_server_password">Κωδικός</string>
-    <string name="storage_edit_sftp_server_private_key">Ιδιωτικό κλειδί</string>
-    <string name="storage_edit_sftp_server_private_key_open_file">Άνοιγμα αρχείου</string>
-    <string name="storage_edit_sftp_server_private_key_error_empty">Εισάγετε ένα ιδιωτικό κλειδί</string>
-    <string name="storage_edit_sftp_server_private_key_error_invalid">Μη έγκυρο ιδιωτικό κλειδί</string>
-    <string name="storage_edit_sftp_server_private_key_password">Κωδικός ιδιωτικού κλειδιού</string>
-    <string name="storage_edit_sftp_server_private_key_password_placeholder">Μπορεί να μείνει κενό</string>
-    <string name="storage_edit_sftp_server_private_key_password_error_invalid">Μη έγκυρος κωδικός ιδιωτικού κλειδιού</string>
-    <string name="storage_edit_sftp_server_connect_and_add">Σύνδεση και προσθήκη</string>
-    <string name="storage_edit_sftp_server_add">Προσθήκη</string>
-    <string name="storage_add_lan_smb_server_loading">Αναζήτηση για διακομιστές SMB…</string>
-    <string name="storage_add_lan_smb_server_add">Χειροκίνητη προσθήκη</string>
-    <string name="storage_edit_smb_server_title_edit">Επεξεργασία διακομιστή SMB</string>
-    <string name="storage_edit_smb_server_title_add">Προσθήκη διακομιστή SMB</string>
-    <string name="storage_edit_smb_server_host">Όνομα υπολογιστή</string>
-    <string name="storage_edit_smb_server_host_error_empty">Εισάγετε ένα όνομα υπολογιστή</string>
-    <string name="storage_edit_smb_server_host_error_invalid">Μη έγκυρο όνομα υπολογιστή</string>
-    <string name="storage_edit_smb_server_port">Θύρα</string>
-    <string name="storage_edit_smb_server_port_error_invalid">Μη έγκυρη θύρα</string>
-    <string name="storage_edit_smb_server_path">Διαδρομή</string>
-    <string name="storage_edit_smb_server_path_placeholder">Μπορεί να μείνει κενό</string>
-    <string name="storage_edit_smb_server_name">Όνομα</string>
-    <string name="storage_edit_smb_server_name_placeholder">Χρήση ονόματος υπολογιστή</string>
-    <string name="storage_edit_smb_server_authentication_type">Αυθεντικοποίηση</string>
+    <string name="storage_edit_sftp_server_username">ÎŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_sftp_server_username_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_sftp_server_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="storage_edit_sftp_server_private_key">Î™Î´Î¹Ï‰Ï„Î¹ÎºÏŒ ÎºÎ»ÎµÎ¹Î´Î¯</string>
+    <string name="storage_edit_sftp_server_private_key_open_file">Î†Î½Î¿Î¹Î³Î¼Î± Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
+    <string name="storage_edit_sftp_server_private_key_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± Î¹Î´Î¹Ï‰Ï„Î¹ÎºÏŒ ÎºÎ»ÎµÎ¹Î´Î¯</string>
+    <string name="storage_edit_sftp_server_private_key_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿ Î¹Î´Î¹Ï‰Ï„Î¹ÎºÏŒ ÎºÎ»ÎµÎ¹Î´Î¯</string>
+    <string name="storage_edit_sftp_server_private_key_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚ Î¹Î´Î¹Ï‰Ï„Î¹ÎºÎ¿Ï ÎºÎ»ÎµÎ¹Î´Î¹Î¿Ï</string>
+    <string name="storage_edit_sftp_server_private_key_password_placeholder">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± Î¼ÎµÎ¯Î½ÎµÎ¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="storage_edit_sftp_server_private_key_password_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿Ï‚ ÎºÏ‰Î´Î¹ÎºÏŒÏ‚ Î¹Î´Î¹Ï‰Ï„Î¹ÎºÎ¿Ï ÎºÎ»ÎµÎ¹Î´Î¹Î¿Ï</string>
+    <string name="storage_edit_sftp_server_connect_and_add">Î£ÏÎ½Î´ÎµÏƒÎ· ÎºÎ±Î¹ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_sftp_server_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_add_lan_smb_server_loading">Î‘Î½Î±Î¶Î®Ï„Î·ÏƒÎ· Î³Î¹Î± Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î­Ï‚ SMBâ€¦</string>
+    <string name="storage_add_lan_smb_server_add">Î§ÎµÎ¹ÏÎ¿ÎºÎ¯Î½Î·Ï„Î· Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_smb_server_title_edit">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® SMB</string>
+    <string name="storage_edit_smb_server_title_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® SMB</string>
+    <string name="storage_edit_smb_server_host">ÎŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_smb_server_host_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_smb_server_host_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿ ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_smb_server_port">Î˜ÏÏÎ±</string>
+    <string name="storage_edit_smb_server_port_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ· Î¸ÏÏÎ±</string>
+    <string name="storage_edit_smb_server_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_edit_smb_server_path_placeholder">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± Î¼ÎµÎ¯Î½ÎµÎ¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="storage_edit_smb_server_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="storage_edit_smb_server_name_placeholder">Î§ÏÎ®ÏƒÎ· Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_smb_server_authentication_type">Î‘Ï…Î¸ÎµÎ½Ï„Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
     <string-array name="storage_edit_smb_server_authentication_type_entries">
-        <item>Κωδικός</item>
-        <item>Επισκέπτης</item>
-        <item>Ανώνυμα</item>
+        <item>ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</item>
+        <item>Î•Ï€Î¹ÏƒÎºÎ­Ï€Ï„Î·Ï‚</item>
+        <item>Î‘Î½ÏŽÎ½Ï…Î¼Î±</item>
     </string-array>
-    <string name="storage_edit_smb_server_username">Όνομα χρήστη</string>
-    <string name="storage_edit_smb_server_username_error_empty">Εισάγετε ένα όνομα χρήστη</string>
-    <string name="storage_edit_smb_server_password">Κωδικός</string>
-    <string name="storage_edit_smb_server_domain">Τομέας</string>
-    <string name="storage_edit_smb_server_connect_and_add">Σύνδεση και προσθήκη</string>
-    <string name="storage_edit_smb_server_add">Προσθήκη</string>
-    <string name="storage_edit_webdav_server_title_edit">Επεξεργασία διακομιστή WebDAV</string>
-    <string name="storage_edit_webdav_server_title_add">Προσθήκη διακομιστή WebDAV</string>
-    <string name="storage_edit_webdav_server_host">Όνομα υπολογιστή</string>
-    <string name="storage_edit_webdav_server_host_error_empty">Εισάγετε ένα όνομα υπολογιστή</string>
-    <string name="storage_edit_webdav_server_host_error_invalid">Μη έγκυρο όνομα υπολογιστή</string>
-    <string name="storage_edit_webdav_server_port">Θύρα</string>
-    <string name="storage_edit_webdav_server_port_error_invalid">Μη έγκυρη θύρα</string>
-    <string name="storage_edit_webdav_server_path">Διαδρομή</string>
-    <string name="storage_edit_webdav_server_path_placeholder">Μπορεί να μείνει κενό</string>
-    <string name="storage_edit_webdav_server_name">Όνομα</string>
-    <string name="storage_edit_webdav_server_name_placeholder">Χρήση ονόματος υπολογιστή</string>
-    <string name="storage_edit_webdav_server_protocol">Πρωτόκολλο</string>
-    <string name="storage_edit_webdav_server_authentication_type">Αυθεντικοποίηση</string>
+    <string name="storage_edit_smb_server_username">ÎŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_smb_server_username_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_smb_server_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="storage_edit_smb_server_domain">Î¤Î¿Î¼Î­Î±Ï‚</string>
+    <string name="storage_edit_smb_server_connect_and_add">Î£ÏÎ½Î´ÎµÏƒÎ· ÎºÎ±Î¹ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_smb_server_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_webdav_server_title_edit">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® WebDAV</string>
+    <string name="storage_edit_webdav_server_title_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Î´Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î® WebDAV</string>
+    <string name="storage_edit_webdav_server_host">ÎŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_webdav_server_host_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_webdav_server_host_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ¿ ÏŒÎ½Î¿Î¼Î± Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_webdav_server_port">Î˜ÏÏÎ±</string>
+    <string name="storage_edit_webdav_server_port_error_invalid">ÎœÎ· Î­Î³ÎºÏ…ÏÎ· Î¸ÏÏÎ±</string>
+    <string name="storage_edit_webdav_server_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="storage_edit_webdav_server_path_placeholder">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± Î¼ÎµÎ¯Î½ÎµÎ¹ ÎºÎµÎ½ÏŒ</string>
+    <string name="storage_edit_webdav_server_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="storage_edit_webdav_server_name_placeholder">Î§ÏÎ®ÏƒÎ· Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Ï…Ï€Î¿Î»Î¿Î³Î¹ÏƒÏ„Î®</string>
+    <string name="storage_edit_webdav_server_protocol">Î ÏÏ‰Ï„ÏŒÎºÎ¿Î»Î»Î¿</string>
+    <string name="storage_edit_webdav_server_authentication_type">Î‘Ï…Î¸ÎµÎ½Ï„Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
     <string-array name="storage_edit_webdav_server_authentication_type_entries">
-        <item>Κωδικός</item>
-        <item>Διακριτικό πρόσβασης</item>
-        <item>Κανένα</item>
+        <item>ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</item>
+        <item>Î”Î¹Î±ÎºÏÎ¹Ï„Î¹ÎºÏŒ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚</item>
+        <item>ÎšÎ±Î½Î­Î½Î±</item>
     </string-array>
-    <string name="storage_edit_webdav_server_username">Όνομα χρήστη</string>
-    <string name="storage_edit_webdav_server_username_error_empty">Εισάγετε ένα όνομα χρήστη</string>
-    <string name="storage_edit_webdav_server_password">Κωδικός</string>
-    <string name="storage_edit_webdav_server_access_token">Διακριτικό πρόσβασης</string>
-    <string name="storage_edit_webdav_server_access_token_error_empty">Εισάγετε ένα διακριτικό πρόσβασης</string>
-    <string name="storage_edit_webdav_server_connect_and_add">Σύνδεση και προσθήκη</string>
-    <string name="storage_edit_webdav_server_add">Προσθήκη</string>
+    <string name="storage_edit_webdav_server_username">ÎŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_webdav_server_username_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± ÏŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="storage_edit_webdav_server_password">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="storage_edit_webdav_server_access_token">Î”Î¹Î±ÎºÏÎ¹Ï„Î¹ÎºÏŒ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_webdav_server_access_token_error_empty">Î•Î¹ÏƒÎ¬Î³ÎµÏ„Îµ Î­Î½Î± Î´Î¹Î±ÎºÏÎ¹Ï„Î¹ÎºÏŒ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚</string>
+    <string name="storage_edit_webdav_server_connect_and_add">Î£ÏÎ½Î´ÎµÏƒÎ· ÎºÎ±Î¹ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
+    <string name="storage_edit_webdav_server_add">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ·</string>
 
-    <string name="navigation_storage_subtitle_format">%1$s ελεύθερα από %2$s</string>
-    <string name="navigation_add_storage">Προσθήκη χώρου αποθήκευσης…</string>
-    <string name="navigation_standard_directory_alarms">Ξυπνητήρια</string>
+    <string name="navigation_storage_subtitle_format">%1$s ÎµÎ»ÎµÏÎ¸ÎµÏÎ± Î±Ï€ÏŒ %2$s</string>
+    <string name="navigation_add_storage">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· Ï‡ÏŽÏÎ¿Ï… Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ·Ï‚â€¦</string>
+    <string name="navigation_standard_directory_alarms">ÎžÏ…Ï€Î½Î·Ï„Î®ÏÎ¹Î±</string>
     <string name="navigation_standard_directory_dcim">DCIM</string>
-    <string name="navigation_standard_directory_documents">Έγγραφα</string>
-    <string name="navigation_standard_directory_downloads">Λήψεις</string>
-    <string name="navigation_standard_directory_movies">Ταινίες</string>
-    <string name="navigation_standard_directory_music">Μουσική</string>
-    <string name="navigation_standard_directory_notifications">Ειδοποιήσεις</string>
-    <string name="navigation_standard_directory_pictures">Εικόνες</string>
+    <string name="navigation_standard_directory_documents">ÎˆÎ³Î³ÏÎ±Ï†Î±</string>
+    <string name="navigation_standard_directory_downloads">Î›Î®ÏˆÎµÎ¹Ï‚</string>
+    <string name="navigation_standard_directory_movies">Î¤Î±Î¹Î½Î¯ÎµÏ‚</string>
+    <string name="navigation_standard_directory_music">ÎœÎ¿Ï…ÏƒÎ¹ÎºÎ®</string>
+    <string name="navigation_standard_directory_notifications">Î•Î¹Î´Î¿Ï€Î¿Î¹Î®ÏƒÎµÎ¹Ï‚</string>
+    <string name="navigation_standard_directory_pictures">Î•Î¹ÎºÏŒÎ½ÎµÏ‚</string>
     <string name="navigation_standard_directory_podcasts">Podcast</string>
-    <string name="navigation_standard_directory_ringtones">Ήχοι κλήσεων</string>
+    <string name="navigation_standard_directory_ringtones">Î‰Ï‡Î¿Î¹ ÎºÎ»Î®ÏƒÎµÏ‰Î½</string>
     <string name="navigation_standard_directory_qq">QQ</string>
     <string name="navigation_standard_directory_tim">TIM</string>
     <string name="navigation_standard_directory_wechat">WeChat</string>
-    <string name="navigation_edit_bookmark_directory_title">Φάκελος σελιδοδείκτης</string>
-    <string name="navigation_edit_bookmark_directory_name">Όνομα</string>
-    <string name="navigation_edit_bookmark_directory_path">Διαδρομή</string>
-    <string name="archive_viewer_title">Προβολέας αρχειοθήκης</string>
-    <string name="image_viewer_title">Προβολέας εικόνων</string>
+    <string name="navigation_edit_bookmark_directory_title">Î¦Î¬ÎºÎµÎ»Î¿Ï‚ ÏƒÎµÎ»Î¹Î´Î¿Î´ÎµÎ¯ÎºÏ„Î·Ï‚</string>
+    <string name="navigation_edit_bookmark_directory_name">ÎŒÎ½Î¿Î¼Î±</string>
+    <string name="navigation_edit_bookmark_directory_path">Î”Î¹Î±Î´ÏÎ¿Î¼Î®</string>
+    <string name="archive_viewer_title">Î ÏÎ¿Î²Î¿Î»Î­Î±Ï‚ Î±ÏÏ‡ÎµÎ¹Î¿Î¸Î®ÎºÎ·Ï‚</string>
+    <string name="image_viewer_title">Î ÏÎ¿Î²Î¿Î»Î­Î±Ï‚ ÎµÎ¹ÎºÏŒÎ½Ï‰Î½</string>
     <string name="image_viewer_subtitle_format">%1$,d/%2$,d</string>
-    <string name="save_as_title">Αποθήκευση ως</string>
-    <string name="save_as_error">Σφάλμα κατά την αποθήκευση του αρχείου</string>
-    <string name="save_as_success_format">“%1$s” αποθηκεύτηκε στο “%2$s”</string>
-    <string name="text_editor_title">Επεξεργαστής κειμένου</string>
+    <string name="save_as_title">Î‘Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ· Ï‰Ï‚</string>
+    <string name="save_as_error">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Î±Ï€Î¿Î¸Î®ÎºÎµÏ…ÏƒÎ· Ï„Î¿Ï… Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
+    <string name="save_as_success_format">â€œ%1$sâ€ Î±Ï€Î¿Î¸Î·ÎºÎµÏÏ„Î·ÎºÎµ ÏƒÏ„Î¿ â€œ%2$sâ€</string>
+    <string name="text_editor_title">Î•Ï€ÎµÎ¾ÎµÏÎ³Î±ÏƒÏ„Î®Ï‚ ÎºÎµÎ¹Î¼Î­Î½Î¿Ï…</string>
     <string name="text_editor_title_format">%1$s</string>
     <string name="text_editor_title_changed_format">*%1$s</string>
-    <string name="text_editor_save_success">Αποθηκεύτηκε</string>
-    <string name="text_editor_reload_message">Σίγουρα θέλετε να επαναλάβετε τη φόρτωση; Οι μη αποθηκευμένες αλλαγές σε αυτό το έγγραφο θα χαθούν.</string>
-    <string name="text_editor_encoding">Κωδικοποίηση</string>
-    <string name="text_editor_close_message">Σίγουρα θέλετε να απορρίψετε τις μη αποθηκευμένες αλλαγές σε αυτό το έγγραφο;</string>
+    <string name="text_editor_save_success">Î‘Ï€Î¿Î¸Î·ÎºÎµÏÏ„Î·ÎºÎµ</string>
+    <string name="text_editor_reload_message">Î£Î¯Î³Î¿Ï…ÏÎ± Î¸Î­Î»ÎµÏ„Îµ Î½Î± ÎµÏ€Î±Î½Î±Î»Î¬Î²ÎµÏ„Îµ Ï„Î· Ï†ÏŒÏÏ„Ï‰ÏƒÎ·; ÎŸÎ¹ Î¼Î· Î±Ï€Î¿Î¸Î·ÎºÎµÏ…Î¼Î­Î½ÎµÏ‚ Î±Î»Î»Î±Î³Î­Ï‚ ÏƒÎµ Î±Ï…Ï„ÏŒ Ï„Î¿ Î­Î³Î³ÏÎ±Ï†Î¿ Î¸Î± Ï‡Î±Î¸Î¿ÏÎ½.</string>
+    <string name="text_editor_encoding">ÎšÏ‰Î´Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ·</string>
+    <string name="text_editor_close_message">Î£Î¯Î³Î¿Ï…ÏÎ± Î¸Î­Î»ÎµÏ„Îµ Î½Î± Î±Ï€Î¿ÏÏÎ¯ÏˆÎµÏ„Îµ Ï„Î¹Ï‚ Î¼Î· Î±Ï€Î¿Î¸Î·ÎºÎµÏ…Î¼Î­Î½ÎµÏ‚ Î±Î»Î»Î±Î³Î­Ï‚ ÏƒÎµ Î±Ï…Ï„ÏŒ Ï„Î¿ Î­Î³Î³ÏÎ±Ï†Î¿;</string>
 
-    <string name="ftp_server_title">Διακομιστής FTP</string>
-    <string name="ftp_server_state_title">Κατάσταση</string>
-    <string name="ftp_server_state_summary_starting">Εκκίνηση…</string>
-    <string name="ftp_server_state_summary_running">Εκτελείται</string>
-    <string name="ftp_server_state_summary_stopping">Διακοπή…</string>
-    <string name="ftp_server_state_summary_stopped">Δεν ξεκίνησε</string>
+    <string name="ftp_server_title">Î”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTP</string>
+    <string name="ftp_server_state_title">ÎšÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</string>
+    <string name="ftp_server_state_summary_starting">Î•ÎºÎºÎ¯Î½Î·ÏƒÎ·â€¦</string>
+    <string name="ftp_server_state_summary_running">Î•ÎºÏ„ÎµÎ»ÎµÎ¯Ï„Î±Î¹</string>
+    <string name="ftp_server_state_summary_stopping">Î”Î¹Î±ÎºÎ¿Ï€Î®â€¦</string>
+    <string name="ftp_server_state_summary_stopped">Î”ÎµÎ½ Î¾ÎµÎºÎ¯Î½Î·ÏƒÎµ</string>
     <string name="ftp_server_url_title">URL</string>
-    <string name="ftp_server_url_summary_no_local_inet_address">Η τοπική διεύθυνση IP είναι άγνωστη</string>
-    <string name="ftp_server_url_menu_copy_url">Αντιγραφή URL</string>
-    <string name="ftp_server_url_menu_copy_password">Αντιγραφή κωδικού</string>
-    <string name="ftp_server_add_tile_title">Προσθήκη στις Γρήγορες Ρυθμίσεις</string>
-    <string name="ftp_server_add_tile_result_added">“Διακομιστής FTP” έχει προστεθεί στις Γρήγορες Ρυθμίσεις</string>
-    <string name="ftp_server_add_tile_result_already_added">“Διακομιστής FTP” έχει ήδη προστεθεί στις Γρήγορες Ρυθμίσεις</string>
-    <string name="ftp_server_add_tile_result_error">Σφάλμα κατά την προσθήκη “Διακομιστής FTP” στις Γρήγορες Ρυθμίσεις</string>
-    <string name="ftp_server_configuration_title">Διαμόρφωση</string>
-    <string name="ftp_server_anonymous_login_title">Ανώνυμη σύνδεση</string>
-    <string name="ftp_server_username_title">Όνομα χρήστη</string>
-    <string name="ftp_server_password_title">Κωδικός</string>
-    <string name="ftp_server_port_title">Θύρα</string>
-    <string name="ftp_server_home_directory_title">Φάκελος ρίζας</string>
-    <string name="ftp_server_writable_title">Αποδοχή εγγραφής</string>
-    <string name="settings_title">Ρυθμίσεις</string>
-    <string name="settings_interface_title">Διεπαφή</string>
-    <string name="settings_locale_title">Γλώσσα</string>
-    <string name="settings_theme_color_title">Χρώμα θέματος</string>
-    <string name="settings_theme_color_summary">Χρώμα που εμφανίζεται συχνότερα στην εφαρμογή</string>
-    <string name="settings_material_design_3_title">Σχεδίαση Υλικού 3</string>
-    <string name="settings_night_mode_title">Νυχτερινή λειτουργία</string>
+    <string name="ftp_server_url_summary_no_local_inet_address">Î— Ï„Î¿Ï€Î¹ÎºÎ® Î´Î¹ÎµÏÎ¸Ï…Î½ÏƒÎ· IP ÎµÎ¯Î½Î±Î¹ Î¬Î³Î½Ï‰ÏƒÏ„Î·</string>
+    <string name="ftp_server_url_menu_copy_url">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® URL</string>
+    <string name="ftp_server_url_menu_copy_password">Î‘Î½Ï„Î¹Î³ÏÎ±Ï†Î® ÎºÏ‰Î´Î¹ÎºÎ¿Ï</string>
+    <string name="ftp_server_add_tile_title">Î ÏÎ¿ÏƒÎ¸Î®ÎºÎ· ÏƒÏ„Î¹Ï‚ Î“ÏÎ®Î³Î¿ÏÎµÏ‚ Î¡Ï…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚</string>
+    <string name="ftp_server_add_tile_result_added">â€œÎ”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTPâ€ Î­Ï‡ÎµÎ¹ Ï€ÏÎ¿ÏƒÏ„ÎµÎ¸ÎµÎ¯ ÏƒÏ„Î¹Ï‚ Î“ÏÎ®Î³Î¿ÏÎµÏ‚ Î¡Ï…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚</string>
+    <string name="ftp_server_add_tile_result_already_added">â€œÎ”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTPâ€ Î­Ï‡ÎµÎ¹ Î®Î´Î· Ï€ÏÎ¿ÏƒÏ„ÎµÎ¸ÎµÎ¯ ÏƒÏ„Î¹Ï‚ Î“ÏÎ®Î³Î¿ÏÎµÏ‚ Î¡Ï…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚</string>
+    <string name="ftp_server_add_tile_result_error">Î£Ï†Î¬Î»Î¼Î± ÎºÎ±Ï„Î¬ Ï„Î·Î½ Ï€ÏÎ¿ÏƒÎ¸Î®ÎºÎ· â€œÎ”Î¹Î±ÎºÎ¿Î¼Î¹ÏƒÏ„Î®Ï‚ FTPâ€ ÏƒÏ„Î¹Ï‚ Î“ÏÎ®Î³Î¿ÏÎµÏ‚ Î¡Ï…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚</string>
+    <string name="ftp_server_configuration_title">Î”Î¹Î±Î¼ÏŒÏÏ†Ï‰ÏƒÎ·</string>
+    <string name="ftp_server_anonymous_login_title">Î‘Î½ÏŽÎ½Ï…Î¼Î· ÏƒÏÎ½Î´ÎµÏƒÎ·</string>
+    <string name="ftp_server_username_title">ÎŒÎ½Î¿Î¼Î± Ï‡ÏÎ®ÏƒÏ„Î·</string>
+    <string name="ftp_server_password_title">ÎšÏ‰Î´Î¹ÎºÏŒÏ‚</string>
+    <string name="ftp_server_port_title">Î˜ÏÏÎ±</string>
+    <string name="ftp_server_home_directory_title">Î¦Î¬ÎºÎµÎ»Î¿Ï‚ ÏÎ¯Î¶Î±Ï‚</string>
+    <string name="ftp_server_writable_title">Î‘Ï€Î¿Î´Î¿Ï‡Î® ÎµÎ³Î³ÏÎ±Ï†Î®Ï‚</string>
+    <string name="settings_title">Î¡Ï…Î¸Î¼Î¯ÏƒÎµÎ¹Ï‚</string>
+    <string name="settings_interface_title">Î”Î¹ÎµÏ€Î±Ï†Î®</string>
+    <string name="settings_locale_title">Î“Î»ÏŽÏƒÏƒÎ±</string>
+    <string name="settings_theme_color_title">Î§ÏÏŽÎ¼Î± Î¸Î­Î¼Î±Ï„Î¿Ï‚</string>
+    <string name="settings_theme_color_summary">Î§ÏÏŽÎ¼Î± Ï€Î¿Ï… ÎµÎ¼Ï†Î±Î½Î¯Î¶ÎµÏ„Î±Î¹ ÏƒÏ…Ï‡Î½ÏŒÏ„ÎµÏÎ± ÏƒÏ„Î·Î½ ÎµÏ†Î±ÏÎ¼Î¿Î³Î®</string>
+    <string name="settings_material_design_3_title">Î£Ï‡ÎµÎ´Î¯Î±ÏƒÎ· Î¥Î»Î¹ÎºÎ¿Ï 3</string>
+    <string name="settings_night_mode_title">ÎÏ…Ï‡Ï„ÎµÏÎ¹Î½Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±</string>
     <string-array name="settings_night_mode_entries">
-        <item>Ακολουθεί το σύστημα</item>
-        <item>Κλειστό</item>
-        <item>Ανοιχτό</item>
-        <item>Βάσει ώρας</item>
-        <item>Βάσει εξοικονόμησης μπαταρίας</item>
+        <item>Î‘ÎºÎ¿Î»Î¿Ï…Î¸ÎµÎ¯ Ï„Î¿ ÏƒÏÏƒÏ„Î·Î¼Î±</item>
+        <item>ÎšÎ»ÎµÎ¹ÏƒÏ„ÏŒ</item>
+        <item>Î‘Î½Î¿Î¹Ï‡Ï„ÏŒ</item>
+        <item>Î’Î¬ÏƒÎµÎ¹ ÏŽÏÎ±Ï‚</item>
+        <item>Î’Î¬ÏƒÎµÎ¹ ÎµÎ¾Î¿Î¹ÎºÎ¿Î½ÏŒÎ¼Î·ÏƒÎ·Ï‚ Î¼Ï€Î±Ï„Î±ÏÎ¯Î±Ï‚</item>
     </string-array>
-    <string name="settings_black_night_mode">Μαύρη νυχτερινή λειτουργία</string>
-    <string name="settings_file_list_animation_title">Κινούμενη εικόνα λίστας αρχείων</string>
-    <string name="settings_file_name_ellipsize_title">Εμφάνιση μακροσκελούς ονόματος αρχείου</string>
+    <string name="settings_black_night_mode">ÎœÎ±ÏÏÎ· Î½Ï…Ï‡Ï„ÎµÏÎ¹Î½Î® Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±</string>
+    <string name="settings_file_list_animation_title">ÎšÎ¹Î½Î¿ÏÎ¼ÎµÎ½Î· ÎµÎ¹ÎºÏŒÎ½Î± Î»Î¯ÏƒÏ„Î±Ï‚ Î±ÏÏ‡ÎµÎ¯Ï‰Î½</string>
+    <string name="settings_file_name_ellipsize_title">Î•Î¼Ï†Î¬Î½Î¹ÏƒÎ· Î¼Î±ÎºÏÎ¿ÏƒÎºÎµÎ»Î¿ÏÏ‚ Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Î±ÏÏ‡ÎµÎ¯Î¿Ï…</string>
     <string-array name="settings_file_name_ellipsize_entries">
-        <item>Ελλειψομετρία στην αρχή</item>
-        <item>Ελλειψομετρία στη μέση</item>
-        <item>Ελλειψομετρία στο τέλος</item>
-        <item>Μαρκίζα</item>
+        <item>Î•Î»Î»ÎµÎ¹ÏˆÎ¿Î¼ÎµÏ„ÏÎ¯Î± ÏƒÏ„Î·Î½ Î±ÏÏ‡Î®</item>
+        <item>Î•Î»Î»ÎµÎ¹ÏˆÎ¿Î¼ÎµÏ„ÏÎ¯Î± ÏƒÏ„Î· Î¼Î­ÏƒÎ·</item>
+        <item>Î•Î»Î»ÎµÎ¹ÏˆÎ¿Î¼ÎµÏ„ÏÎ¯Î± ÏƒÏ„Î¿ Ï„Î­Î»Î¿Ï‚</item>
+        <item>ÎœÎ±ÏÎºÎ¯Î¶Î±</item>
     </string-array>
-    <string name="settings_behavior_title">Συμπεριφορά</string>
-    <string name="settings_default_directory_title">Προεπιλεγμένος φάκελος</string>
-    <string name="settings_standard_directories_title">Τυπικοί φάκελοι</string>
-    <string name="settings_standard_directories_summary_empty">Χωρίς ενεργούς τυπικούς φακέλους</string>
-    <string name="settings_bookmark_directory_screenshots">Στιγμιότυπα οθόνης</string>
-    <string name="settings_bookmark_directories_title">Φάκελοι σελιδοδείκτες</string>
-    <string name="settings_bookmark_directories_summary_empty">Χωρίς φακέλους σελιδοδείκτες</string>
-    <string name="settings_root_strategy_title">Λειτουργία πρόσβασης ρίζας</string>
+    <string name="settings_behavior_title">Î£Ï…Î¼Ï€ÎµÏÎ¹Ï†Î¿ÏÎ¬</string>
+    <string name="settings_default_directory_title">Î ÏÎ¿ÎµÏ€Î¹Î»ÎµÎ³Î¼Î­Î½Î¿Ï‚ Ï†Î¬ÎºÎµÎ»Î¿Ï‚</string>
+    <string name="settings_standard_directories_title">Î¤Ï…Ï€Î¹ÎºÎ¿Î¯ Ï†Î¬ÎºÎµÎ»Î¿Î¹</string>
+    <string name="settings_standard_directories_summary_empty">Î§Ï‰ÏÎ¯Ï‚ ÎµÎ½ÎµÏÎ³Î¿ÏÏ‚ Ï„Ï…Ï€Î¹ÎºÎ¿ÏÏ‚ Ï†Î±ÎºÎ­Î»Î¿Ï…Ï‚</string>
+    <string name="settings_bookmark_directory_screenshots">Î£Ï„Î¹Î³Î¼Î¹ÏŒÏ„Ï…Ï€Î± Î¿Î¸ÏŒÎ½Î·Ï‚</string>
+    <string name="settings_bookmark_directories_title">Î¦Î¬ÎºÎµÎ»Î¿Î¹ ÏƒÎµÎ»Î¹Î´Î¿Î´ÎµÎ¯ÎºÏ„ÎµÏ‚</string>
+    <string name="settings_bookmark_directories_summary_empty">Î§Ï‰ÏÎ¯Ï‚ Ï†Î±ÎºÎ­Î»Î¿Ï…Ï‚ ÏƒÎµÎ»Î¹Î´Î¿Î´ÎµÎ¯ÎºÏ„ÎµÏ‚</string>
+    <string name="settings_root_strategy_title">Î›ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î± Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚ ÏÎ¯Î¶Î±Ï‚</string>
     <plurals name="settings_root_strategy_message_format">
-        <item quantity="one">Έχετε %1$,d αρχείο σε εκτέλεση και αλλαγή της λειτουργίας πρόσβασης root μπορεί να προκαλέσει τώρα μη αναμενόμενο σφάλμα. Είστε βέβαιοι ότι θέλετε να την αλλάξετε;</item>
-        <item quantity="other">Έχετε %1$,d λειτουργίες αρχείων που εκτελούνται και η αλλαγή της λειτουργίας πρόσβασης ρίζας τώρα ενδέχεται να προκαλέσει μη αναμενόμενο σφάλμα. Είστε βέβαιοι ότι θέλετε να την αλλάξετε;</item>
+        <item quantity="one">ÎˆÏ‡ÎµÏ„Îµ %1$,d Î±ÏÏ‡ÎµÎ¯Î¿ ÏƒÎµ ÎµÎºÏ„Î­Î»ÎµÏƒÎ· ÎºÎ±Î¹ Î±Î»Î»Î±Î³Î® Ï„Î·Ï‚ Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚ root Î¼Ï€Î¿ÏÎµÎ¯ Î½Î± Ï€ÏÎ¿ÎºÎ±Î»Î­ÏƒÎµÎ¹ Ï„ÏŽÏÎ± Î¼Î· Î±Î½Î±Î¼ÎµÎ½ÏŒÎ¼ÎµÎ½Î¿ ÏƒÏ†Î¬Î»Î¼Î±. Î•Î¯ÏƒÏ„Îµ Î²Î­Î²Î±Î¹Î¿Î¹ ÏŒÏ„Î¹ Î¸Î­Î»ÎµÏ„Îµ Î½Î± Ï„Î·Î½ Î±Î»Î»Î¬Î¾ÎµÏ„Îµ;</item>
+        <item quantity="other">ÎˆÏ‡ÎµÏ„Îµ %1$,d Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯ÎµÏ‚ Î±ÏÏ‡ÎµÎ¯Ï‰Î½ Ï€Î¿Ï… ÎµÎºÏ„ÎµÎ»Î¿ÏÎ½Ï„Î±Î¹ ÎºÎ±Î¹ Î· Î±Î»Î»Î±Î³Î® Ï„Î·Ï‚ Î»ÎµÎ¹Ï„Î¿Ï…ÏÎ³Î¯Î±Ï‚ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·Ï‚ ÏÎ¯Î¶Î±Ï‚ Ï„ÏŽÏÎ± ÎµÎ½Î´Î­Ï‡ÎµÏ„Î±Î¹ Î½Î± Ï€ÏÎ¿ÎºÎ±Î»Î­ÏƒÎµÎ¹ Î¼Î· Î±Î½Î±Î¼ÎµÎ½ÏŒÎ¼ÎµÎ½Î¿ ÏƒÏ†Î¬Î»Î¼Î±. Î•Î¯ÏƒÏ„Îµ Î²Î­Î²Î±Î¹Î¿Î¹ ÏŒÏ„Î¹ Î¸Î­Î»ÎµÏ„Îµ Î½Î± Ï„Î·Î½ Î±Î»Î»Î¬Î¾ÎµÏ„Îµ;</item>
     </plurals>
     <string-array name="settings_root_strategy_entries">
-        <item>Μόνο κανονική πρόσβαση</item>
-        <item>Αυτόματη</item>
-        <item>Μόνο πρόσβαση ρίζας</item>
+        <item>ÎœÏŒÎ½Î¿ ÎºÎ±Î½Î¿Î½Î¹ÎºÎ® Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ·</item>
+        <item>Î‘Ï…Ï„ÏŒÎ¼Î±Ï„Î·</item>
+        <item>ÎœÏŒÎ½Î¿ Ï€ÏÏŒÏƒÎ²Î±ÏƒÎ· ÏÎ¯Î¶Î±Ï‚</item>
     </string-array>
-    <string name="settings_archive_file_name_encoding_title">Κωδικοποίηση ονόματος αρχείου αρχειοθήκης</string>
-    <string name="settings_open_apk_default_action_title">Άνοιγμα πακέτου Android</string>
+    <string name="settings_archive_file_name_encoding_title">ÎšÏ‰Î´Î¹ÎºÎ¿Ï€Î¿Î¯Î·ÏƒÎ· Î¿Î½ÏŒÎ¼Î±Ï„Î¿Ï‚ Î±ÏÏ‡ÎµÎ¯Î¿Ï… Î±ÏÏ‡ÎµÎ¹Î¿Î¸Î®ÎºÎ·Ï‚</string>
+    <string name="settings_open_apk_default_action_title">Î†Î½Î¿Î¹Î³Î¼Î± Ï€Î±ÎºÎ­Ï„Î¿Ï… Android</string>
     <string-array name="settings_open_apk_default_action_entries">
-        <item>Εγκατάσταση</item>
-        <item>Προβολή περιεχομένων</item>
-        <item>Ερώτηση για ενέργεια</item>
+        <item>Î•Î³ÎºÎ±Ï„Î¬ÏƒÏ„Î±ÏƒÎ·</item>
+        <item>Î ÏÎ¿Î²Î¿Î»Î® Ï€ÎµÏÎ¹ÎµÏ‡Î¿Î¼Î­Î½Ï‰Î½</item>
+        <item>Î•ÏÏŽÏ„Î·ÏƒÎ· Î³Î¹Î± ÎµÎ½Î­ÏÎ³ÎµÎ¹Î±</item>
     </string-array>
-    <string name="settings_show_pdf_thumbnail_pre_28_title">Εμφάνιση μικρογραφίας για έγγραφα PDF</string>
-    <string name="settings_show_pdf_thumbnail_pre_28_summary">Μπορεί να κάνει την εφαρμογή ασταθή σε παλαιότερες εκδόσεις Android</string>
-    <string name="settings_read_remote_files_for_thumbnail_title">Ανάγνωση απόμακρων αρχείων για μικρογραφία</string>
+    <string name="settings_show_pdf_thumbnail_pre_28_title">Î•Î¼Ï†Î¬Î½Î¹ÏƒÎ· Î¼Î¹ÎºÏÎ¿Î³ÏÎ±Ï†Î¯Î±Ï‚ Î³Î¹Î± Î­Î³Î³ÏÎ±Ï†Î± PDF</string>
+    <string name="settings_show_pdf_thumbnail_pre_28_summary">ÎœÏ€Î¿ÏÎµÎ¯ Î½Î± ÎºÎ¬Î½ÎµÎ¹ Ï„Î·Î½ ÎµÏ†Î±ÏÎ¼Î¿Î³Î® Î±ÏƒÏ„Î±Î¸Î® ÏƒÎµ Ï€Î±Î»Î±Î¹ÏŒÏ„ÎµÏÎµÏ‚ ÎµÎºÎ´ÏŒÏƒÎµÎ¹Ï‚ Android</string>
+    <string name="settings_read_remote_files_for_thumbnail_title">Î‘Î½Î¬Î³Î½Ï‰ÏƒÎ· Î±Ï€ÏŒÎ¼Î±ÎºÏÏ‰Î½ Î±ÏÏ‡ÎµÎ¯Ï‰Î½ Î³Î¹Î± Î¼Î¹ÎºÏÎ¿Î³ÏÎ±Ï†Î¯Î±</string>
 
-    <string name="about_title">Σχετικά</string>
-    <string name="about_version_title">Έκδοση</string>
-    <string name="about_github_title">Προβολή στο GitHub</string>
-    <string name="about_licenses_title">Άδειες</string>
-    <string name="about_privacy_policy_title">Πολιτική απορρήτου</string>
-    <string name="about_author_title">Συντάκτης</string>
+    <string name="about_title">Î£Ï‡ÎµÏ„Î¹ÎºÎ¬</string>
+    <string name="about_version_title">ÎˆÎºÎ´Î¿ÏƒÎ·</string>
+    <string name="about_github_title">Î ÏÎ¿Î²Î¿Î»Î® ÏƒÏ„Î¿ GitHub</string>
+    <string name="about_licenses_title">Î†Î´ÎµÎ¹ÎµÏ‚</string>
+    <string name="about_privacy_policy_title">Î Î¿Î»Î¹Ï„Î¹ÎºÎ® Î±Ï€Î¿ÏÏÎ®Ï„Î¿Ï…</string>
+    <string name="about_author_title">Î£Ï…Î½Ï„Î¬ÎºÏ„Î·Ï‚</string>
     <string name="about_author_name_title">Hai Zhang</string>
-    <string name="about_author_github_title">Ακολουθήστε στο GitHub</string>
-    <string name="about_author_twitter_title">Ακολουθήστε στο Twitter</string>
+    <string name="about_author_github_title">Î‘ÎºÎ¿Î»Î¿Ï…Î¸Î®ÏƒÏ„Îµ ÏƒÏ„Î¿ GitHub</string>
+    <string name="about_author_twitter_title">Î‘ÎºÎ¿Î»Î¿Ï…Î¸Î®ÏƒÏ„Îµ ÏƒÏ„Î¿ Twitter</string>
 </resources>
