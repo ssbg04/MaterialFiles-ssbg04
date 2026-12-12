@@ -2,7 +2,11 @@ import { DurableObject } from "cloudflare:workers";
 
 export interface Env {
   SHARE_RELAY: DurableObjectNamespace<ShareRelayDO>;
+  ASSETS: Fetcher;
 }
+
+const GITHUB_LATEST_RELEASE_URL =
+  "https://api.github.com/repos/ssbg04/MaterialFiles-ssbg04/releases/latest";
 
 interface RelayResponseMessage {
   type: "http_response";
@@ -191,12 +195,48 @@ export default {
     if (url.pathname === "/healthz") {
       return Response.json({ ok: true });
     }
-    const match = url.pathname.match(/^\/(host|s)\/([A-Za-z0-9_-]{8,64})(\/|$)/);
-    if (!match) {
-      return new Response("Not Found", { status: 404 });
+    if (url.pathname === "/api/release") {
+      return handleLatestRelease();
     }
-    const token = match[2];
-    const stub = env.SHARE_RELAY.getByName(token);
-    return stub.fetch(request);
+    const match = url.pathname.match(/^\/(host|s)\/([A-Za-z0-9_-]{8,64})(\/|$)/);
+    if (match) {
+      const token = match[2];
+      const stub = env.SHARE_RELAY.getByName(token);
+      return stub.fetch(request);
+    }
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+    return new Response("Not Found", { status: 404 });
   },
 };
+
+async function handleLatestRelease(): Promise<Response> {
+  try {
+    const upstream = await fetch(GITHUB_LATEST_RELEASE_URL, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "Filetalino-Web",
+      },
+      cf: {
+        cacheTtl: 300,
+        cacheEverything: true,
+      },
+    });
+    if (!upstream.ok) {
+      return Response.json(
+        { error: "Upstream release check failed", status: upstream.status },
+        { status: upstream.status }
+      );
+    }
+    const data = await upstream.json();
+    return Response.json(data, {
+      headers: {
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  } catch {
+    return Response.json({ error: "Failed to fetch release" }, { status: 502 });
+  }
+}

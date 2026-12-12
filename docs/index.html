@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filetalino — Frosted Glass Android File Manager</title>
+  <meta name="description" content="Minimalist Android 17 frosted-glass file manager with LAN + Cloudflare link sharing, unified cloud hub, auto-sort rules, atomic Recycle Bin, and NAS folder counts." />
+  <meta name="theme-color" content="#10151f" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      --accent-dark: #b4c5e4;
+      --accent-ink-dark: #18202c;
+      --accent-light: #4a628a;
+      --accent-ink-light: #ffffff;
+      --accent-glow: 180, 197, 228;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c1018;
+      --orb-1: rgba(var(--accent-glow), 0.22);
+      --orb-2: rgba(94, 129, 172, 0.16);
+      --orb-3: rgba(56, 189, 248, 0.10);
+      --glass-bg: rgba(30, 36, 48, 0.68);
+      --glass-bg-strong: rgba(26, 32, 44, 0.84);
+      --glass-row: rgba(20, 25, 34, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-strong: rgba(255, 255, 255, 0.22);
+      --track: #141820;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --accent: var(--accent-dark);
+      --accent-ink: var(--accent-ink-dark);
+      --accent-soft: rgba(var(--accent-glow), 0.16);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #dde5f0;
+      --orb-1: rgba(var(--accent-glow), 0.34);
+      --orb-2: rgba(148, 163, 184, 0.30);
+      --orb-3: rgba(125, 211, 252, 0.24);
+      --glass-bg: rgba(241, 245, 249, 0.66);
+      --glass-bg-strong: rgba(248, 250, 252, 0.82);
+      --glass-row: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-border-strong: rgba(255, 255, 255, 0.88);
+      --track: #e2e8f0;
+      --text: #162032;
+      --text-muted: #475569;
+      --accent: var(--accent-light);
+      --accent-ink: var(--accent-ink-light);
+      --accent-soft: rgba(74, 98, 138, 0.13);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient Android 17 blurred wallpaper mesh */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+    }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      left: -100px;
+      background: var(--orb-1);
+    }
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 22%;
+      right: -120px;
+      background: var(--orb-2);
+    }
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      left: 28%;
+      background: var(--orb-3);
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Floating Frosted Top Navigation */
+    .topbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      margin-top: 14px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 12px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--track);
+      border: 1px solid var(--glass-border);
+    }
+    .swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease;
+    }
+    .swatch[aria-pressed="true"] {
+      border-color: var(--text);
+      transform: scale(1.14);
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--track);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 56px 0 44px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 750;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+
+    /* Download Card */
+    .download-panel {
+      padding: 18px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 520px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      flex: 1 1 210px;
+    }
+    .btn-secondary {
+      background: var(--track);
+      color: var(--text);
+      border-color: var(--glass-border);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--track);
+      border: 1px solid var(--glass-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+    .notes-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .release-notes {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--track);
+      border: 1px solid var(--glass-border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+    .release-notes.open {
+      display: block;
+    }
+
+    /* Minimalist Android 17 Frosted Phone Mockup */
+    .phone-shell {
+      width: min(350px, 100%);
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 36px;
+      border: 1px solid var(--glass-border-strong);
+      position: relative;
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 2px 8px 10px;
+      font-weight: 600;
+    }
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 12px;
+    }
+    .phone-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .phone-crumb {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    /* Segmented M3 Expressive file list */
+    .seg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+    .seg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      background: var(--glass-row);
+      border: 1px solid var(--glass-border);
+      border-radius: 6px;
+    }
+    .seg-row:first-child {
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+    .seg-row:last-child {
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+    .seg-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .seg-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .seg-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .seg-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .seg-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Android 17 Segmented Pill Progress Modal Mini-Card */
+    .transfer-mini {
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 12px;
+    }
+    .transfer-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      margin-bottom: 8px;
+    }
+    .transfer-head span:last-child {
+      color: var(--text-muted);
+    }
+    .pill-slider {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+    }
+    .pill-active {
+      width: 64%;
+      height: 100%;
+      border-radius: 8px;
+      background: var(--accent);
+    }
+    .pill-handle {
+      width: 3px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .pill-rest {
+      flex: 1;
+      height: 100%;
+      border-radius: 8px;
+      background: var(--track);
+    }
+
+    /* Detached Frosted Bottom Dock + Side FAB */
+    .dock-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .frosted-dock {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      border-radius: 20px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-strong);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .dock-item {
+      padding: 6px 4px;
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+    .dock-item.active {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .frosted-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Features Added Over Original App */
+    .section {
+      padding: 44px 0;
+    }
+    .section-head {
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.025em;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 60ch;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+    }
+    .card.span-2 {
+      grid-column: span 2;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .new-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--track);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+    }
+    .card h3 {
+      margin: 2px 0 0;
+      font-size: 1.06rem;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* Comparison Table */
+    .compare-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--track);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .yes {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .no {
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 34px 0 24px;
+      }
+      .bento {
+        grid-template-columns: 1fr;
+      }
+      .card.span-2 {
+        grid-column: span 1;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container topbar-wrap">
+    <header class="topbar glass">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="Filetalino logo" />
+        <span>Filetalino</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#features">New Features</a>
+        <a class="nav-link" href="#compare">vs Original</a>
+        <a class="nav-link" href="https://github.com/ssbg04/MaterialFiles-ssbg04" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="swatches" role="group" aria-label="Preview accent color">
+          <button class="swatch" style="background:#b4c5e4" data-dark="#b4c5e4" data-light="#4a628a" data-rgb="180,197,228" aria-pressed="true" title="Slate Periwinkle"></button>
+          <button class="swatch" style="background:#5eead4" data-dark="#5eead4" data-light="#0f766e" data-rgb="94,234,212" aria-pressed="false" title="Teal"></button>
+          <button class="swatch" style="background:#86efac" data-dark="#86efac" data-light="#15803d" data-rgb="134,239,172" aria-pressed="false" title="Green"></button>
+          <button class="swatch" style="background:#fcd34d" data-dark="#fcd34d" data-light="#b45309" data-rgb="252,211,77" aria-pressed="false" title="Amber"></button>
+          <button class="swatch" style="background:#fda4af" data-dark="#fda4af" data-light="#be123c" data-rgb="253,164,175" aria-pressed="false" title="Rose"></button>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle light/dark frosted glass" aria-label="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          <span>Android 17 Frosted Glass • Material 3 Expressive</span>
+        </div>
+        <h1>Files, reimagined in frosted glass.</h1>
+        <p class="hero-sub">
+          A modern, minimalist Android file manager built on Material Files — upgraded with live frosted blur, instant LAN &amp; Cloudflare link sharing, unified cloud access, auto-sort rules, and an atomic Recycle Bin.
+        </p>
+
+        <div class="download-panel glass">
+          <div class="cta-row">
+            <a id="downloadBtn" class="btn btn-primary" href="https://github.com/ssbg04/MaterialFiles-ssbg04/releases/latest" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="downloadLabel">Download Latest APK</span>
+            </a>
+            <a id="releasePageBtn" class="btn btn-secondary" href="https://github.com/ssbg04/MaterialFiles-ssbg04/releases/latest" target="_blank" rel="noopener">
+              All Releases
+            </a>
+          </div>
+          <div class="release-meta">
+            <div class="meta-chips">
+              <span id="versionChip" class="meta-chip">Latest Release</span>
+              <span id="sizeChip" class="meta-chip">APK • Android 6.0+</span>
+              <span id="dateChip" class="meta-chip" style="display:none"></span>
+            </div>
+            <button id="notesBtn" class="notes-toggle" type="button" style="display:none">Release notes</button>
+          </div>
+          <div id="releaseNotes" class="release-notes"></div>
+        </div>
+      </div>
+
+      <!-- Minimalist Android 17 UI Preview -->
+      <div class="phone-shell glass" aria-label="Filetalino Android 17 interface preview">
+        <div class="phone-status">
+          <span>Filetalino</span>
+          <span>LAN + Worker • Active</span>
+        </div>
+        <div class="phone-header">
+          <div>
+            <div class="phone-title">Documents</div>
+            <div class="phone-crumb">Internal storage › 3 folders, 48 files</div>
+          </div>
+        </div>
+
+        <div class="seg-list">
+          <div class="seg-row">
+            <div class="seg-left">
+              <div class="seg-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+              </div>
+              <div>
+                <div class="seg-name">Design Assets</div>
+                <div class="seg-sub">24 items</div>
+              </div>
+            </div>
+            <span class="seg-badge">Auto-sort</span>
+          </div>
+
+          <div class="seg-row">
+            <div class="seg-left">
+              <div class="seg-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div>
+                <div class="seg-name">Demo-Reel-4K.mp4</div>
+                <div class="seg-sub">Public + LAN link • PIN</div>
+              </div>
+            </div>
+            <span class="seg-badge">Shared</span>
+          </div>
+
+          <div class="seg-row">
+            <div class="seg-left">
+              <div class="seg-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+              </div>
+              <div>
+                <div class="seg-name">NAS Media Vault</div>
+                <div class="seg-sub">312 items • SMB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-mini">
+          <div class="transfer-head">
+            <strong>Moving 18 files</strong>
+            <span>142 MB/s • 3s left</span>
+          </div>
+          <div class="pill-slider">
+            <div class="pill-active"></div>
+            <div class="pill-handle"></div>
+            <div class="pill-rest"></div>
+          </div>
+        </div>
+
+        <div class="dock-row">
+          <div class="frosted-dock">
+            <div class="dock-item active">Browse</div>
+            <div class="dock-item">Cloud</div>
+            <div class="dock-item">Rules</div>
+          </div>
+          <div class="frosted-fab" aria-hidden="true">+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exclusive Filetalino Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-kicker">Beyond Upstream</div>
+        <h2>Everything added in Filetalino</h2>
+        <p class="section-sub">
+          Every feature below was engineered exclusively for Filetalino and does not exist in the original Material Files app.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="card glass span-2">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <span class="new-pill">Exclusive</span>
+          </div>
+          <h3>LAN + Cloudflare Worker Link Sharing</h3>
+          <p>
+            Share any local file or folder inside Wi-Fi and outside your network simultaneously without uploading to third-party cloud storage. Includes 6-digit PIN restriction, Viewer / Commenter / Editor roles, expiration timers, background Recents persistence, a dedicated Shared Links drawer screen, and a paginated web gallery with photo lightbox, HTTP 206 video &amp; music streaming, PDF, and text viewers.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 15h18"/></svg>
+            </div>
+            <span class="new-pill">Android 17 UI</span>
+          </div>
+          <h3>Frosted Glass &amp; M3 Expressive</h3>
+          <p>
+            Live blur floating dock, segmented list rows, soft-solid tap feedback, 80px window blur dropdowns, and 20 accurate <code>@ColorInt</code> accent palettes.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <span class="new-pill">Cloud Hub</span>
+          </div>
+          <h3>Google Drive, OneDrive &amp; Dropbox</h3>
+          <p>
+            Connected cloud picker sheet in the bottom dock with one-tap Copy Link, Manage Access permissions, live storage quotas, and secretless PKCE OAuth.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <span class="new-pill">Automation</span>
+          </div>
+          <h3>Auto-Sort Rules Engine</h3>
+          <p>
+            Dedicated Rules tab to automatically route downloads and clutter into folders by extension, file type, name pattern, or age — with unsaved-edit back protection.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            </div>
+            <span class="new-pill">Safety</span>
+          </div>
+          <h3>Atomic Recycle Bin &amp; Left-Swipe</h3>
+          <p>
+            Instant O(1) trash and restore with optional permanent-delete confirmation, plus drawer-safe left-only swipe revealing quick Share and Delete actions.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 10h20"/></svg>
+            </div>
+            <span class="new-pill">Workspace</span>
+          </div>
+          <h3>In-App Drawer Tabs &amp; Universal Counts</h3>
+          <p>
+            Switch saved folder tabs directly inside the side drawer, view hidden-aware item counts across Local, Cloud, SMB/NAS, FTP, SFTP &amp; WebDAV, and auto-discover LAN FTP peers.
+          </p>
+        </article>
+
+        <article class="card glass span-2">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <span class="new-pill">Speed &amp; Media</span>
+          </div>
+          <h3>Segmented Transfer Modal, Built-In Viewer &amp; OTA Updates</h3>
+          <p>
+            Hideable copy/move modal with Android 17 segmented pill progress bar, live EMA transfer speed, item count &amp; ETA notifications, always-on built-in image viewer, adaptive <code>w600dp</code> tablet layout, and built-in GitHub release updater.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Side-by-side comparison -->
+    <section id="compare" class="section">
+      <div class="section-head">
+        <div class="section-kicker">Comparison</div>
+        <h2>Filetalino vs. Original Material Files</h2>
+      </div>
+      <div class="compare-wrap glass">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Original Material Files</th>
+              <th>Filetalino</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design Language</td>
+              <td class="no">Classic Material 2 / basic M3</td>
+              <td class="yes">Android 17 Frosted Glass + M3 Expressive</td>
+            </tr>
+            <tr>
+              <td>Local &amp; Outside-Network Link Sharing</td>
+              <td class="no">Not available</td>
+              <td class="yes">LAN HTTP + Cloudflare Worker tunnel (PIN, roles, expiry, media players)</td>
+            </tr>
+            <tr>
+              <td>Cloud Storage Integration</td>
+              <td class="no">Not available</td>
+              <td class="yes">Google Drive, OneDrive &amp; Dropbox + Copy Link &amp; Manage Access</td>
+            </tr>
+            <tr>
+              <td>Auto-Sort File Rules</td>
+              <td class="no">Not available</td>
+              <td class="yes">Built-in Rules tab &amp; folder automation engine</td>
+            </tr>
+            <tr>
+              <td>Recycle Bin &amp; Swipe Gestures</td>
+              <td class="no">Immediate permanent delete only</td>
+              <td class="yes">Atomic O(1) Recycle Bin + drawer-safe left-swipe Share/Delete</td>
+            </tr>
+            <tr>
+              <td>Folder Item Counts</td>
+              <td class="no">None</td>
+              <td class="yes">Local, Cloud, SMB/NAS, FTP, SFTP &amp; WebDAV (hidden-file aware)</td>
+            </tr>
+            <tr>
+              <td>Multi-Tab &amp; LAN FTP Discovery</td>
+              <td class="no">Separate OS tasks / manual FTP IP</td>
+              <td class="yes">In-drawer saved tabs + automatic NSD LAN FTP discovery</td>
+            </tr>
+            <tr>
+              <td>Transfer Progress &amp; OTA Updater</td>
+              <td class="no">Basic notification only</td>
+              <td class="yes">Frosted modal + segmented pill progress, EMA speed/ETA &amp; OTA updater</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span><strong>Filetalino</strong> (<code>com.crischarles.android.files</code>) • GPLv3 Open Source</span>
+    <div>
+      <a href="https://github.com/ssbg04/MaterialFiles-ssbg04" target="_blank" rel="noopener">Source Code</a>
+      &nbsp;•&nbsp;
+      <a href="https://github.com/ssbg04/MaterialFiles-ssbg04/releases" target="_blank" rel="noopener">Releases</a>
+      &nbsp;•&nbsp;
+      <a href="https://github.com/zhanghai/MaterialFiles" target="_blank" rel="noopener">Upstream Credit</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("ft_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        root.setAttribute("data-theme", "light");
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ft_theme", next);
+      });
+
+      const swatches = document.querySelectorAll(".swatch");
+      swatches.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          swatches.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          root.style.setProperty("--accent-dark", btn.dataset.dark);
+          root.style.setProperty("--accent-light", btn.dataset.light);
+          root.style.setProperty("--accent-glow", btn.dataset.rgb);
+        });
+      });
+
+      const notesBtn = document.getElementById("notesBtn");
+      const notesBox = document.getElementById("releaseNotes");
+      notesBtn.addEventListener("click", function () {
+        notesBox.classList.toggle("open");
+      });
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      async function fetchReleaseJson() {
+        try {
+          const localRes = await fetch("/api/release", { headers: { Accept: "application/json" } });
+          if (localRes.ok) {
+            const ct = localRes.headers.get("content-type") || "";
+            if (ct.includes("application/json")) {
+              const data = await localRes.json();
+              if (data && data.tag_name) return data;
+            }
+          }
+        } catch (_) {}
+        const ghRes = await fetch("https://api.github.com/repos/ssbg04/MaterialFiles-ssbg04/releases/latest", {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!ghRes.ok) throw new Error("GitHub API status " + ghRes.status);
+        return ghRes.json();
+      }
+
+      fetchReleaseJson()
+        .then(function (rel) {
+          if (!rel || !rel.tag_name) return;
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const releaseApk =
+            assets.find(function (a) {
+              return a.name && /\.apk$/i.test(a.name) && !/debug/i.test(a.name);
+            }) ||
+            assets.find(function (a) {
+              return a.name && /\.apk$/i.test(a.name);
+            });
+
+          const dlBtn = document.getElementById("downloadBtn");
+          const dlLabel = document.getElementById("downloadLabel");
+          const verChip = document.getElementById("versionChip");
+          const sizeChip = document.getElementById("sizeChip");
+          const dateChip = document.getElementById("dateChip");
+          const relPageBtn = document.getElementById("releasePageBtn");
+
+          verChip.textContent = rel.tag_name;
+          if (rel.html_url) {
+            relPageBtn.href = rel.html_url;
+          }
+          if (releaseApk && releaseApk.browser_download_url) {
+            dlBtn.href = releaseApk.browser_download_url;
+            dlLabel.textContent = "Download APK (" + rel.tag_name + ")";
+            const sz = formatBytes(releaseApk.size);
+            if (sz) sizeChip.textContent = sz + " • Android 6.0+";
+          } else if (rel.html_url) {
+            dlBtn.href = rel.html_url;
+            dlLabel.textContent = "Download " + rel.tag_name;
+          }
+
+          if (rel.published_at) {
+            const d = new Date(rel.published_at);
+            if (!isNaN(d.getTime())) {
+              dateChip.textContent = d.toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+              });
+              dateChip.style.display = "inline-block";
+            }
+          }
+
+          if (rel.body && rel.body.trim()) {
+            notesBox.textContent = rel.body.trim();
+            notesBtn.style.display = "inline-block";
+          }
+        })
+        .catch(function () {
+          // Keep clean fallback link to releases/latest.
+        });
+    })();
+  </script>
+</body>
+</html>
