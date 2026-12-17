@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
 
     steps:
       - name: Checkout code
@@ -116,15 +117,37 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Prune Old Releases (Keep Latest 5)
+      - name: Upload Build Artifacts (1-Day Retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Filetalino-${{ steps.assets.outputs.tag }}
+          path: |
+            release_assets/Filetalino-*.apk
+            release_assets/sha256sums.txt
+          retention-days: 1
+
+      - name: Delete Old Workflow Artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CURRENT_RUN_ID="${{ github.run_id }}"
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
+            | jq -s --arg run_id "$CURRENT_RUN_ID" '[.[].artifacts[]? | select(.expired == false and (.workflow_run.id | tostring) != $run_id)] | .[].id' -r \
+            | while read -r artifact_id; do
+                [ -z "$artifact_id" ] && continue
+                echo "Deleting old artifact id: $artifact_id"
+                gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}" || true
+              done
+
+      - name: Prune Old Releases (Keep Latest 3)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           RELEASES=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100")
-          echo "$RELEASES" | jq -s 'add | sort_by(.created_at) | reverse | .[5:] | .[] | "\(.id)\t\(.tag_name)"' -r | while IFS=$'\t' read -r release_id tag_name; do
+          echo "$RELEASES" | jq -s 'add | sort_by(.published_at // .created_at) | reverse | .[3:] | .[] | "\(.id)\t\(.tag_name)"' -r | while IFS=$'\t' read -r release_id tag_name; do
             [ -z "$release_id" ] && continue
             echo "Deleting old release $tag_name (id: $release_id)"
-            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${release_id}"
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${release_id}" || true
             if [ -n "$tag_name" ]; then
               gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag_name}" || true
             fi
