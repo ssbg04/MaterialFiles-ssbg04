@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Material Files Fork
+ * Copyright (c) 2026 Filetalino
  */
 
 package me.zhanghai.android.files.fileautomation
@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.RecyclerViewDragDropManager
@@ -58,6 +59,13 @@ class FileRuleListFragment : Fragment(), FileRuleListAdapter.Listener {
         activity.setTitle(R.string.settings_file_rule_list_title)
 
         binding.toolbar.inflateMenu(R.menu.file_rule_list)
+        binding.toolbar.menu.add(0, MENU_DRY_RUN_ID, 1, R.string.autosort_dry_run)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+        binding.toolbar.menu.add(0, MENU_SCHEDULE_ID, 2, R.string.autosort_schedule_toggle).apply {
+            isCheckable = true
+            isChecked = AutoSortJobService.isScheduledEnabled()
+            setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+        }
         binding.toolbar.setOnMenuItemClickListener { onMenuItemClick(it) }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(
@@ -88,6 +96,16 @@ class FileRuleListFragment : Fragment(), FileRuleListAdapter.Listener {
         when (item.itemId) {
             R.id.action_run_all -> {
                 runAllRules()
+                true
+            }
+            MENU_DRY_RUN_ID -> {
+                runDryRunPreview()
+                true
+            }
+            MENU_SCHEDULE_ID -> {
+                val next = !item.isChecked
+                item.isChecked = next
+                AutoSortJobService.setScheduledEnabled(requireContext(), next)
                 true
             }
             else -> false
@@ -179,8 +197,48 @@ class FileRuleListFragment : Fragment(), FileRuleListAdapter.Listener {
             if (totalCount > 0) {
                 showToast(getString(R.string.file_rule_matched_files_total, totalCount))
             } else {
-                showToast(R.string.file_rule_no_files_matched_any)
+                showToast(getString(R.string.file_rule_no_files_matched_any))
             }
         }
+    }
+
+    private fun runDryRunPreview() {
+        val rules = Settings.FILE_RULES.valueCompat.filter { it.enabled }
+        if (rules.isEmpty()) {
+            showToast(R.string.file_rule_no_enabled_rules)
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val lines = ArrayList<String>()
+            var total = 0
+            for (rule in rules) {
+                val matches = FileRuleEngine.findMatchingFiles(rule)
+                total += matches.size
+                if (matches.isNotEmpty()) {
+                    val sample = matches.take(3).joinToString(", ") { it.fileName?.toString().orEmpty() }
+                    val more = if (matches.size > 3) " (+${matches.size - 3} more)" else ""
+                    lines += "• ${rule.displayName}: ${matches.size} file(s) -> ${rule.targetDirectory.fileName}\n  $sample$more"
+                }
+            }
+            if (!isAdded) return@launch
+            val msg = if (lines.isEmpty()) {
+                getString(R.string.file_rule_no_files_matched_any)
+            } else {
+                "Total matched: $total file(s)\n\n" + lines.joinToString("\n\n")
+            }
+            val builder = MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.autosort_dry_run)
+                .setMessage(msg)
+                .setNegativeButton(android.R.string.cancel, null)
+            if (total > 0) {
+                builder.setPositiveButton(R.string.file_rule_run_all) { _, _ -> runAllRules() }
+            }
+            builder.show()
+        }
+    }
+
+    companion object {
+        private const val MENU_DRY_RUN_ID = 5101
+        private const val MENU_SCHEDULE_ID = 5102
     }
 }

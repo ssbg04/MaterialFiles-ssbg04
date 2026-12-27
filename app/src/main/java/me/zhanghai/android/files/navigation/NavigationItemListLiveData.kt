@@ -20,8 +20,6 @@ object NavigationItemListLiveData : MediatorLiveData<List<NavigationItem?>>() {
         addSource(StorageVolumeListLiveData) { loadValue() }
         addSource(StandardDirectoriesLiveData) { loadValue() }
         addSource(Settings.BOOKMARK_DIRECTORIES) { loadValue() }
-        addSource(Settings.OPEN_TABS) { loadValue() }
-        addSource(TabManager.activeTabIdLiveData) { loadValue() }
         addSource(GitHubUpdater.availableUpdateLiveData) { loadValue() }
         addSource(RecycleBinManager.itemCountLiveData) { loadValue() }
         addSource(LocalShareManager.linksLiveData) { loadValue() }

@@ -24,6 +24,14 @@
 
     <group android:id="@+id/group_edit">
         <item
+            android:id="@+id/action_copy_to_other_window"
+            android:title="@string/split_action_copy_to_other_short"
+            android:visible="false" />
+        <item
+            android:id="@+id/action_move_to_other_window"
+            android:title="@string/split_action_move_to_other_short"
+            android:visible="false" />
+        <item
             android:id="@+id/action_cut"
             android:title="@string/cut" />
         <item
@@ -53,6 +61,10 @@
         <item
             android:id="@+id/action_create_shortcut"
             android:title="@string/file_item_action_create_shortcut" />
+        <item
+            android:id="@+id/action_move_to_vault"
+            android:title="@string/safe_vault_move_in"
+            android:visible="false" />
         <item
             android:id="@+id/action_properties"
             android:title="@string/file_item_action_properties" />

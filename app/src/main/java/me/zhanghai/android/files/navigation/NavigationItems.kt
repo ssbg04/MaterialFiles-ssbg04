@@ -39,6 +39,8 @@ import me.zhanghai.android.files.storage.CloudServer
 import me.zhanghai.android.files.storage.FileSystemRoot
 import me.zhanghai.android.files.storage.Storage
 import me.zhanghai.android.files.storage.StorageVolumeListLiveData
+import me.zhanghai.android.files.storage.analyzer.StorageAnalyzerActivity
+import me.zhanghai.android.files.vault.SafeVaultActivity
 import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.isMounted
 import me.zhanghai.android.files.util.putArgs
@@ -48,12 +50,6 @@ import me.zhanghai.android.files.util.valueCompat
 val navigationItems: List<NavigationItem?>
     get() =
         mutableListOf<NavigationItem?>().apply {
-            val openTabItems = tabNavigationItems
-            if (openTabItems.isNotEmpty()) {
-                addAll(openTabItems)
-                add(NewTabNavigationItem())
-                add(null)
-            }
             addAll(storageItems)
             if (Environment::class.supportsExternalStorageManager()) {
                 // Starting with R, we can get read/write access to non-primary storage volumes with
@@ -393,8 +389,18 @@ private class BookmarkDirectoryItem(
 }
 
 private val menuItems: List<NavigationItem>
-    @Size(5)
+    @Size(7)
     get() = listOf(
+        IntentMenuItem(
+            R.drawable.device_icon_white_24dp, R.string.storage_analyzer_title,
+            StorageAnalyzerActivity::class.createIntent(),
+            subtitleProvider = { context -> context.getString(R.string.storage_analyzer_subtitle) }
+        ),
+        IntentMenuItem(
+            R.drawable.lock_icon_white_24dp, R.string.safe_vault_title,
+            SafeVaultActivity::class.createIntent(),
+            subtitleProvider = { context -> context.getString(R.string.safe_vault_subtitle) }
+        ),
         IntentMenuItem(
             R.drawable.delete_icon_control_normal_24dp, R.string.recycle_bin_title,
             RecycleBinActivity::class.createIntent(),

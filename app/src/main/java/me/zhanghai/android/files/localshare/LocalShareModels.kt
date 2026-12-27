@@ -43,7 +43,10 @@ data class LocalShareLink(
     val pin: String,
     val expiresAtMillis: Long, // 0L means never expires
     val createdAtMillis: Long,
-    val publicRelayEnabled: Boolean
+    val publicRelayEnabled: Boolean,
+    val viewCount: Int = 0,
+    val downloadCount: Int = 0,
+    val maxDownloads: Int = 0 // 0 means unlimited
 )
 
 /**
@@ -72,7 +75,8 @@ object LocalShareSecurity {
     }
 
     fun isExpired(link: LocalShareLink, nowMillis: Long = System.currentTimeMillis()): Boolean =
-        link.expiresAtMillis > 0L && nowMillis >= link.expiresAtMillis
+        (link.expiresAtMillis > 0L && nowMillis >= link.expiresAtMillis) ||
+            (link.maxDownloads > 0 && link.downloadCount >= link.maxDownloads)
 
     fun canPerform(role: LocalShareRole, action: ShareAction): Boolean =
         when (action) {

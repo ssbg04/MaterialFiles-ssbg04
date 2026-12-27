@@ -29,7 +29,7 @@ import me.zhanghai.android.files.util.getColorByAttr
  * Android 17 Frosted Glass segmented-pill progress indicator: active accent fill, gap + thin
  * vertical bar handle, and recessed dark/light inactive track.
  */
-private class SegmentedPillProgressView(context: Context) : View(context) {
+class SegmentedPillProgressView(context: Context) : View(context) {
     private val activePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val inactivePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()

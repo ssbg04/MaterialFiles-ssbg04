@@ -46,6 +46,20 @@ class LocalShareStore(private val rootDir: File) {
     }
 
     @Synchronized
+    fun recordView(token: String) {
+        val all = readLinks()
+        val target = all.firstOrNull { it.token == token } ?: return
+        writeLinks(all.map { if (it.token == token) target.copy(viewCount = target.viewCount + 1) else it })
+    }
+
+    @Synchronized
+    fun recordDownload(token: String) {
+        val all = readLinks()
+        val target = all.firstOrNull { it.token == token } ?: return
+        writeLinks(all.map { if (it.token == token) target.copy(downloadCount = target.downloadCount + 1) else it })
+    }
+
+    @Synchronized
     fun revoke(token: String): Boolean {
         val all = readLinks()
         val remaining = all.filterNot { it.token == token }
@@ -124,7 +138,10 @@ class LocalShareStore(private val rootDir: File) {
                         pin = unescape(p[7]),
                         expiresAtMillis = p[8].toLongOrNull() ?: 0L,
                         createdAtMillis = p[9].toLongOrNull() ?: 0L,
-                        publicRelayEnabled = p[10] == "1"
+                        publicRelayEnabled = p[10] == "1",
+                        viewCount = p.getOrNull(11)?.toIntOrNull() ?: 0,
+                        downloadCount = p.getOrNull(12)?.toIntOrNull() ?: 0,
+                        maxDownloads = p.getOrNull(13)?.toIntOrNull() ?: 0
                     )
                 }
                 .toList()
@@ -147,7 +164,10 @@ class LocalShareStore(private val rootDir: File) {
                 append(escape(l.pin)).append('\t')
                 append(l.expiresAtMillis).append('\t')
                 append(l.createdAtMillis).append('\t')
-                append(if (l.publicRelayEnabled) "1" else "0").append('\n')
+                append(if (l.publicRelayEnabled) "1" else "0").append('\t')
+                append(l.viewCount).append('\t')
+                append(l.downloadCount).append('\t')
+                append(l.maxDownloads).append('\n')
             }
         }
         val tmp = File(rootDir, "links.tsv.tmp")

@@ -77,6 +77,16 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import android.widget.HorizontalScrollView
+import me.zhanghai.android.files.file.isApk
+import me.zhanghai.android.files.file.isAudio
+import me.zhanghai.android.files.file.isPdf
+import me.zhanghai.android.files.file.isVideo
+import me.zhanghai.android.files.vault.SafeVaultManager
+import me.zhanghai.android.files.viewer.BuiltInViewerRouter
+import java.util.Locale
+import java.util.UUID
 import com.google.android.material.snackbar.Snackbar
 import com.leinardi.android.speeddial.SpeedDialView
 import java8.nio.file.Path
@@ -240,11 +250,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private var transferModalController: TransferProgressModalController? = null
     private var bottomDockContainer: View? = null
     private var syncBottomDockAndFab: (() -> Unit)? = null
+    private val paneInstanceId: String = UUID.randomUUID().toString()
+    private var searchFilterScrollView: HorizontalScrollView? = null
+    private var activeQuickFilter: QuickFilter = QuickFilter.ALL
+
+    private enum class QuickFilter(val label: String) {
+        ALL("All"),
+        PHOTOS("Photos"),
+        VIDEOS("Videos"),
+        AUDIO("Audio"),
+        DOCS("Docs"),
+        APKS("APKs"),
+        RECENT("Recent 7d")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setHasOptionsMenu(true)
+        setHasOptionsMenu(!args.isSecondarySplitPane)
     }
 
     override fun onCreateView(
@@ -268,8 +291,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         navigationFragment.listener = this
         val activity = requireActivity() as AppCompatActivity
-        activity.setTitle(R.string.file_list_title)
-        activity.setSupportActionBar(binding.toolbar)
+        if (!args.isSecondarySplitPane) {
+            activity.setTitle(R.string.file_list_title)
+            activity.setSupportActionBar(binding.toolbar)
+        } else {
+            binding.toolbar.title = getString(R.string.file_list_title)
+            onCreateOptionsMenu(binding.toolbar.menu, activity.menuInflater)
+            onPrepareOptionsMenu(binding.toolbar.menu)
+            binding.toolbar.setOnMenuItemClickListener { onOptionsItemSelected(it) }
+            binding.toolbar.setNavigationOnClickListener {
+                binding.drawerLayout?.openDrawer(GravityCompat.START)
+                if (binding.persistentDrawerLayout != null) {
+                    Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.putValue(
+                        !Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.valueCompat
+                    )
+                }
+            }
+        }
+        setupSearchQuickFilterChips()
         overlayActionMode = OverlayToolbarActionMode(binding.overlayToolbar, binding.toolbar)
         bottomActionMode = PersistentBarLayoutToolbarActionMode(
             binding.persistentBarLayout, binding.bottomBarLayout, binding.bottomToolbar
@@ -605,9 +644,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             onShowHiddenFilesChanged(it)
         }
         viewModel.currentPathLiveData.observe(viewLifecycleOwner) {
-            TabManager.updateActiveTabPath(it)
+            DualWindowCoordinator.notifyPathChanged()
             updateAutoSortBadge()
             checkAutoRunRules(it)
+        }
+        DualWindowCoordinator.syncTickLiveData.observe(viewLifecycleOwner) {
+            if (isAdded) {
+                updateOverlayToolbar()
+            }
         }
         Settings.FILE_RULES.observe(viewLifecycleOwner) {
             updateAutoSortBadge()
@@ -923,6 +967,73 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private fun onSearchViewExpandedChanged(expanded: Boolean) {
         updateViewSortMenuItems()
+        searchFilterScrollView?.isVisible = expanded
+        if (!expanded && activeQuickFilter != QuickFilter.ALL) {
+            activeQuickFilter = QuickFilter.ALL
+            updateAdapterFileList()
+        }
+    }
+
+    private fun setupSearchQuickFilterChips() {
+        val context = requireContext()
+        val chipGroup = ChipGroup(context).apply {
+            isSingleSelection = true
+            isSelectionRequired = true
+            val padH = context.dpToDimensionPixelSize(12)
+            setPadding(padH, 0, padH, context.dpToDimensionPixelSize(6))
+        }
+        for (filter in QuickFilter.entries) {
+            val chip = Chip(context).apply {
+                id = View.generateViewId()
+                text = filter.label
+                isCheckable = true
+                isChecked = filter == QuickFilter.ALL
+                setOnClickListener {
+                    activeQuickFilter = filter
+                    updateAdapterFileList()
+                }
+            }
+            chipGroup.addView(chip)
+        }
+        val scroll = HorizontalScrollView(context).apply {
+            isHorizontalScrollBarEnabled = false
+            isVisible = viewModel.isSearchViewExpanded
+            addView(chipGroup)
+        }
+        searchFilterScrollView = scroll
+        binding.appBarLayout.addView(scroll)
+    }
+
+    private fun matchesQuickFilter(file: FileItem, filter: QuickFilter): Boolean {
+        if (filter == QuickFilter.ALL) return true
+        val mime = file.mimeType
+        val ext = file.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+        return when (filter) {
+            QuickFilter.ALL -> true
+            QuickFilter.PHOTOS -> mime.isImage
+            QuickFilter.VIDEOS -> mime.isVideo
+            QuickFilter.AUDIO -> mime.isAudio
+            QuickFilter.DOCS -> mime.isPdf || ext in setOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "md", "csv")
+            QuickFilter.APKS -> mime.isApk || ext in setOf("apk", "apks", "xapk")
+            QuickFilter.RECENT -> {
+                val cutoff = System.currentTimeMillis() - 7L * 24L * 60L * 60L * 1000L
+                file.attributes.lastModifiedTime().toMillis() >= cutoff
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        DualWindowCoordinator.register(
+            id = paneInstanceId,
+            pathProvider = { if (viewModel.currentPathLiveData.value != null) viewModel.currentPath else null },
+            reloadAction = { if (isAdded) viewModel.reload() }
+        )
+    }
+
+    override fun onStop() {
+        DualWindowCoordinator.unregister(paneInstanceId)
+        super.onStop()
     }
 
     private fun onFileListChanged(stateful: Stateful<List<FileItem>>) {
@@ -1092,6 +1203,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         if (!Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat) {
             files = files.filterNot { it.isHidden }
         }
+        if (activeQuickFilter != QuickFilter.ALL) {
+            files = files.filter { matchesQuickFilter(it, activeQuickFilter) }
+        }
         adapter.replaceListAndIsSearching(files, viewModel.searchState.isSearching)
     }
 
@@ -1131,9 +1245,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun openInNewTask(path: Path) {
-        TabManager.openNewTab(path)
-        navigateToRoot(path)
-        showToast(R.string.navigation_tab_opened)
+        val host = activity as? FileListActivity
+        if (host != null) {
+            host.openSplitPane(path)
+        } else {
+            startActivitySafe(FileListActivity.createViewIntent(path).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
     }
 
     private fun onPickOptionsChanged(pickOptions: PickOptions?) {
@@ -1250,6 +1367,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             menu.findItem(R.id.action_extract).isVisible = areAllFilesArchiveFiles
             val isCurrentPathReadOnly = viewModel.currentPath.fileSystem.isReadOnly
             menu.findItem(R.id.action_archive).isVisible = !isCurrentPathReadOnly
+            val otherLabel = getOtherWindowFolderLabel()
+            menu.findItem(R.id.action_copy_to_other_window)?.apply {
+                isVisible = otherLabel != null
+                if (otherLabel != null) title = getString(R.string.split_action_copy_to_other, otherLabel)
+            }
+            menu.findItem(R.id.action_move_to_other_window)?.apply {
+                isVisible = otherLabel != null && !isAnyFileReadOnly
+                if (otherLabel != null) title = getString(R.string.split_action_move_to_other, otherLabel)
+            }
         }
         if (!overlayActionMode.isActive) {
             binding.appBarLayout.setExpanded(true)
@@ -1281,6 +1407,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
             R.id.action_cut -> {
                 cutFiles(viewModel.selectedFiles)
+                true
+            }
+            R.id.action_copy_to_other_window -> {
+                transferFilesToOtherWindow(viewModel.selectedFiles, move = false)
+                true
+            }
+            R.id.action_move_to_other_window -> {
+                transferFilesToOtherWindow(viewModel.selectedFiles, move = true)
                 true
             }
             R.id.action_copy -> {
@@ -1638,15 +1772,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun openFileWithIntent(file: FileItem, withChooser: Boolean) {
         val path = file.path
         val mimeType = file.mimeType
-        if (mimeType.isImage && !withChooser) {
-            val intent = ImageViewerActivity::class.createIntent()
-                .setAction(Intent.ACTION_VIEW)
-                .apply {
-                    extraPath = path
-                    maybeAddImageViewerActivityExtras(this, path, mimeType)
-                }
-            startActivitySafe(intent)
-            return
+        if (!withChooser && !path.isArchivePath) {
+            val builtIn = BuiltInViewerRouter.createBuiltInIntent(path, mimeType) { intent ->
+                maybeAddImageViewerActivityExtras(intent, path, mimeType)
+            }
+            if (builtIn != null) {
+                startActivitySafe(builtIn)
+                return
+            }
         }
         if (path.isArchivePath) {
             FileJobService.open(path, mimeType, withChooser, requireContext())
@@ -2190,8 +2323,54 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 PackageManager.PERMISSION_GRANTED
     }
 
+    override fun getOtherWindowFolderLabel(): String? {
+        val otherPath = DualWindowCoordinator.getOtherWindowPath(paneInstanceId) ?: return null
+        if (viewModel.currentPathLiveData.value == otherPath) {
+            // Still allow cross-window transfer even if pointing at same or different dir; show clear name.
+        }
+        return otherPath.fileName?.toString()?.ifEmpty { null } ?: otherPath.toUserFriendlyString()
+    }
+
+    override fun copyFileToOtherWindow(file: FileItem) {
+        transferFilesToOtherWindow(fileItemSetOf(file), move = false)
+    }
+
+    override fun moveFileToOtherWindow(file: FileItem) {
+        transferFilesToOtherWindow(fileItemSetOf(file), move = true)
+    }
+
+    private fun transferFilesToOtherWindow(files: FileItemSet, move: Boolean) {
+        val targetDir = DualWindowCoordinator.getOtherWindowPath(paneInstanceId) ?: return
+        val sources = files.map { it.path }
+        if (sources.isEmpty()) return
+        if (move) {
+            FileJobService.move(sources, targetDir, requireContext())
+        } else {
+            FileJobService.copy(sources, targetDir, requireContext())
+        }
+        viewModel.clearSelectedFiles()
+        progressHandler.postDelayed({
+            DualWindowCoordinator.reloadOtherWindow(paneInstanceId)
+            if (isAdded) viewModel.reload()
+        }, 700L)
+    }
+
+    override fun moveFileToSafeVault(file: FileItem) {
+        if (!file.path.isLinuxPath) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val entry = withContext(Dispatchers.IO) {
+                SafeVaultManager.lockFile(file.path.toFile())
+            }
+            if (!isAdded) return@launch
+            if (entry != null) {
+                showToast(R.string.safe_vault_moved_toast)
+                viewModel.reload()
+            }
+        }
+    }
+
     @Parcelize
-    class Args(val intent: Intent) : ParcelableArgs
+    class Args(val intent: Intent, val isSecondarySplitPane: Boolean = false) : ParcelableArgs
 
     private class Binding private constructor(
         val root: View,

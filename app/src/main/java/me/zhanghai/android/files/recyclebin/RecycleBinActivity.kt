@@ -112,7 +112,9 @@ class RecycleBinActivity : AppActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, MENU_EMPTY_ID, 0, R.string.recycle_bin_empty_action)
+        menu.add(0, MENU_AUTO_EXPIRE_ID, 0, R.string.recycle_bin_auto_expire)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
+        menu.add(0, MENU_EMPTY_ID, 1, R.string.recycle_bin_empty_action)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         return true
     }
@@ -125,6 +127,10 @@ class RecycleBinActivity : AppActivity() {
             }
             MENU_EMPTY_ID -> {
                 confirmEmptyTrash()
+                true
+            }
+            MENU_AUTO_EXPIRE_ID -> {
+                showAutoExpireDialog()
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -340,7 +346,24 @@ class RecycleBinActivity : AppActivity() {
         }
     }
 
+    private fun showAutoExpireDialog() {
+        val options = arrayOf("7 days", "30 days (Default)", "Never")
+        val values = intArrayOf(7, 30, 0)
+        val current = RecycleBinManager.getAutoExpireDays()
+        val checked = values.indexOfFirst { it == current }.let { if (it >= 0) it else 1 }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.recycle_bin_auto_expire_title)
+            .setSingleChoiceItems(options, checked) { dlg, which ->
+                RecycleBinManager.setAutoExpireDays(values[which])
+                loadItems()
+                dlg.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     companion object {
         private const val MENU_EMPTY_ID = 1001
+        private const val MENU_AUTO_EXPIRE_ID = 1002
     }
 }

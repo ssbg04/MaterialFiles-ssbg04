@@ -253,6 +253,37 @@ object LocalShareManageSheet {
         }
         content.addView(expiryGroup)
 
+        // Download limit (Unlimited / Burn after 1 / 5 / 25)
+        content.addView(divider(context))
+        content.addView(sectionHeader(context, R.string.local_share_max_downloads_label))
+        val dlLimitGroup = RadioGroup(context).apply { orientation = RadioGroup.VERTICAL }
+        val dlOptions = listOf(
+            R.string.local_share_max_downloads_unlimited to 0,
+            R.string.local_share_max_downloads_1 to 1,
+            R.string.local_share_max_downloads_5 to 5,
+            R.string.local_share_max_downloads_25 to 25
+        )
+        val dlIdMap = mutableMapOf<Int, Int>()
+        for ((resId, maxDl) in dlOptions) {
+            val rb = RadioButton(context).apply {
+                id = View.generateViewId()
+                text = context.getString(resId)
+            }
+            dlIdMap[rb.id] = maxDl
+            dlLimitGroup.addView(rb)
+            if (currentLink.maxDownloads == maxDl) {
+                dlLimitGroup.check(rb.id)
+            }
+        }
+        if (dlLimitGroup.checkedRadioButtonId == -1) {
+            dlLimitGroup.check(dlLimitGroup.getChildAt(0).id)
+        }
+        dlLimitGroup.setOnCheckedChangeListener { _, checkedId ->
+            val limit = dlIdMap[checkedId] ?: return@setOnCheckedChangeListener
+            persistAndSync(currentLink.copy(maxDownloads = limit))
+        }
+        content.addView(dlLimitGroup)
+
         // Outside network (Cloudflare Worker relay)
         content.addView(divider(context))
         val relaySwitch = MaterialSwitch(context).apply {
@@ -357,6 +388,26 @@ object LocalShareManageSheet {
                 context.showToast(R.string.cloud_link_copied)
             }
         }
+        val qrBtn = MaterialButton(
+            context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle
+        ).apply {
+            text = context.getString(R.string.local_share_qr_code)
+            minHeight = context.dpToDimensionPixelSize(44)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = context.dpToDimensionPixelSize(8) }
+            setOnClickListener {
+                val activeUrl = if (currentLink.publicRelayEnabled) {
+                    LocalShareService.getPublicShareUrl(currentLink.token)
+                        ?: LocalShareService.getLanShareUrl(currentLink.token)
+                } else {
+                    LocalShareService.getLanShareUrl(currentLink.token)
+                }
+                QrCodeGenerator.showQrDialog(context, displayName, activeUrl)
+            }
+        }
+        content.addView(qrBtn)
         content.addView(copyLanBtn)
 
         val lanObserver = Observer<Boolean> { updatePreview() }

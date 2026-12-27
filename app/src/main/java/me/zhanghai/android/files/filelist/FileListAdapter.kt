@@ -388,9 +388,24 @@ class FileListAdapter(
         itemView.setTag(R.id.a11y_action_share_tag, shareActionId)
         val isArchivePath = path.isArchivePath
         val supportsLinkShare = path.isCloudPath || path.isLinuxPath
+        val otherWindowLabel = listener.getOtherWindowFolderLabel()
         menu.setGroupDividerEnabledCompat(true)
         menu.findItem(R.id.action_copy_link).isVisible = supportsLinkShare
         menu.findItem(R.id.action_manage_access).isVisible = supportsLinkShare
+        menu.findItem(R.id.action_copy_to_other_window)?.apply {
+            isVisible = otherWindowLabel != null
+            if (otherWindowLabel != null) {
+                title = itemView.context.getString(R.string.split_action_copy_to_other, otherWindowLabel)
+            }
+        }
+        menu.findItem(R.id.action_move_to_other_window)?.apply {
+            isVisible = otherWindowLabel != null && !isReadOnly
+            if (otherWindowLabel != null) {
+                title = itemView.context.getString(R.string.split_action_move_to_other, otherWindowLabel)
+            }
+        }
+        menu.findItem(R.id.action_move_to_vault)?.isVisible =
+            path.isLinuxPath && !isDirectory && !isReadOnly
         menu.findItem(R.id.action_copy)
             .setTitle(if (isArchivePath) R.string.file_item_action_extract else R.string.copy)
         menu.findItem(R.id.action_delete).isVisible = !isReadOnly
@@ -402,6 +417,18 @@ class FileListAdapter(
             when (it.itemId) {
                 R.id.action_open_with -> {
                     listener.openFileWith(file)
+                    true
+                }
+                R.id.action_copy_to_other_window -> {
+                    listener.copyFileToOtherWindow(file)
+                    true
+                }
+                R.id.action_move_to_other_window -> {
+                    listener.moveFileToOtherWindow(file)
+                    true
+                }
+                R.id.action_move_to_vault -> {
+                    listener.moveFileToSafeVault(file)
                     true
                 }
                 R.id.action_cut -> {
@@ -560,5 +587,9 @@ class FileListAdapter(
         fun addBookmark(file: FileItem)
         fun createShortcut(file: FileItem)
         fun showPropertiesDialog(file: FileItem)
+        fun getOtherWindowFolderLabel(): String?
+        fun copyFileToOtherWindow(file: FileItem)
+        fun moveFileToOtherWindow(file: FileItem)
+        fun moveFileToSafeVault(file: FileItem)
     }
 }

@@ -5,8 +5,10 @@ on:
     branches:
       - master
       - main
-    tags:
-      - 'v*'
+    paths-ignore:
+      - 'docs/**'
+      - 'cloudflare-share-worker/**'
+      - '**.md'
   release:
     types: [published]
   workflow_dispatch:
@@ -96,8 +98,15 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           mkdir -p release_assets
 
-          cp app/build/outputs/apk/release/app-release.apk "release_assets/Filetalino-${TAG}.apk"
-          cp app/build/outputs/apk/debug/app-debug.apk "release_assets/Filetalino-${TAG}-debug.apk"
+          UNIVERSAL_APK=$(ls app/build/outputs/apk/release/*universal*release*.apk 2>/dev/null | head -n 1 || echo "app/build/outputs/apk/release/app-release.apk")
+          ARM64_APK=$(ls app/build/outputs/apk/release/*arm64-v8a*release*.apk 2>/dev/null | head -n 1 || true)
+          DEBUG_APK=$(ls app/build/outputs/apk/debug/*universal*debug*.apk 2>/dev/null | head -n 1 || echo "app/build/outputs/apk/debug/app-debug.apk")
+
+          cp "$UNIVERSAL_APK" "release_assets/Filetalino-${TAG}.apk"
+          if [ -n "$ARM64_APK" ] && [ -f "$ARM64_APK" ]; then
+            cp "$ARM64_APK" "release_assets/Filetalino-${TAG}-arm64-v8a.apk"
+          fi
+          cp "$DEBUG_APK" "release_assets/Filetalino-${TAG}-debug.apk"
 
           cd release_assets
           sha256sum Filetalino-*.apk > sha256sums.txt

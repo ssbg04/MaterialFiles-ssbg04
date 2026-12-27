@@ -6,9 +6,12 @@ package me.zhanghai.android.files.localshare
 
 import java.io.File
 import java.io.FileInputStream
+import java.io.FileOutputStream
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.Locale
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 data class SimpleHttpRequest(
     val method: String,
@@ -121,8 +124,22 @@ class LocalShareRequestHandler(
         val relPath = queryParams["p"].orEmpty()
         val page = (queryParams["page"]?.toIntOrNull() ?: 1).coerceAtLeast(1)
         return when (action) {
-            "" -> renderMainPage(link, rootFile, relPath, page)
-            "raw" -> handleFileResponse(request, rootFile, relPath, inline = false, maxRangeChunkBytes)
+            "" -> {
+                store.recordView(link.token)
+                renderMainPage(link, rootFile, relPath, page)
+            }
+            "raw" -> {
+                if (isInitialDownloadRequest(request.headers)) {
+                    store.recordDownload(link.token)
+                }
+                handleFileResponse(request, rootFile, relPath, inline = false, maxRangeChunkBytes)
+            }
+            "zip" -> {
+                if (isInitialDownloadRequest(request.headers)) {
+                    store.recordDownload(link.token)
+                }
+                handleFolderZip(request, link, rootFile, relPath, maxRangeChunkBytes)
+            }
             "view" -> handleFileResponse(request, rootFile, relPath, inline = true, maxRangeChunkBytes)
             "text" -> handleTextPreview(rootFile, relPath)
             "thumb" -> handleThumbnail(rootFile, relPath)
@@ -165,20 +182,83 @@ class LocalShareRequestHandler(
         return SimpleHttpResponse.text(200, text)
     }
 
+    private fun isInitialDownloadRequest(headers: Map<String, String>): Boolean {
+        val range = headers.entries.firstOrNull { it.key.equals("range", ignoreCase = true) }?.value?.trim()
+            ?: return true
+        return range.startsWith("bytes=0-", ignoreCase = true)
+    }
+
+    private fun handleFolderZip(
+        request: SimpleHttpRequest,
+        link: LocalShareLink,
+        rootFile: File,
+        relPath: String,
+        maxRangeChunkBytes: Long
+    ): SimpleHttpResponse {
+        val target = if (rootFile.isDirectory) {
+            LocalShareSecurity.resolveSafeChild(rootFile, relPath)
+        } else {
+            null
+        }
+        if (target == null || !target.exists() || !target.isDirectory) {
+            return SimpleHttpResponse.text(400, "Target is not a directory")
+        }
+        val zipCacheDir = File(System.getProperty("java.io.tmpdir"), "filetalino_share_zips").apply { mkdirs() }
+        val safeBase = target.name.ifEmpty { link.displayName }.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val zipFile = File(zipCacheDir, "${link.token}_${safeBase}.zip")
+        val latestMod = target.lastModified()
+        if (!zipFile.exists() || zipFile.lastModified() < latestMod) {
+            ZipOutputStream(FileOutputStream(zipFile)).use { zos ->
+                addDirToZip(target, target, zos)
+            }
+        }
+        return handleFileResponse(
+            request = request,
+            rootFile = zipFile,
+            relPath = "",
+            inline = false,
+            maxRangeChunkBytes = maxRangeChunkBytes,
+            overrideDownloadName = "$safeBase.zip"
+        )
+    }
+
+    private fun addDirToZip(baseDir: File, current: File, zos: ZipOutputStream) {
+        val children = current.listFiles().orEmpty()
+        val buf = ByteArray(32 * 1024)
+        for (child in children) {
+            val rel = child.relativeTo(baseDir).invariantSeparatorsPath
+            if (child.isDirectory) {
+                addDirToZip(baseDir, child, zos)
+            } else if (child.isFile) {
+                zos.putNextEntry(ZipEntry(rel))
+                FileInputStream(child).use { fis ->
+                    while (true) {
+                        val n = fis.read(buf)
+                        if (n <= 0) break
+                        zos.write(buf, 0, n)
+                    }
+                }
+                zos.closeEntry()
+            }
+        }
+    }
+
     private fun handleFileResponse(
         request: SimpleHttpRequest,
         rootFile: File,
         relPath: String,
         inline: Boolean,
-        maxRangeChunkBytes: Long
+        maxRangeChunkBytes: Long,
+        overrideDownloadName: String? = null
     ): SimpleHttpResponse {
         val target = if (rootFile.isFile) rootFile else LocalShareSecurity.resolveSafeChild(rootFile, relPath)
         if (target == null || !target.exists() || !target.isFile) {
             return SimpleHttpResponse.text(404, "File not found")
         }
         val totalLength = target.length()
-        val mime = guessMimeType(target.name)
-        val safeName = target.name.replace("\"", "_")
+        val downloadName = overrideDownloadName ?: target.name
+        val mime = guessMimeType(downloadName)
+        val safeName = downloadName.replace("\"", "_")
         val disposition = if (inline) "inline; filename=\"$safeName\"" else "attachment; filename=\"$safeName\""
 
         val rangeHeader = request.headers.entries
@@ -211,10 +291,9 @@ class LocalShareRequestHandler(
             )
         }
 
-        // For inline video/audio over a chunk-capped relay without Range header, return initial 206 slice.
-        if (inline && (isVideoFile(target.name) || isAudioFile(target.name)) &&
-            totalLength > maxRangeChunkBytes && maxRangeChunkBytes > 0L
-        ) {
+        // For any file larger than a chunk-capped relay without a Range header, return initial 206 slice
+        // so both browser media players and the Cloudflare Worker streaming downloader can fetch chunks.
+        if (totalLength > maxRangeChunkBytes && maxRangeChunkBytes in 1L until Long.MAX_VALUE) {
             val end = (maxRangeChunkBytes - 1L).coerceAtMost(totalLength - 1L)
             return SimpleHttpResponse(
                 status = 206,
@@ -429,7 +508,17 @@ class LocalShareRequestHandler(
         val body = buildString {
             append("<div class='card'>")
             append("<div class='title-row'><h2>").append(escapeHtml(link.displayName)).append("</h2>")
-            append("<span class='badge'>").append(link.role.name).append("</span></div>")
+            append("<div><span class='badge'>").append(link.role.name).append("</span>")
+            if (target.isDirectory) {
+                val zipHref = if (relPath.isEmpty()) {
+                    "/s/${link.token}/zip"
+                } else {
+                    "/s/${link.token}/zip?p=${URLEncoder.encode(relPath, "UTF-8")}"
+                }
+                append(" <a class='sm-btn' style='margin-left:6px' href='").append(zipHref)
+                    .append("'>Download ZIP</a>")
+            }
+            append("</div></div>")
 
             if (target.isFile) {
                 val viewUrl = "/s/${link.token}/view"

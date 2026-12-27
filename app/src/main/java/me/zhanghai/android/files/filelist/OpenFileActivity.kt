@@ -18,6 +18,7 @@ import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.util.createViewIntent
 import me.zhanghai.android.files.util.extraPath
 import me.zhanghai.android.files.util.startActivitySafe
+import me.zhanghai.android.files.viewer.BuiltInViewerRouter
 
 class OpenFileActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +34,13 @@ class OpenFileActivity : AppActivity() {
     }
 
     private fun openFile(path: Path, mimeType: MimeType) {
+        if (!path.isArchivePath) {
+            val builtIn = BuiltInViewerRouter.createBuiltInIntent(path, mimeType)
+            if (builtIn != null) {
+                startActivitySafe(builtIn)
+                return
+            }
+        }
         if (path.isArchivePath) {
             FileJobService.open(path, mimeType, false, this)
         } else {

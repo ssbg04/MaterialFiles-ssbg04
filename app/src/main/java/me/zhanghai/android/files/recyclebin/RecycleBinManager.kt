@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import java8.nio.file.Path
 import me.zhanghai.android.files.app.application
+import me.zhanghai.android.files.app.defaultSharedPreferences
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 import java.io.File
 import java.util.UUID
@@ -111,6 +112,28 @@ class RecycleBinStore(private val rootDir: File) {
         }
         writeIndex(emptyList())
         return count
+    }
+
+    @Synchronized
+    fun purgeOlderThan(maxAgeMillis: Long, nowMillis: Long = System.currentTimeMillis()): Int {
+        if (maxAgeMillis <= 0L) return 0
+        val current = readIndex()
+        val keep = ArrayList<RecycleBinItem>(current.size)
+        var purged = 0
+        for (item in current) {
+            if (nowMillis - item.deletedAtMillis >= maxAgeMillis) {
+                val f = File(itemsDir, item.trashedName)
+                if (!f.exists() || f.deleteRecursively()) {
+                    purged++
+                }
+            } else {
+                keep.add(item)
+            }
+        }
+        if (purged > 0) {
+            writeIndex(keep)
+        }
+        return purged
     }
 
     private fun resolveUniqueTarget(desired: File): File {
@@ -290,6 +313,28 @@ object RecycleBinManager {
         refreshCount()
         return count
     }
+
+    fun getAutoExpireDays(): Int =
+        try {
+            defaultSharedPreferences.getInt(PREF_AUTO_EXPIRE_DAYS, 30)
+        } catch (_: Exception) {
+            30
+        }
+
+    fun setAutoExpireDays(days: Int) {
+        defaultSharedPreferences.edit().putInt(PREF_AUTO_EXPIRE_DAYS, days).apply()
+        purgeExpiredIfNeeded()
+    }
+
+    fun purgeExpiredIfNeeded() {
+        val days = getAutoExpireDays()
+        if (days > 0) {
+            store.purgeOlderThan(days * 24L * 60L * 60L * 1000L)
+        }
+        refreshCount()
+    }
+
+    private const val PREF_AUTO_EXPIRE_DAYS = "pref_recycle_bin_auto_expire_days"
 
     fun getSummaryCount(context: Context): String {
         val count = _itemCountLiveData.value ?: 0

@@ -64,6 +64,23 @@
         <item name="searchViewStyle">@style/Widget.AppCompat.SearchView.ActionBar</item>
     </style>
 
+    <style name="Widget.MaterialFiles.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.PopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.ListPopupWindow" parent="Widget.Material3.PopupMenu.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.PopupWindow.TextSelectHandle" parent="@android:style/Widget.PopupWindow">
+        <item name="android:popupBackground">@android:color/transparent</item>
+        <item name="android:popupElevation">0dp</item>
+    </style>
+
     <style name="ThemeOverlay.MaterialFiles.ActionBarPopup" parent="">
         <item name="colorControlNormal">?android:textColorSecondary</item>
         <item name="searchViewStyle">@style/Widget.AppCompat.SearchView</item>

@@ -215,7 +215,12 @@ class SharedLinksActivity : AppActivity() {
             }
             val scopeLabel = if (link.publicRelayEnabled) "Public" else "LAN"
             val expiryLabel = formatRemaining(link.expiresAtMillis)
-            binding.descriptionText.text = "$roleLabel • $accessLabel • $scopeLabel • $expiryLabel"
+            val statsLabel = if (link.maxDownloads > 0) {
+                "${link.viewCount}v • ${link.downloadCount}/${link.maxDownloads} dl"
+            } else {
+                "${link.viewCount}v • ${link.downloadCount} dl"
+            }
+            binding.descriptionText.text = "$roleLabel • $accessLabel • $scopeLabel • $statsLabel • $expiryLabel"
 
             binding.appIconBadgeImage.isVisible = false
             binding.badgeImage.isVisible = false
@@ -248,12 +253,23 @@ class SharedLinksActivity : AppActivity() {
             binding.menuButton.setOnClickListener { anchor ->
                 PopupMenu(context, anchor).apply {
                     menu.add(0, ACTION_COPY, 0, R.string.cloud_action_copy_link)
-                    menu.add(0, ACTION_MANAGE, 1, R.string.cloud_action_manage_access)
-                    menu.add(0, ACTION_REVOKE, 2, R.string.local_share_revoke)
+                    menu.add(0, ACTION_QR, 1, R.string.local_share_qr_code)
+                    menu.add(0, ACTION_MANAGE, 2, R.string.cloud_action_manage_access)
+                    menu.add(0, ACTION_REVOKE, 3, R.string.local_share_revoke)
                     setOnMenuItemClickListener { menuItem ->
                         when (menuItem.itemId) {
                             ACTION_COPY -> {
                                 onCopy(link)
+                                true
+                            }
+                            ACTION_QR -> {
+                                val url = if (link.publicRelayEnabled) {
+                                    LocalShareService.getPublicShareUrl(link.token)
+                                        ?: LocalShareService.getLanShareUrl(link.token)
+                                } else {
+                                    LocalShareService.getLanShareUrl(link.token)
+                                }
+                                QrCodeGenerator.showQrDialog(context, link.displayName, url)
                                 true
                             }
                             ACTION_MANAGE -> {
@@ -313,6 +329,7 @@ class SharedLinksActivity : AppActivity() {
             private const val ACTION_COPY = 1
             private const val ACTION_MANAGE = 2
             private const val ACTION_REVOKE = 3
+            private const val ACTION_QR = 4
             private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif")
             private val VIDEO_EXTENSIONS = setOf("mp4", "m4v", "webm", "mkv", "mov", "3gp", "avi")
             private val AUDIO_EXTENSIONS = setOf("mp3", "m4a", "aac", "wav", "ogg", "opus", "flac")

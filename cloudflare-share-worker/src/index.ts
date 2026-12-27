@@ -75,7 +75,6 @@ export class ShareRelayDO extends DurableObject<Env> {
     }
 
     const hostSocket = hostSockets[hostSockets.length - 1];
-    const requestId = crypto.randomUUID();
     const rawBody =
       request.method === "GET" || request.method === "HEAD"
         ? new Uint8Array(0)
@@ -94,6 +93,70 @@ export class ShareRelayDO extends DurableObject<Env> {
       }
     });
 
+    const clientSentRange = request.headers.has("Range");
+    const firstResp = await this.forwardToHost(hostSocket, request, url, headersObj, rawBody);
+
+    // Stream remaining Range slices transparently when browser requested a full file download (>4 MB)
+    // and host returned an initial 206 Partial Content slice.
+    if (!clientSentRange && firstResp.status === 206 && request.method === "GET") {
+      const cr = firstResp.headers.get("Content-Range") ?? "";
+      const m = cr.match(/^bytes\s+0-(\d+)\/(\d+)$/i);
+      if (m) {
+        const firstEnd = Number(m[1]);
+        const totalSize = Number(m[2]);
+        if (totalSize > firstEnd + 1) {
+          const firstChunk = new Uint8Array(await firstResp.arrayBuffer());
+          const outHeaders = new Headers(firstResp.headers);
+          outHeaders.delete("Content-Range");
+          outHeaders.set("Content-Length", String(totalSize));
+          const doSelf = this;
+          const stream = new ReadableStream<Uint8Array>({
+            async start(controller) {
+              controller.enqueue(firstChunk);
+              let nextStart = firstEnd + 1;
+              while (nextStart < totalSize) {
+                const nextEnd = Math.min(nextStart + 4 * 1024 * 1024 - 1, totalSize - 1);
+                const sock = doSelf.ctx.getWebSockets("host").at(-1);
+                if (!sock) {
+                  controller.error(new Error("Host disconnected"));
+                  return;
+                }
+                const rangeHeaders = { ...headersObj, range: `bytes=${nextStart}-${nextEnd}` };
+                const sliceResp = await doSelf.forwardToHost(
+                  sock,
+                  request,
+                  url,
+                  rangeHeaders,
+                  new Uint8Array(0)
+                );
+                if (sliceResp.status !== 206 && sliceResp.status !== 200) {
+                  controller.error(new Error(`Unexpected slice status ${sliceResp.status}`));
+                  return;
+                }
+                const chunk = new Uint8Array(await sliceResp.arrayBuffer());
+                if (chunk.byteLength === 0) break;
+                controller.enqueue(chunk);
+                nextStart += chunk.byteLength;
+              }
+              controller.close();
+            },
+          });
+          return new Response(stream, { status: 200, headers: outHeaders });
+        }
+      }
+    }
+
+    return firstResp;
+  }
+
+  private forwardToHost(
+    hostSocket: WebSocket,
+    request: Request,
+    url: URL,
+    headersObj: Record<string, string>,
+    rawBody: Uint8Array
+  ): Promise<Response> {
+    const requestId = crypto.randomUUID();
     const payload = JSON.stringify({
       type: "http_request",
       id: requestId,

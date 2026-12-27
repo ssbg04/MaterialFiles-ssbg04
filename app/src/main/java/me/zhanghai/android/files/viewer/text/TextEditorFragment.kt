@@ -6,6 +6,7 @@
 package me.zhanghai.android.files.viewer.text
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Menu
@@ -14,9 +15,11 @@ import android.view.MenuItem
 import android.view.SubMenu
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -53,6 +56,13 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
     private var isSettingText = false
+    private var markdownWebView: WebView? = null
+    private var isMarkdownPreview = false
+    private val isMarkdownFile: Boolean
+        get() {
+            val n = if (this::argsFile.isInitialized) argsFile.fileName?.toString().orEmpty() else ""
+            return n.endsWith(".md", ignoreCase = true) || n.endsWith(".markdown", ignoreCase = true)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -138,6 +148,10 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
         super.onCreateOptionsMenu(menu, inflater)
 
         menuBinding = MenuBinding.inflate(menu, inflater)
+        if (isMarkdownFile) {
+            menu.add(0, MENU_MARKDOWN_TOGGLE, 0, R.string.viewer_markdown_preview)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+        }
     }
 
     override fun onPrepareOptionsMenu(menu: Menu) {
@@ -145,10 +159,17 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
 
         updateSaveMenuItem()
         updateEncodingMenuItems()
+        menu.findItem(MENU_MARKDOWN_TOGGLE)?.setTitle(
+            if (isMarkdownPreview) R.string.viewer_markdown_edit else R.string.viewer_markdown_preview
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
+            MENU_MARKDOWN_TOGGLE -> {
+                toggleMarkdownPreview()
+                true
+            }
             R.id.action_save -> {
                 save()
                 true
@@ -275,6 +296,32 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
         }
     }
 
+    private fun toggleMarkdownPreview() {
+        isMarkdownPreview = !isMarkdownPreview
+        if (isMarkdownPreview) {
+            val wv = markdownWebView ?: WebView(requireContext()).apply {
+                settings.javaScriptEnabled = false
+                settings.allowFileAccess = false
+                layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                (binding.scrollView.parent as? ViewGroup)?.addView(this)
+                markdownWebView = this
+            }
+            val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+            val html = MarkdownRenderer.toHtmlDocument(binding.textEdit.text?.toString().orEmpty(), dark)
+            wv.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
+            wv.isVisible = true
+            binding.scrollView.isVisible = false
+        } else {
+            markdownWebView?.isVisible = false
+            binding.scrollView.isVisible = true
+        }
+        requireActivity().invalidateOptionsMenu()
+    }
+
     private fun updateSaveMenuItem() {
         if (!this::menuBinding.isInitialized) {
             return
@@ -303,5 +350,9 @@ class TextEditorFragment : Fragment(), ConfirmReloadDialogFragment.Listener,
                 return MenuBinding(menu, menu.findItem(R.id.action_save), encodingSubMenu)
             }
         }
+    }
+
+    companion object {
+        private const val MENU_MARKDOWN_TOGGLE = 4091
     }
 }

@@ -139,4 +139,40 @@
         <item quantity="one">%1$d active link</item>
         <item quantity="other">%1$d active links</item>
     </plurals>
+    <string name="local_share_qr_code">QR code</string>
+    <string name="local_share_max_downloads_label">Download limit</string>
+    <string name="local_share_max_downloads_unlimited">Unlimited</string>
+    <string name="local_share_max_downloads_1">Burn after 1 download</string>
+    <string name="local_share_max_downloads_5">5 downloads</string>
+    <string name="local_share_max_downloads_25">25 downloads</string>
+
+    <!-- Dual-Pane Split Window & Cross-Window Sync -->
+    <string name="split_window_synced_badge">2 Windows Synced</string>
+    <string name="split_window_swap">Swap panes</string>
+    <string name="split_window_close">Close split</string>
+    <string name="split_window_opened">Split window connected</string>
+    <string name="split_action_copy_to_other">Copy to next window (%1$s)</string>
+    <string name="split_action_move_to_other">Move to next window (%1$s)</string>
+    <string name="split_action_copy_to_other_short">Copy to next window</string>
+    <string name="split_action_move_to_other_short">Move to next window</string>
+
+    <!-- Storage Analyzer, Auto-Expire Recycle Bin & Biometric Safe Vault -->
+    <string name="storage_analyzer_title">Storage analyzer</string>
+    <string name="storage_analyzer_subtitle">Categories, large files &amp; duplicates</string>
+    <string name="recycle_bin_auto_expire">Auto-clean</string>
+    <string name="recycle_bin_auto_expire_title">Auto-delete items older than</string>
+    <string name="safe_vault_title">Safe Vault</string>
+    <string name="safe_vault_subtitle">Biometric AES-256 locked files</string>
+    <string name="safe_vault_unlock_title">Unlock Safe Vault</string>
+    <string name="safe_vault_unlock_subtitle">Verify identity to access encrypted files</string>
+    <string name="safe_vault_move_in">Move to Safe Vault</string>
+    <string name="safe_vault_moved_toast">Encrypted in Safe Vault</string>
+    <string name="safe_vault_restored_toast">Restored from Safe Vault</string>
+    <string name="safe_vault_empty">Safe Vault is empty. Use a file’s menu to move sensitive files here.</string>
+
+    <!-- Built-in Viewers, Search Filters & Auto-Sort Dry-Run / Schedule -->
+    <string name="viewer_markdown_preview">Preview Markdown</string>
+    <string name="viewer_markdown_edit">Edit source</string>
+    <string name="autosort_dry_run">Dry run</string>
+    <string name="autosort_schedule_toggle">Background auto-sort (every 6h)</string>
 </resources>

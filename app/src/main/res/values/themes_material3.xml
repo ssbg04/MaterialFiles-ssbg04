@@ -43,8 +43,13 @@
         <item name="minTouchTargetSize">0dp</item>
 
         <item name="colorAppBarSurface">?attr/colorSurface</item>
-        <item name="android:popupBackground">@drawable/one_ui_popup_bg</item>
         <item name="popupMenuBackground">@drawable/one_ui_popup_bg</item>
+        <item name="popupMenuStyle">@style/Widget.MaterialFiles.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.MaterialFiles.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.MaterialFiles.PopupMenu.Overflow</item>
+        <item name="listPopupWindowStyle">@style/Widget.MaterialFiles.ListPopupWindow</item>
+        <item name="android:listPopupWindowStyle">@style/Widget.MaterialFiles.ListPopupWindow</item>
+        <item name="android:textSelectHandleWindowStyle">@style/Widget.MaterialFiles.PopupWindow.TextSelectHandle</item>
     </style>
     <style name="Theme.MaterialFiles.Material3" parent="Base.Theme.MaterialFiles.Material3" />
 
