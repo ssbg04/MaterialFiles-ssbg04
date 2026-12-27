@@ -52,10 +52,49 @@ class SharedLinksActivity : AppActivity() {
 
         val toolbar = MaterialToolbar(this).apply {
             title = getString(R.string.shared_links_title)
+            background = FrostedGlassHelper.createFrostedGlassDrawable(
+                this@SharedLinksActivity,
+                cornerRadiusDp = 0f,
+                fillAlpha = 210,
+                strokeAlpha = 24
+            )
         }
         root.addView(toolbar)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        val statusBanner = TextView(this).apply {
+            textSize = 12.5f
+            setTextColor(getColorByAttr(androidx.appcompat.R.attr.colorPrimary))
+            val padH = resources.getDimensionPixelSize(R.dimen.screen_edge_margin)
+            val padV = (10 * resources.displayMetrics.density).toInt()
+            setPadding(padH, padV, padH, padV)
+            background = FrostedGlassHelper.createFrostedGlassDrawable(
+                this@SharedLinksActivity,
+                cornerRadiusDp = 16f,
+                fillAlpha = 180,
+                strokeAlpha = 26
+            )
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                val m = (12 * resources.displayMetrics.density).toInt()
+                setMargins(m, m / 2, m, m / 2)
+            }
+        }
+        root.addView(statusBanner)
+
+        fun updateStatusBanner() {
+            val links = LocalShareManager.linksLiveData.value.orEmpty()
+            val lanUp = LocalShareService.lanRunningLiveData.value == true
+            val states = LocalShareService.relayStatesLiveData.value.orEmpty()
+            val connectedCount = states.values.count { it == RelayConnectionState.CONNECTED }
+            val lanLabel = if (lanUp) "LAN :${LocalShareService.DEFAULT_PORT} Active" else "LAN Idle"
+            val workerLabel = if (connectedCount > 0) "Worker Connected ($connectedCount)" else "Worker Standby"
+            statusBanner.text = "${links.size} active link(s) • $lanLabel • $workerLabel"
+            statusBanner.isVisible = links.isNotEmpty()
+        }
 
         val contentFrame = FrameLayout(this).apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -117,7 +156,10 @@ class SharedLinksActivity : AppActivity() {
         LocalShareManager.linksLiveData.observe(this) { links ->
             adapter.submit(links)
             emptyView.visibility = if (links.isEmpty()) View.VISIBLE else View.GONE
+            updateStatusBanner()
         }
+        LocalShareService.lanRunningLiveData.observe(this) { updateStatusBanner() }
+        LocalShareService.relayStatesLiveData.observe(this) { updateStatusBanner() }
         LocalShareManager.listLinks()
     }
 

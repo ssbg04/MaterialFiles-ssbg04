@@ -475,17 +475,18 @@ class LocalShareRequestHandler(
     }
 
     private fun renderPinPage(link: LocalShareLink, invalid: Boolean): String {
-        val err = if (invalid) "<p style='color:#f87171'>Incorrect PIN. Try again.</p>" else ""
+        val err = if (invalid) "<p style='color:#f87171;font-size:13px;margin:8px 0'>Incorrect PIN. Try again.</p>" else ""
         return pageShell(
             "Restricted Share",
             """
-            <div class='card'>
-              <h2>${escapeHtml(link.displayName)}</h2>
-              <p>This shared link is restricted. Enter the 6-digit PIN from the host device.</p>
+            <div class='card pin-card'>
+              <span class='badge'>Restricted • PIN Required</span>
+              <h2 style='margin:10px 0 6px'>${escapeHtml(link.displayName)}</h2>
+              <p class='meta'>Enter the 6-digit PIN from the host phone to unlock this link.</p>
               $err
-              <form method='POST' action='/s/${link.token}/unlock'>
-                <input name='pin' type='password' inputmode='numeric' placeholder='Enter PIN' required />
-                <button type='submit'>Unlock</button>
+              <form method='POST' action='/s/${link.token}/unlock' class='pin-form'>
+                <input name='pin' type='password' inputmode='numeric' maxlength='6' placeholder='••••••' class='pin-input' required autofocus />
+                <button type='submit' class='btn'>Unlock</button>
               </form>
             </div>
             """.trimIndent()
@@ -571,12 +572,32 @@ class LocalShareRequestHandler(
                         .append(textUrl).append("' target='_blank'>Raw text</a>")
                 }
             } else {
+                // Clickable breadcrumb trail + search filter + List/Grid toggle
+                append("<div class='crumbs'><a href='").append(buildFolderUrl(link.token, "", 1))
+                    .append("'>").append(escapeHtml(link.displayName)).append("</a>")
                 if (relPath.isNotEmpty()) {
-                    val parentRel = relPath.substringBeforeLast('/', "")
-                    val parentHref = buildFolderUrl(link.token, parentRel, 1)
-                    append("<div style='margin-bottom:10px'><a href='").append(parentHref)
-                        .append("'>⬅ Back</a></div>")
+                    var acc = ""
+                    for (seg in relPath.split('/').filter { it.isNotEmpty() }) {
+                        acc = if (acc.isEmpty()) seg else "$acc/$seg"
+                        append(" <span class='crumb-sep'>›</span> <a href='")
+                            .append(buildFolderUrl(link.token, acc, 1)).append("'>")
+                            .append(escapeHtml(seg)).append("</a>")
+                    }
                 }
+                append("</div>")
+
+                append(
+                    """
+                    <div class='toolbar-row'>
+                      <input id='filterInput' class='filter-input' type='search' placeholder='Filter files…' oninput='filterItems(this.value)' />
+                      <div class='view-toggle'>
+                        <button type='button' id='btnList' class='view-btn' onclick="setViewMode('list')">List</button>
+                        <button type='button' id='btnGrid' class='view-btn' onclick="setViewMode('grid')">Grid</button>
+                      </div>
+                    </div>
+                    """.trimIndent()
+                )
+
                 val allChildren = target.listFiles()?.sortedWith(
                     compareBy<File>({ !it.isDirectory }, { it.name.lowercase() })
                 ).orEmpty()
@@ -592,7 +613,7 @@ class LocalShareRequestHandler(
                         .append(toIdx).append(" of ").append(totalItems).append(" items</div>")
                 }
 
-                append("<ul class='list'>")
+                append("<ul id='fileList' class='list'>")
                 for (child in pageChildren) {
                     val childRel = if (relPath.isEmpty()) child.name else "$relPath/${child.name}"
                     val enc = URLEncoder.encode(childRel, "UTF-8")
@@ -602,7 +623,7 @@ class LocalShareRequestHandler(
                     val textUrl = "/s/${link.token}/text?p=$enc"
                     val nameJs = escapeJs(child.name)
 
-                    append("<li><div class='item-left'>")
+                    append("<li data-name='").append(escapeHtml(child.name.lowercase(Locale.ROOT))).append("'><div class='item-left'>")
                     when {
                         child.isDirectory -> {
                             append("<span class='thumb-box icon-box'>").append(fileTypeSvg("folder")).append("</span>")
@@ -707,18 +728,40 @@ class LocalShareRequestHandler(
                 if (canEdit) {
                     append(
                         """
-                        <div class='row' style='margin-top:12px'>
-                          <input id='upFile' type='file' />
-                          <button type='button' onclick='uploadFile()'>Upload</button>
+                        <div id='dropZone' class='dropzone' onclick="document.getElementById('upFile').click()">
+                          <input id='upFile' type='file' style='display:none' onchange='uploadFiles(this.files)' multiple />
+                          <div class='drop-title'>Drop files here or tap to upload</div>
+                          <div id='upStatus' class='meta'>Editor access enabled</div>
+                          <div id='upBarWrap' class='up-bar-wrap' style='display:none'><div id='upBar' class='up-bar'></div></div>
                         </div>
                         <script>
-                        async function uploadFile(){
-                          const f=document.getElementById('upFile').files[0];
-                          if(!f)return;
-                          await fetch('/s/${link.token}/upload?p=${URLEncoder.encode(relPath, "UTF-8")}',{
-                            method:'POST',headers:{'X-Filename':f.name},body:f
-                          });
-                          location.reload();
+                        const dz=document.getElementById('dropZone');
+                        if(dz){
+                          ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
+                          ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
+                          dz.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files)uploadFiles(e.dataTransfer.files);});
+                        }
+                        function uploadFiles(files){
+                          if(!files||!files.length)return;
+                          const arr=Array.from(files);
+                          const status=document.getElementById('upStatus');
+                          const barWrap=document.getElementById('upBarWrap');
+                          const bar=document.getElementById('upBar');
+                          barWrap.style.display='block';
+                          let idx=0;
+                          function next(){
+                            if(idx>=arr.length){location.reload();return;}
+                            const f=arr[idx++];
+                            status.textContent='Uploading '+f.name+' ('+idx+'/'+arr.length+')…';
+                            const xhr=new XMLHttpRequest();
+                            xhr.open('POST','/s/${link.token}/upload?p=${URLEncoder.encode(relPath, "UTF-8")}');
+                            xhr.setRequestHeader('X-Filename',f.name);
+                            xhr.upload.onprogress=e=>{if(e.lengthComputable)bar.style.width=Math.round((e.loaded/e.total)*100)+'%';};
+                            xhr.onload=()=>next();
+                            xhr.onerror=()=>{status.textContent='Upload failed for '+f.name;};
+                            xhr.send(f);
+                          }
+                          next();
                         }
                         </script>
                         """.trimIndent()
@@ -754,16 +797,59 @@ class LocalShareRequestHandler(
                   <div class='modal-card'>
                     <div class='modal-head'>
                       <span id='mediaTitle' class='modal-title'></span>
-                      <div>
+                      <div class='modal-acts'>
+                        <button type='button' id='mediaPrev' class='sm-ghost' onclick='stepMedia(-1)'>‹</button>
+                        <button type='button' id='mediaNext' class='sm-ghost' onclick='stepMedia(1)'>›</button>
                         <a id='mediaDownload' class='sm-btn' href='#'>Download</a>
-                        <button type='button' class='sm' style='background:#334155;margin-left:6px' onclick='closeMedia()'>✕</button>
+                        <button type='button' class='sm-ghost' onclick='closeMedia()'>✕</button>
                       </div>
                     </div>
                     <div id='mediaBody' class='modal-body'></div>
                   </div>
                 </div>
                 <script>
+                let mediaItems=[];
+                let mediaIdx=-1;
+                function collectMediaItems(){
+                  mediaItems=[];
+                  document.querySelectorAll('#fileList li .item-name[onclick*="openMedia("]').forEach(el=>{
+                    const m=el.getAttribute('onclick');
+                    if(m)mediaItems.push(el);
+                  });
+                }
+                function filterItems(q){
+                  const s=(q||'').trim().toLowerCase();
+                  document.querySelectorAll('#fileList li').forEach(li=>{
+                    const n=li.getAttribute('data-name')||'';
+                    li.style.display=!s||n.includes(s)?'':'none';
+                  });
+                }
+                function setViewMode(mode){
+                  const list=document.getElementById('fileList');
+                  if(!list)return;
+                  list.classList.toggle('grid',mode==='grid');
+                  const bl=document.getElementById('btnList'),bg=document.getElementById('btnGrid');
+                  if(bl)bl.classList.toggle('active',mode!=='grid');
+                  if(bg)bg.classList.toggle('active',mode==='grid');
+                  try{localStorage.setItem('ft_share_view',mode);}catch(_){}
+                }
+                (function(){
+                  let saved='list';
+                  try{saved=localStorage.getItem('ft_share_view')||'list';}catch(_){}
+                  setViewMode(saved);
+                  collectMediaItems();
+                })();
+                function stepMedia(delta){
+                  if(mediaItems.length<2||mediaIdx<0)return;
+                  const next=(mediaIdx+delta+mediaItems.length)%mediaItems.length;
+                  mediaItems[next].click();
+                }
                 async function openMedia(kind, viewUrl, rawUrl, title, posterUrl){
+                  collectMediaItems();
+                  mediaIdx=mediaItems.findIndex(el=>(el.getAttribute('onclick')||'').includes(viewUrl));
+                  const hasNav=mediaItems.length>1&&mediaIdx>=0;
+                  document.getElementById('mediaPrev').style.display=hasNav?'inline-flex':'none';
+                  document.getElementById('mediaNext').style.display=hasNav?'inline-flex':'none';
                   const modal=document.getElementById('mediaModal');
                   const body=document.getElementById('mediaBody');
                   document.getElementById('mediaTitle').textContent=title;
@@ -819,7 +905,13 @@ class LocalShareRequestHandler(
                   body.innerHTML='';
                   modal.classList.remove('open');
                 }
-                document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMedia();});
+                document.addEventListener('keydown',e=>{
+                  const open=document.getElementById('mediaModal').classList.contains('open');
+                  if(!open)return;
+                  if(e.key==='Escape')closeMedia();
+                  else if(e.key==='ArrowLeft')stepMedia(-1);
+                  else if(e.key==='ArrowRight')stepMedia(1);
+                });
                 </script>
                 """.trimIndent()
             )
@@ -857,58 +949,99 @@ class LocalShareRequestHandler(
     private fun pageShell(title: String, body: String): String =
         """
         <!doctype html>
-        <html><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/>
+        <html lang='en' data-theme='dark'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/>
         <title>${escapeHtml(title)} • Filetalino</title>
         <style>
-          body{font-family:system-ui,sans-serif;background:#11151d;color:#e5e7eb;max-width:800px;margin:20px auto;padding:0 16px}
-          .brand-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-          .brand-logo{width:34px;height:34px;border-radius:10px;background:#3b82f6;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-          .brand-name{font-size:18px;font-weight:700;letter-spacing:-0.01em}
-          .card{background:#1c222e;border:1px solid #2e3748;border-radius:16px;padding:18px;margin-bottom:16px}
-          .title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-          .title-row h2{margin:0}
-          .badge{display:inline-block;background:#334155;padding:4px 10px;border-radius:10px;font-size:12px}
-          .meta{color:#94a3b8;font-size:13px}
-          .pager-meta{color:#94a3b8;font-size:12px;margin-bottom:8px}
-          .pager{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #262e3d}
-          .pager-info{color:#cbd5e1;font-size:13px;font-weight:500}
-          .pager-disabled{color:#475569;font-size:12px;padding:5px 10px}
-          .preview-box{margin:12px 0;text-align:center;background:#0f131a;border-radius:12px;padding:10px}
+          html[data-theme='dark']{--bg:#0c1018;--glass:rgba(30,36,48,.72);--row:rgba(20,25,34,.72);--border:rgba(255,255,255,.15);--track:#141820;--fg:#e6edf7;--muted:#94a3b8;--accent:#b4c5e4;--accent-ink:#18202c;--accent-soft:rgba(180,197,228,.16)}
+          html[data-theme='light']{--bg:#dde5f0;--glass:rgba(241,245,249,.74);--row:rgba(255,255,255,.72);--border:rgba(255,255,255,.72);--track:#e2e8f0;--fg:#162032;--muted:#475569;--accent:#4a628a;--accent-ink:#fff;--accent-soft:rgba(74,98,138,.14)}
+          *{box-sizing:border-box}
+          body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);max-width:860px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;background-image:radial-gradient(circle at 12% 10%,rgba(180,197,228,.22),transparent 42%),radial-gradient(circle at 88% 22%,rgba(94,129,172,.16),transparent 42%)}
+          .brand-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:20px;background:var(--glass);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--border);margin-bottom:16px}
+          .brand-left{display:flex;align-items:center;gap:10px}
+          .brand-logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+          .brand-name{font-size:17px;font-weight:700;letter-spacing:-.02em}
+          .theme-btn{background:var(--track);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:6px 11px;font-size:12px;cursor:pointer}
+          .card{background:var(--glass);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--border);border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 18px 46px rgba(0,0,0,.22)}
+          .pin-card{max-width:420px;margin:48px auto;text-align:center}
+          .pin-form{display:flex;gap:8px;justify-content:center;margin-top:14px}
+          .pin-input{width:170px;text-align:center;font-size:20px;letter-spacing:6px;font-weight:700}
+          .title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+          .title-row h2{margin:0;font-size:20px;letter-spacing:-.02em}
+          .badge{display:inline-block;background:var(--accent-soft);color:var(--fg);border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+          .meta{color:var(--muted);font-size:13px}
+          .crumbs{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+          .crumb-sep{opacity:.6}
+          .toolbar-row{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+          .filter-input{flex:1;margin:0!important;padding:9px 12px!important;border-radius:12px!important}
+          .view-toggle{display:inline-flex;background:var(--track);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+          .view-btn{background:transparent;color:var(--muted);border:none;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+          .view-btn.active{background:var(--accent);color:var(--accent-ink)}
+          .pager-meta{color:var(--muted);font-size:12px;margin-bottom:8px}
+          .pager{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+          .pager-info{font-size:13px;font-weight:600}
+          .pager-disabled{color:var(--muted);opacity:.5;font-size:12px;padding:5px 10px}
+          .preview-box{margin:12px 0;text-align:center;background:var(--track);border-radius:16px;padding:10px;border:1px solid var(--border)}
           .audio-box{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px}
           .audio-player{width:100%}
-          .photo-preview{max-width:100%;max-height:70vh;border-radius:10px;cursor:zoom-in;object-fit:contain}
-          .video-player{width:100%;max-height:70vh;border-radius:10px;background:#000}
-          .doc-frame{width:100%;height:72vh;border:none;border-radius:10px;background:#fff}
-          .text-viewer{width:100%;max-height:72vh;overflow:auto;background:#0b0f17;color:#e2e8f0;padding:14px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;line-height:1.5;text-align:left;white-space:pre-wrap;word-break:break-word;margin:0;box-sizing:border-box}
+          .photo-preview{max-width:100%;max-height:70vh;border-radius:12px;cursor:zoom-in;object-fit:contain}
+          .video-player{width:100%;max-height:70vh;border-radius:12px;background:#000}
+          .doc-frame{width:100%;height:72vh;border:none;border-radius:12px;background:#fff}
+          .text-viewer{width:100%;max-height:72vh;overflow:auto;background:var(--track);color:var(--fg);padding:14px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;line-height:1.5;text-align:left;white-space:pre-wrap;word-break:break-word;margin:0}
           .file-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px}
-          .list{list-style:none;padding:0;margin:0}
-          .list li{padding:10px 0;border-bottom:1px solid #262e3d;display:flex;justify-content:space-between;align-items:center;gap:10px}
+          .list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+          .list li{padding:10px 12px;background:var(--row);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+          .list li:first-child{border-top-left-radius:16px;border-top-right-radius:16px}
+          .list li:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+          .list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+          .list.grid li{flex-direction:column;align-items:stretch;border-radius:16px!important;padding:10px}
+          .list.grid .item-left{flex-direction:column;align-items:stretch;gap:8px}
+          .list.grid .thumb-box{width:100%;height:116px;border-radius:12px}
+          .list.grid .item-actions{justify-content:space-between;margin-top:6px}
           .item-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
           .item-meta{display:flex;flex-direction:column;min-width:0}
-          .item-name{color:#93c5fd;text-decoration:none;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-          .sub{color:#94a3b8;font-size:12px}
-          .thumb-box{position:relative;width:54px;height:54px;border-radius:10px;overflow:hidden;background:#0f131a;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+          .item-name{color:var(--fg);text-decoration:none;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .sub{color:var(--muted);font-size:12px}
+          .thumb-box{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--track);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
           .thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
-          .icon-box{background:#141b29}
-          .play-badge{position:absolute;inset:auto auto 4px 4px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;padding:2px 6px;border-radius:6px}
+          .icon-box{background:var(--accent-soft)}
+          .play-badge{position:absolute;inset:auto auto 5px 5px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;padding:2px 6px;border-radius:6px}
           .item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-          a{color:#93c5fd;text-decoration:none}
-          input{background:#0f131a;color:#fff;border:1px solid #334155;border-radius:10px;padding:10px;margin:4px 4px 8px 0}
-          button,.btn{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;display:inline-block;font-size:14px}
-          .sm-btn{background:#2563eb;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;display:inline-block}
-          .sm{background:#ef4444;padding:5px 10px;font-size:12px;border-radius:8px}
-          .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:50;align-items:center;justify-content:center;padding:16px}
+          a{color:var(--accent);text-decoration:none}
+          input{background:var(--track);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:4px 4px 8px 0;font-size:14px}
+          button,.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:13px;padding:10px 16px;cursor:pointer;display:inline-block;font-size:14px;font-weight:650}
+          .sm-btn{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:650;display:inline-block}
+          .sm-ghost{background:var(--track);color:var(--fg);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+          .sm{background:#ef4444;color:#fff;padding:6px 10px;font-size:12px;border-radius:10px}
+          .dropzone{margin-top:14px;padding:18px;border-radius:18px;border:1.5px dashed var(--border);background:var(--row);text-align:center;cursor:pointer;transition:border-color .15s}
+          .dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+          .drop-title{font-weight:650;font-size:14px;margin-bottom:4px}
+          .up-bar-wrap{height:8px;border-radius:99px;background:var(--track);margin-top:10px;overflow:hidden}
+          .up-bar{height:100%;width:0;background:var(--accent);transition:width .12s}
+          .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);z-index:50;align-items:center;justify-content:center;padding:16px}
           .modal.open{display:flex}
-          .modal-card{background:#161b26;border:1px solid #334155;border-radius:16px;max-width:96vw;max-height:92vh;width:860px;display:flex;flex-direction:column;overflow:hidden}
-          .modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #262e3d;gap:10px}
-          .modal-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-          .modal-body{padding:12px;display:flex;align-items:center;justify-content:center;background:#0b0f17;overflow:auto;width:100%;box-sizing:border-box}
-          .modal-media{max-width:100%;max-height:76vh;border-radius:10px}
+          .modal-card{background:var(--glass);backdrop-filter:blur(28px);border:1px solid var(--border);border-radius:22px;max-width:96vw;max-height:92vh;width:880px;display:flex;flex-direction:column;overflow:hidden}
+          .modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);gap:10px}
+          .modal-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+          .modal-title{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .modal-body{padding:12px;display:flex;align-items:center;justify-content:center;background:var(--track);overflow:auto;width:100%}
+          .modal-media{max-width:100%;max-height:76vh;border-radius:12px}
         </style></head><body>
         <header class='brand-bar'>
-          <div class='brand-logo'>${appLogoSvg()}</div>
-          <span class='brand-name'>Filetalino</span>
+          <div class='brand-left'>
+            <div class='brand-logo'>${appLogoSvg()}</div>
+            <span class='brand-name'>Filetalino</span>
+          </div>
+          <button type='button' class='theme-btn' onclick='toggleShareTheme()'>Light / Dark</button>
         </header>
+        <script>
+          (function(){try{const t=localStorage.getItem('ft_share_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(_){}})();
+          function toggleShareTheme(){
+            const r=document.documentElement;
+            const n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+            r.setAttribute('data-theme',n);
+            try{localStorage.setItem('ft_share_theme',n);}catch(_){}
+          }
+        </script>
         $body</body></html>
         """.trimIndent()
 
