@@ -202,12 +202,29 @@ object SafeVaultManager {
 
     fun listEntries(): List<VaultEntry> = store.listEntries()
 
-    fun lockFile(file: File): VaultEntry? = store.lockFile(file)
+    fun lockFile(file: File): VaultEntry? =
+        try {
+            store.lockFile(file)
+        } catch (e: Throwable) {
+            e.printStackTrace()
+            null
+        }
 
-    fun restoreFile(entry: VaultEntry): File? = store.restoreFile(entry)
+    fun restoreFile(entry: VaultEntry): File? =
+        try {
+            store.restoreFile(entry)
+        } catch (e: Throwable) {
+            e.printStackTrace()
+            null
+        }
 
     fun decryptToTempFile(entry: VaultEntry, tempDir: File): File? =
-        store.decryptToTempFile(entry, tempDir)
+        try {
+            store.decryptToTempFile(entry, tempDir)
+        } catch (e: Throwable) {
+            e.printStackTrace()
+            null
+        }
 
     fun deletePermanently(entry: VaultEntry): Boolean = store.deletePermanently(entry)
 

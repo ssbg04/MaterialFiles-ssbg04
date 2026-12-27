@@ -124,34 +124,42 @@ class SafeVaultActivity : AppActivity() {
     private fun authenticateUser() {
         val km = getSystemService(KeyguardManager::class.java)
         if (km == null || !km.isDeviceSecure) {
-            // Device has no lock screen configured; unlock directly.
             onVaultUnlocked()
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val prompt = BiometricPrompt.Builder(this)
-                .setTitle(getString(R.string.safe_vault_unlock_title))
-                .setSubtitle(getString(R.string.safe_vault_unlock_subtitle))
-                .setAllowedAuthenticators(
-                    BiometricManager.Authenticators.BIOMETRIC_STRONG or
+            try {
+                val prompt = BiometricPrompt.Builder(this)
+                    .setTitle(getString(R.string.safe_vault_unlock_title))
+                    .setSubtitle(getString(R.string.safe_vault_unlock_subtitle))
+                    .setAllowedAuthenticators(
                         BiometricManager.Authenticators.BIOMETRIC_WEAK or
-                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
-                )
-                .build()
-            prompt.authenticate(
-                CancellationSignal(),
-                ContextCompat.getMainExecutor(this),
-                object : BiometricPrompt.AuthenticationCallback() {
-                    override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) {
-                        onVaultUnlocked()
-                    }
+                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                    )
+                    .build()
+                prompt.authenticate(
+                    CancellationSignal(),
+                    ContextCompat.getMainExecutor(this),
+                    object : BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) {
+                            if (!isFinishing && !isDestroyed) {
+                                onVaultUnlocked()
+                            }
+                        }
 
-                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
-                        finish()
+                        override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
+                            if (!isFinishing && !isDestroyed) {
+                                finish()
+                            }
+                        }
                     }
-                }
-            )
-        } else {
+                )
+                return
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+        try {
             @Suppress("DEPRECATION")
             val intent: Intent? = km.createConfirmDeviceCredentialIntent(
                 getString(R.string.safe_vault_unlock_title),
@@ -162,6 +170,9 @@ class SafeVaultActivity : AppActivity() {
             } else {
                 onVaultUnlocked()
             }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            onVaultUnlocked()
         }
     }
 

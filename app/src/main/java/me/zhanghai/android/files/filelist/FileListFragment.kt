@@ -296,8 +296,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             activity.setSupportActionBar(binding.toolbar)
         } else {
             binding.toolbar.title = getString(R.string.file_list_title)
-            onCreateOptionsMenu(binding.toolbar.menu, activity.menuInflater)
-            onPrepareOptionsMenu(binding.toolbar.menu)
             binding.toolbar.setOnMenuItemClickListener { onOptionsItemSelected(it) }
             binding.toolbar.setNavigationOnClickListener {
                 binding.drawerLayout?.openDrawer(GravityCompat.START)
@@ -399,6 +397,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
             var currentNavInsetBottom = 0
             fun syncDockAndListClearance() {
+                if (args.isSecondarySplitPane) {
+                    dockContainer.isVisible = false
+                    return
+                }
                 val isBottomBarActive = bottomActionMode.isActive
                 dockContainer.isVisible = !isBottomBarActive
                 val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
@@ -656,15 +658,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         Settings.FILE_RULES.observe(viewLifecycleOwner) {
             updateAutoSortBadge()
         }
-        val modalController = TransferProgressModalController(requireContext()) {
-            if (isAdded) binding.contentLayout else null
-        }
-        transferModalController = modalController
-        FileJobProgressBus.activeJobsLiveData.observe(viewLifecycleOwner) { states ->
-            modalController.render(states)
-        }
-        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-            RecycleBinManager.refreshCount()
+        if (!args.isSecondarySplitPane) {
+            val modalController = TransferProgressModalController(requireContext()) {
+                if (isAdded) binding.contentLayout else null
+            }
+            transferModalController = modalController
+            FileJobProgressBus.activeJobsLiveData.observe(viewLifecycleOwner) { states ->
+                modalController.render(states)
+            }
+            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                RecycleBinManager.refreshCount()
+            }
+        } else {
+            binding.toolbar.post {
+                if (!isAdded) return@post
+                binding.toolbar.menu.clear()
+                onCreateOptionsMenu(binding.toolbar.menu, MenuInflater(binding.toolbar.context))
+                onPrepareOptionsMenu(binding.toolbar.menu)
+            }
         }
     }
 
@@ -747,11 +758,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     override fun onResume() {
         super.onResume()
 
-        if (!viewModel.isNotificationPermissionRequested) {
-            ensureStorageAccess()
-        }
-        if (!viewModel.isStorageAccessRequested) {
-            ensureNotificationPermission()
+        if (!args.isSecondarySplitPane) {
+            if (!viewModel.isNotificationPermissionRequested) {
+                ensureStorageAccess()
+            }
+            if (!viewModel.isStorageAccessRequested) {
+                ensureNotificationPermission()
+            }
         }
     }
 
@@ -1147,6 +1160,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         if (!this::menuBinding.isInitialized) {
             return
         }
+        if (viewModel.viewTypeLiveData.value == null ||
+            viewModel.sortOptionsLiveData.value == null ||
+            viewModel.currentPathLiveData.value == null
+        ) {
+            return
+        }
         val searchViewExpanded = viewModel.isSearchViewExpanded
         menuBinding.viewSortItem.isVisible = !searchViewExpanded
         if (searchViewExpanded) {
@@ -1266,7 +1285,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     getQuantityString(R.plurals.file_list_title_open_directory, count)
             }
         }
-        requireActivity().title = title
+        if (args.isSecondarySplitPane) {
+            binding.toolbar.title = title
+        } else {
+            requireActivity().title = title
+        }
         updateSelectAllMenuItem()
         updateOverlayToolbar()
         updateBottomToolbar()
