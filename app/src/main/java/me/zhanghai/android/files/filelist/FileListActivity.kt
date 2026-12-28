@@ -77,7 +77,7 @@ class FileListActivity : AppActivity() {
             isVisible = isSplitOpen
         }
 
-        arrangeSplitChildren(isLandscape)
+        arrangeSplitChildren(isLandscape, reorder = true)
         setContentView(splitRootLayout)
 
         if (savedInstanceState == null) {
@@ -188,8 +188,7 @@ class FileListActivity : AppActivity() {
         }
     }
 
-    private fun arrangeSplitChildren(isLandscape: Boolean) {
-        splitRootLayout.removeAllViews()
+    private fun arrangeSplitChildren(isLandscape: Boolean, reorder: Boolean) {
         val paneLp1 = if (isLandscape) {
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
         } else {
@@ -210,30 +209,34 @@ class FileListActivity : AppActivity() {
         secondaryContainer.layoutParams = paneLp2
         dividerBar.layoutParams = dividerLp
 
-        if (isSwapped && isSplitOpen) {
-            splitRootLayout.addView(secondaryContainer)
-            splitRootLayout.addView(dividerBar)
-            splitRootLayout.addView(primaryContainer)
-        } else {
-            splitRootLayout.addView(primaryContainer)
-            splitRootLayout.addView(dividerBar)
-            splitRootLayout.addView(secondaryContainer)
+        if (reorder || splitRootLayout.childCount == 0) {
+            splitRootLayout.removeAllViews()
+            if (isSwapped && isSplitOpen) {
+                splitRootLayout.addView(secondaryContainer)
+                splitRootLayout.addView(dividerBar)
+                splitRootLayout.addView(primaryContainer)
+            } else {
+                splitRootLayout.addView(primaryContainer)
+                splitRootLayout.addView(dividerBar)
+                splitRootLayout.addView(secondaryContainer)
+            }
         }
     }
 
     fun openSplitPane(initialPath: Path) {
+        if (isFinishing || isDestroyed) return
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (!isSplitOpen) {
             isSplitOpen = true
             isSwapped = false
             secondaryContainer.isVisible = true
             dividerBar.isVisible = true
-            arrangeSplitChildren(isLandscape)
+            arrangeSplitChildren(isLandscape, reorder = false)
             val sec = FileListFragment().putArgs(
                 FileListFragment.Args(createViewIntent(initialPath), isSecondarySplitPane = true)
             )
             secondaryFragment = sec
-            supportFragmentManager.commit {
+            supportFragmentManager.commit(allowStateLoss = true) {
                 replace(R.id.split_pane_secondary, sec, TAG_SECONDARY)
             }
             showToast(R.string.split_window_opened)
@@ -243,25 +246,26 @@ class FileListActivity : AppActivity() {
     }
 
     fun swapSplitPanes() {
-        if (!isSplitOpen) return
+        if (!isSplitOpen || isFinishing || isDestroyed) return
         isSwapped = !isSwapped
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        arrangeSplitChildren(isLandscape)
+        arrangeSplitChildren(isLandscape, reorder = true)
     }
 
     fun closeSplitPane() {
-        if (!isSplitOpen) return
+        if (!isSplitOpen || isFinishing || isDestroyed) return
+        val wasSwapped = isSwapped
         isSplitOpen = false
         isSwapped = false
         val sec = secondaryFragment
         secondaryFragment = null
         if (sec != null) {
-            supportFragmentManager.commit { remove(sec) }
+            supportFragmentManager.commit(allowStateLoss = true) { remove(sec) }
         }
         secondaryContainer.isVisible = false
         dividerBar.isVisible = false
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        arrangeSplitChildren(isLandscape)
+        arrangeSplitChildren(isLandscape, reorder = wasSwapped)
     }
 
     override fun onNewIntent(intent: Intent) {

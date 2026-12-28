@@ -377,81 +377,81 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.bottomNavigationView?.let { bottomNav ->
             val dockContainer: View = bottomNavBlurView ?: bottomNav
             bottomDockContainer = dockContainer
-            if (bottomNavBlurView != null) {
-                FrostedGlassHelper.setupOneUiBlur(
-                    blurView = bottomNavBlurView,
-                    blurRoot = binding.persistentBarLayout,
-                    cornerRadiusPx = resources.getDimension(R.dimen.corner_dock),
-                    blurRadius = 26f
-                )
+            if (args.isSecondarySplitPane) {
+                dockContainer.isVisible = false
             } else {
-                bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
-                    requireContext(),
-                    cornerRadiusDp = -1f,
-                    fillAlpha = 200,
-                    strokeAlpha = 20
-                )
-                bottomNav.clipToOutline = true
-            }
-            val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
-            val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
-            var currentNavInsetBottom = 0
-            fun syncDockAndListClearance() {
-                if (args.isSecondarySplitPane) {
-                    dockContainer.isVisible = false
-                    return
-                }
-                val isBottomBarActive = bottomActionMode.isActive
-                dockContainer.isVisible = !isBottomBarActive
-                val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
-                val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
-                (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    if (lp.bottomMargin != dockBottomMargin) {
-                        lp.bottomMargin = dockBottomMargin
-                        dockContainer.layoutParams = lp
-                    }
-                }
-                (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                    // SpeedDialView parent already applies fitsSystemWindows bottom inset and
-                    // SpeedDialView has 16dp internal shadow padding around its 56dp main FAB.
-                    val fabInternalPad = requireContext().dpToDimensionPixelSize(16)
-                    val fabSize = requireContext().dpToDimensionPixelSize(56)
-                    val fabBottom = if (isBottomBarActive) {
-                        0
-                    } else {
-                        (baseBottomMargin + ((navHeight - fabSize) / 2) - fabInternalPad)
-                            .coerceAtLeast(0)
-                    }
-                    if (lp.bottomMargin != fabBottom) {
-                        lp.bottomMargin = fabBottom
-                        binding.speedDialView.layoutParams = lp
-                    }
-                }
-                val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(24)
-                if (binding.recyclerView.paddingBottom != listBottomPad) {
-                    binding.recyclerView.setPaddingRelative(
-                        binding.recyclerView.paddingStart,
-                        binding.recyclerView.paddingTop,
-                        binding.recyclerView.paddingEnd,
-                        listBottomPad
+                if (bottomNavBlurView != null) {
+                    FrostedGlassHelper.setupOneUiBlur(
+                        blurView = bottomNavBlurView,
+                        blurRoot = binding.persistentBarLayout,
+                        cornerRadiusPx = resources.getDimension(R.dimen.corner_dock),
+                        blurRadius = 26f
                     )
+                } else {
+                    bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
+                        requireContext(),
+                        cornerRadiusDp = -1f,
+                        fillAlpha = 200,
+                        strokeAlpha = 20
+                    )
+                    bottomNav.clipToOutline = true
                 }
-            }
-            syncBottomDockAndFab = ::syncDockAndListClearance
-            ViewCompat.setOnApplyWindowInsetsListener(dockContainer) { _, insets ->
-                currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-                syncDockAndListClearance()
-                insets
-            }
-            dockContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                syncDockAndListClearance()
-            }
-            binding.bottomBarLayout.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                if (bottomActionMode.isActive) {
+                val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
+                val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
+                var currentNavInsetBottom = 0
+                fun syncDockAndListClearance() {
+                    val isBottomBarActive = bottomActionMode.isActive
+                    dockContainer.isVisible = !isBottomBarActive
+                    val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
+                    val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
+                    (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                        if (lp.bottomMargin != dockBottomMargin) {
+                            lp.bottomMargin = dockBottomMargin
+                            dockContainer.layoutParams = lp
+                        }
+                    }
+                    (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+                        // SpeedDialView parent already applies fitsSystemWindows bottom inset and
+                        // SpeedDialView has 16dp internal shadow padding around its 56dp main FAB.
+                        val fabInternalPad = requireContext().dpToDimensionPixelSize(16)
+                        val fabSize = requireContext().dpToDimensionPixelSize(56)
+                        val fabBottom = if (isBottomBarActive) {
+                            0
+                        } else {
+                            (baseBottomMargin + ((navHeight - fabSize) / 2) - fabInternalPad)
+                                .coerceAtLeast(0)
+                        }
+                        if (lp.bottomMargin != fabBottom) {
+                            lp.bottomMargin = fabBottom
+                            binding.speedDialView.layoutParams = lp
+                        }
+                    }
+                    val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(24)
+                    if (binding.recyclerView.paddingBottom != listBottomPad) {
+                        binding.recyclerView.setPaddingRelative(
+                            binding.recyclerView.paddingStart,
+                            binding.recyclerView.paddingTop,
+                            binding.recyclerView.paddingEnd,
+                            listBottomPad
+                        )
+                    }
+                }
+                syncBottomDockAndFab = ::syncDockAndListClearance
+                ViewCompat.setOnApplyWindowInsetsListener(dockContainer) { _, insets ->
+                    currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                    syncDockAndListClearance()
+                    insets
+                }
+                dockContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
                     syncDockAndListClearance()
                 }
+                binding.bottomBarLayout.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                    if (bottomActionMode.isActive) {
+                        syncDockAndListClearance()
+                    }
+                }
+                syncDockAndListClearance()
             }
-            syncDockAndListClearance()
         }
         binding.root.findViewById<View>(R.id.navigationFragment)?.let { navContainer ->
             navContainer.background = FrostedGlassHelper.createFrostedDrawerDrawable(requireContext())
@@ -671,10 +671,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         } else {
             binding.toolbar.post {
-                if (!isAdded) return@post
-                binding.toolbar.menu.clear()
-                onCreateOptionsMenu(binding.toolbar.menu, MenuInflater(binding.toolbar.context))
-                onPrepareOptionsMenu(binding.toolbar.menu)
+                val hostActivity = activity ?: return@post
+                if (!isAdded || hostActivity.isFinishing || hostActivity.isDestroyed) return@post
+                runCatching {
+                    binding.toolbar.menu.clear()
+                    onCreateOptionsMenu(binding.toolbar.menu, hostActivity.menuInflater)
+                    onPrepareOptionsMenu(binding.toolbar.menu)
+                }
             }
         }
     }
@@ -778,7 +781,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun setUpSearchView() {
-        val searchView = menuBinding.searchItem.actionView as FixQueryChangeSearchView
+        val searchView = menuBinding.searchItem.actionView as? FixQueryChangeSearchView ?: return
         // MenuItem.OnActionExpandListener.onMenuItemActionExpand() is called before SearchView
         // resets the query.
         searchView.setOnSearchClickListener {
@@ -1388,7 +1391,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             menu.findItem(R.id.action_delete).isVisible = !isAnyFileReadOnly
             val areAllFilesArchiveFiles = files.all { it.isArchiveFile }
             menu.findItem(R.id.action_extract).isVisible = areAllFilesArchiveFiles
-            val isCurrentPathReadOnly = viewModel.currentPath.fileSystem.isReadOnly
+            val isCurrentPathReadOnly = viewModel.currentPathLiveData.value?.fileSystem?.isReadOnly == true
             menu.findItem(R.id.action_archive).isVisible = !isCurrentPathReadOnly
             val otherLabel = getOtherWindowFolderLabel()
             menu.findItem(R.id.action_copy_to_other_window)?.apply {
@@ -1626,7 +1629,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             )
             binding.bottomCreateFileNameEdit.isVisible = false
             bottomActionMode.setMenuResource(R.menu.file_list_paste)
-            val isCurrentPathReadOnly = viewModel.currentPath.fileSystem.isReadOnly
+            val isCurrentPathReadOnly = viewModel.currentPathLiveData.value?.fileSystem?.isReadOnly == true
             bottomActionMode.menu.findItem(R.id.action_paste)
                 .setTitle(
                     if (areAllFilesArchivePaths) R.string.file_list_paste_action_extract_here else R.string.paste
