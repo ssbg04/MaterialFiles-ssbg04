@@ -295,16 +295,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             activity.setTitle(R.string.file_list_title)
             activity.setSupportActionBar(binding.toolbar)
         } else {
-            binding.toolbar.title = getString(R.string.file_list_title)
-            binding.toolbar.setOnMenuItemClickListener { onOptionsItemSelected(it) }
-            binding.toolbar.setNavigationOnClickListener {
-                binding.drawerLayout?.openDrawer(GravityCompat.START)
-                if (binding.persistentDrawerLayout != null) {
-                    Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.putValue(
-                        !Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.valueCompat
-                    )
-                }
-            }
+            // Hide duplicated toolbar in secondary pane — keep only compact breadcrumb + list
+            binding.toolbar.isVisible = false
         }
         setupSearchQuickFilterChips()
         overlayActionMode = OverlayToolbarActionMode(binding.overlayToolbar, binding.toolbar)
@@ -400,8 +392,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
                 var currentNavInsetBottom = 0
                 fun syncDockAndListClearance() {
+                    val isSplit = DualWindowCoordinator.isSplitOpen
                     val isBottomBarActive = bottomActionMode.isActive
-                    dockContainer.isVisible = !isBottomBarActive
+                    dockContainer.isVisible = !isBottomBarActive && !isSplit
                     val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
                     val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
                     (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
@@ -415,7 +408,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                         // SpeedDialView has 16dp internal shadow padding around its 56dp main FAB.
                         val fabInternalPad = requireContext().dpToDimensionPixelSize(16)
                         val fabSize = requireContext().dpToDimensionPixelSize(56)
-                        val fabBottom = if (isBottomBarActive) {
+                        val fabBottom = if (isBottomBarActive || isSplit) {
                             0
                         } else {
                             (baseBottomMargin + ((navHeight - fabSize) / 2) - fabInternalPad)
@@ -426,7 +419,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                             binding.speedDialView.layoutParams = lp
                         }
                     }
-                    val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(36)
+                    val listBottomPad = if (isSplit) {
+                        requireContext().dpToDimensionPixelSize(80)
+                    } else {
+                        navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(36)
+                    }
                     binding.recyclerView.clipToPadding = false
                     if (binding.recyclerView.paddingBottom != listBottomPad) {
                         binding.recyclerView.setPaddingRelative(
@@ -663,6 +660,20 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 updateOverlayToolbar()
             }
         }
+        fun syncActiveSplitPaneUi() {
+            val splitOpen = DualWindowCoordinator.isSplitOpen
+            val isActive = !splitOpen || (DualWindowCoordinator.activePaneIsSecondary == args.isSecondarySplitPane)
+            binding.speedDialView.isVisible = isActive && viewModel.pickOptions == null
+            binding.breadcrumbLayout.alpha = if (isActive) 1f else 0.62f
+            syncBottomDockAndFab?.invoke()
+            updateViewSortMenuItems()
+        }
+        DualWindowCoordinator.splitOpenLiveData.observe(viewLifecycleOwner) {
+            if (isAdded) syncActiveSplitPaneUi()
+        }
+        DualWindowCoordinator.activePaneIsSecondaryLiveData.observe(viewLifecycleOwner) {
+            if (isAdded) syncActiveSplitPaneUi()
+        }
         Settings.FILE_RULES.observe(viewLifecycleOwner) {
             updateAutoSortBadge()
         }
@@ -676,16 +687,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
             viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
                 RecycleBinManager.refreshCount()
-            }
-        } else {
-            binding.toolbar.post {
-                val hostActivity = activity ?: return@post
-                if (!isAdded || hostActivity.isFinishing || hostActivity.isDestroyed) return@post
-                runCatching {
-                    binding.toolbar.menu.clear()
-                    onCreateOptionsMenu(binding.toolbar.menu, hostActivity.menuInflater)
-                    onPrepareOptionsMenu(binding.toolbar.menu)
-                }
             }
         }
     }
@@ -851,6 +852,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                         !Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.valueCompat
                     )
                 }
+                true
+            }
+            R.id.action_swap_split_panes -> {
+                (activity as? FileListActivity)?.swapSplitPanes()
+                true
+            }
+            R.id.action_close_split_pane -> {
+                (activity as? FileListActivity)?.closeSplitPane()
                 true
             }
             R.id.action_toggle_view -> {
@@ -1185,6 +1194,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             return
         }
         val searchViewExpanded = viewModel.isSearchViewExpanded
+        val splitOpen = DualWindowCoordinator.isSplitOpen
+        menuBinding.swapSplitItem?.isVisible = !searchViewExpanded && splitOpen
+        menuBinding.closeSplitItem?.isVisible = !searchViewExpanded && splitOpen
         menuBinding.toggleViewItem?.isVisible = !searchViewExpanded
         menuBinding.viewSortItem.isVisible = !searchViewExpanded
         if (searchViewExpanded) {
@@ -2406,6 +2418,23 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }, 700L)
     }
 
+    override fun startDragFile(file: FileItem, anchorView: View) {
+        if (!DualWindowCoordinator.isSplitOpen) return
+        DualWindowCoordinator.pendingDrag = DualWindowCoordinator.DragPayload(
+            sourceIsSecondary = args.isSecondarySplitPane,
+            path = file.path,
+            displayName = file.name
+        )
+        val clip = android.content.ClipData.newPlainText("filetalino_drag", file.name)
+        val shadow = View.DragShadowBuilder(anchorView)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            anchorView.startDragAndDrop(clip, shadow, null, 0)
+        } else {
+            @Suppress("DEPRECATION")
+            anchorView.startDrag(clip, shadow, null, 0)
+        }
+    }
+
     override fun moveFileToSafeVault(file: FileItem) {
         if (!file.path.isLinuxPath) return
         viewLifecycleOwner.lifecycleScope.launch {
@@ -2476,6 +2505,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private class MenuBinding private constructor(
         val menu: Menu,
+        val swapSplitItem: MenuItem?,
+        val closeSplitItem: MenuItem?,
         val searchItem: MenuItem,
         val toggleViewItem: MenuItem?,
         val viewSortItem: MenuItem,
@@ -2495,7 +2526,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             fun inflate(menu: Menu, inflater: MenuInflater): MenuBinding {
                 inflater.inflate(R.menu.file_list, menu)
                 return MenuBinding(
-                    menu, menu.findItem(R.id.action_search),
+                    menu,
+                    menu.findItem(R.id.action_swap_split_panes),
+                    menu.findItem(R.id.action_close_split_pane),
+                    menu.findItem(R.id.action_search),
                     menu.findItem(R.id.action_toggle_view),
                     menu.findItem(R.id.action_view_sort),
                     menu.findItem(R.id.action_view_list), menu.findItem(R.id.action_view_grid),

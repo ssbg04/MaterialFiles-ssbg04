@@ -6,12 +6,17 @@
 
 package me.zhanghai.android.files.filelist
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.DragEvent
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -20,7 +25,8 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.core.view.isVisible
 import androidx.fragment.app.commit
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import java8.nio.file.Path
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.AppActivity
@@ -29,6 +35,7 @@ import me.zhanghai.android.files.file.MimeType
 import me.zhanghai.android.files.fileautomation.AutoSortJobService
 import me.zhanghai.android.files.filejob.ACTION_SHOW_TRANSFER_MODAL
 import me.zhanghai.android.files.filejob.FileJobProgressBus
+import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.localshare.LocalShareManager
 import me.zhanghai.android.files.localshare.LocalShareService
 import me.zhanghai.android.files.recyclebin.RecycleBinManager
@@ -42,20 +49,39 @@ import me.zhanghai.android.files.util.showToast
 
 class FileListActivity : AppActivity() {
     private lateinit var splitRootLayout: LinearLayout
-    private lateinit var primaryContainer: FrameLayout
-    private lateinit var secondaryContainer: FrameLayout
-    private lateinit var dividerBar: LinearLayout
+    private lateinit var primaryContainer: TouchTrackingFrameLayout
+    private lateinit var secondaryContainer: TouchTrackingFrameLayout
+    private lateinit var dividerBar: FrameLayout
+    private var focusToggleLabel: TextView? = null
     private lateinit var fragment: FileListFragment
     private var secondaryFragment: FileListFragment? = null
 
     private var isSplitOpen = false
     private var isSwapped = false
+    private var isFocusSinglePane = false
+    private var activeIsSecondary = false
+    private var splitWeight = 0.5f
+
+    private inner class TouchTrackingFrameLayout(
+        context: Context,
+        private val isSecondary: Boolean
+    ) : FrameLayout(context) {
+        override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean {
+            if (ev?.action == MotionEvent.ACTION_DOWN && isSplitOpen) {
+                setActivePane(isSecondary)
+            }
+            return super.onInterceptTouchEvent(ev)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         isSplitOpen = savedInstanceState?.getBoolean(STATE_SPLIT_OPEN, false) ?: false
         isSwapped = savedInstanceState?.getBoolean(STATE_SPLIT_SWAPPED, false) ?: false
+        isFocusSinglePane = savedInstanceState?.getBoolean(STATE_SPLIT_FOCUS, false) ?: false
+        activeIsSecondary = savedInstanceState?.getBoolean(STATE_ACTIVE_SECONDARY, false) ?: false
+        splitWeight = savedInstanceState?.getFloat(STATE_SPLIT_WEIGHT, 0.5f) ?: 0.5f
 
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         splitRootLayout = LinearLayout(this).apply {
@@ -66,13 +92,16 @@ class FileListActivity : AppActivity() {
             )
         }
 
-        primaryContainer = FrameLayout(this).apply {
+        primaryContainer = TouchTrackingFrameLayout(this, isSecondary = false).apply {
             id = R.id.split_pane_primary
         }
-        secondaryContainer = FrameLayout(this).apply {
+        secondaryContainer = TouchTrackingFrameLayout(this, isSecondary = true).apply {
             id = R.id.split_pane_secondary
             isVisible = isSplitOpen
         }
+        setupPaneDropTarget(primaryContainer, isSecondary = false)
+        setupPaneDropTarget(secondaryContainer, isSecondary = true)
+
         dividerBar = buildDividerBar(isLandscape).apply {
             isVisible = isSplitOpen
         }
@@ -92,10 +121,15 @@ class FileListActivity : AppActivity() {
                 ?: supportFragmentManager.findFragmentById(R.id.split_pane_secondary)) as? FileListFragment
             if (isSplitOpen && secondaryFragment == null) {
                 isSplitOpen = false
+                isFocusSinglePane = false
                 secondaryContainer.isVisible = false
                 dividerBar.isVisible = false
             }
         }
+
+        DualWindowCoordinator.setSplitOpen(isSplitOpen)
+        DualWindowCoordinator.setActivePane(activeIsSecondary)
+        updateActivePaneVisuals()
 
         GitHubUpdater.checkForUpdates(this, manual = false)
         RecycleBinManager.purgeExpiredIfNeeded()
@@ -112,97 +146,230 @@ class FileListActivity : AppActivity() {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_SPLIT_OPEN, isSplitOpen)
         outState.putBoolean(STATE_SPLIT_SWAPPED, isSwapped)
+        outState.putBoolean(STATE_SPLIT_FOCUS, isFocusSinglePane)
+        outState.putBoolean(STATE_ACTIVE_SECONDARY, activeIsSecondary)
+        outState.putFloat(STATE_SPLIT_WEIGHT, splitWeight)
     }
 
-    private fun buildDividerBar(isLandscape: Boolean): LinearLayout {
-        val pad = dpToDimensionPixelSize(4)
-        return LinearLayout(this).apply {
-            orientation = if (isLandscape) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-            setPadding(pad, pad, pad, pad)
+    override fun onDestroy() {
+        if (isFinishing) {
+            DualWindowCoordinator.setSplitOpen(false)
+        }
+        super.onDestroy()
+    }
+
+    private fun setActivePane(isSecondary: Boolean) {
+        if (activeIsSecondary == isSecondary) return
+        activeIsSecondary = isSecondary
+        DualWindowCoordinator.setActivePane(isSecondary)
+        updateActivePaneVisuals()
+    }
+
+    private fun updateActivePaneVisuals() {
+        val primaryColor = getColorByAttr(androidx.appcompat.R.attr.colorPrimary)
+        val strokePx = dpToDimensionPixelSize(2)
+        val activeBorder = GradientDrawable().apply {
+            setColor(Color.TRANSPARENT)
+            setStroke(strokePx, (primaryColor and 0x00FFFFFF) or 0xAA000000.toInt())
+        }
+        if (!isSplitOpen || isFocusSinglePane) {
+            primaryContainer.foreground = null
+            secondaryContainer.foreground = null
+        } else {
+            primaryContainer.foreground = if (!activeIsSecondary) activeBorder else null
+            secondaryContainer.foreground = if (activeIsSecondary) activeBorder else null
+        }
+    }
+
+    private fun setupPaneDropTarget(container: FrameLayout, isSecondary: Boolean) {
+        val primaryColor = getColorByAttr(androidx.appcompat.R.attr.colorPrimary)
+        val dropHighlight = GradientDrawable().apply {
+            setColor((primaryColor and 0x00FFFFFF) or 0x26000000)
+            setStroke(dpToDimensionPixelSize(2), primaryColor)
+        }
+        container.setOnDragListener { _, event ->
+            val payload = DualWindowCoordinator.pendingDrag ?: return@setOnDragListener false
+            if (payload.sourceIsSecondary == isSecondary) return@setOnDragListener false
+            when (event.action) {
+                DragEvent.ACTION_DRAG_STARTED -> true
+                DragEvent.ACTION_DRAG_ENTERED -> {
+                    container.foreground = dropHighlight
+                    true
+                }
+                DragEvent.ACTION_DRAG_EXITED, DragEvent.ACTION_DRAG_ENDED -> {
+                    updateActivePaneVisuals()
+                    if (event.action == DragEvent.ACTION_DRAG_ENDED) {
+                        DualWindowCoordinator.pendingDrag = null
+                    }
+                    true
+                }
+                DragEvent.ACTION_DROP -> {
+                    updateActivePaneVisuals()
+                    DualWindowCoordinator.pendingDrag = null
+                    val targetFragment = if (isSecondary) secondaryFragment else fragment
+                    val targetDir = targetFragment?.currentPath ?: return@setOnDragListener true
+                    showDropActionDialog(payload.path, payload.displayName, targetDir)
+                    true
+                }
+                else -> true
+            }
+        }
+    }
+
+    private fun showDropActionDialog(sourcePath: Path, fileName: String, targetDir: Path) {
+        if (isFinishing || isDestroyed) return
+        val destLabel = targetDir.fileName?.toString()?.takeIf { it.isNotBlank() } ?: targetDir.toString()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(fileName)
+            .setMessage("Drop into $destLabel")
+            .setPositiveButton("Move here") { _, _ ->
+                FileJobService.move(listOf(sourcePath), targetDir, this)
+                splitRootLayout.postDelayed({ DualWindowCoordinator.reloadAll() }, 650L)
+            }
+            .setNeutralButton("Copy here") { _, _ ->
+                FileJobService.copy(listOf(sourcePath), targetDir, this)
+                splitRootLayout.postDelayed({ DualWindowCoordinator.reloadAll() }, 650L)
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun buildDividerBar(isLandscape: Boolean): FrameLayout {
+        val primaryColor = getColorByAttr(androidx.appcompat.R.attr.colorPrimary)
+        val bar = FrameLayout(this).apply {
             background = FrostedGlassHelper.createFrostedGlassDrawable(
                 this@FileListActivity,
                 cornerRadiusDp = 0f,
-                fillAlpha = 225,
-                strokeAlpha = 36
+                fillAlpha = 215,
+                strokeAlpha = 32
             )
-
-            if (!isLandscape) {
-                val badge = TextView(this@FileListActivity).apply {
-                    text = getString(R.string.split_window_synced_badge)
-                    textSize = 11f
-                    setTextColor(getColorByAttr(androidx.appcompat.R.attr.colorPrimary))
-                    layoutParams = LinearLayout.LayoutParams(
-                        0,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        1f
-                    ).apply { marginStart = dpToDimensionPixelSize(10) }
-                }
-                addView(badge)
-            }
-
-            val swapBtn = MaterialButton(
-                this@FileListActivity,
-                null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle
-            ).apply {
-                text = if (isLandscape) "⇄" else "⇅ ${getString(R.string.split_window_swap)}"
-                textSize = 11f
-                minHeight = dpToDimensionPixelSize(30)
-                minimumHeight = dpToDimensionPixelSize(30)
-                minWidth = dpToDimensionPixelSize(34)
-                minimumWidth = dpToDimensionPixelSize(34)
-                insetTop = 0
-                insetBottom = 0
-                setPadding(dpToDimensionPixelSize(8), 0, dpToDimensionPixelSize(8), 0)
-                contentDescription = getString(R.string.split_window_swap)
-                setOnClickListener { swapSplitPanes() }
-            }
-            addView(swapBtn)
-
-            val closeBtn = MaterialButton(
-                this@FileListActivity,
-                null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle
-            ).apply {
-                text = "✕"
-                textSize = 11f
-                minHeight = dpToDimensionPixelSize(30)
-                minimumHeight = dpToDimensionPixelSize(30)
-                minWidth = dpToDimensionPixelSize(34)
-                minimumWidth = dpToDimensionPixelSize(34)
-                insetTop = 0
-                insetBottom = 0
-                setPadding(0, 0, 0, 0)
-                contentDescription = getString(R.string.split_window_close)
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    if (isLandscape) topMargin = dpToDimensionPixelSize(6)
-                    else marginStart = dpToDimensionPixelSize(6)
-                }
-                setOnClickListener { closeSplitPane() }
-            }
-            addView(closeBtn)
+            contentDescription = "Drag to resize split panes"
         }
+
+        // Visible centered pill grip handle (28dp touch target)
+        val handle = View(this).apply {
+            val w = dpToDimensionPixelSize(if (isLandscape) 4 else 44)
+            val h = dpToDimensionPixelSize(if (isLandscape) 44 else 4)
+            layoutParams = FrameLayout.LayoutParams(w, h, Gravity.CENTER)
+            background = GradientDrawable().apply {
+                cornerRadius = dpToDimensionPixelSize(3).toFloat()
+                setColor((primaryColor and 0x00FFFFFF) or 0xCC000000.toInt())
+            }
+        }
+        bar.addView(handle)
+
+        // Narrow-phone fallback: compact 1-tap Flip / Split toggle on portrait phones
+        if (!isLandscape && resources.configuration.screenWidthDp < 500) {
+            val toggle = TextView(this).apply {
+                text = if (isFocusSinglePane) "Split 50/50" else "Focus pane"
+                textSize = 11f
+                setTextColor(primaryColor)
+                val padH = dpToDimensionPixelSize(10)
+                setPadding(padH, 0, padH, 0)
+                gravity = Gravity.CENTER
+                layoutParams = FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    Gravity.END or Gravity.CENTER_VERTICAL
+                )
+                setOnClickListener { toggleNarrowFocusMode() }
+            }
+            focusToggleLabel = toggle
+            bar.addView(toggle)
+        }
+
+        // Drag to resize split ratio; double-tap to reset to 50/50
+        var lastTapTime = 0L
+        var isDragging = false
+        var startCoord = 0f
+        var startWeight = 0.5f
+        bar.setOnTouchListener { _, ev ->
+            if (isFocusSinglePane) return@setOnTouchListener false
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    startCoord = if (isLandscape) ev.rawX else ev.rawY
+                    startWeight = splitWeight
+                    isDragging = false
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val totalSize = if (isLandscape) splitRootLayout.width else splitRootLayout.height
+                    if (totalSize > 0) {
+                        val delta = (if (isLandscape) ev.rawX else ev.rawY) - startCoord
+                        if (kotlin.math.abs(delta) > dpToDimensionPixelSize(4)) {
+                            isDragging = true
+                        }
+                        if (isDragging) {
+                            val dir = if (isSwapped) -1f else 1f
+                            splitWeight = (startWeight + (delta * dir / totalSize.toFloat()))
+                                .coerceIn(0.25f, 0.75f)
+                            arrangeSplitChildren(isLandscape, reorder = false)
+                        }
+                    }
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    if (!isDragging) {
+                        val now = System.currentTimeMillis()
+                        if (now - lastTapTime < 320L) {
+                            splitWeight = 0.5f
+                            arrangeSplitChildren(isLandscape, reorder = false)
+                        }
+                        lastTapTime = now
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+        return bar
+    }
+
+    private fun toggleNarrowFocusMode() {
+        if (!isSplitOpen) return
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        if (!isFocusSinglePane) {
+            isFocusSinglePane = true
+        } else {
+            // Flip active pane or return to 50/50
+            isFocusSinglePane = false
+        }
+        focusToggleLabel?.text = if (isFocusSinglePane) "Split 50/50" else "Focus pane"
+        arrangeSplitChildren(isLandscape, reorder = false)
+        updateActivePaneVisuals()
     }
 
     private fun arrangeSplitChildren(isLandscape: Boolean, reorder: Boolean) {
+        val w1 = when {
+            !isSplitOpen -> 1f
+            isFocusSinglePane -> if (activeIsSecondary) 0f else 1f
+            else -> splitWeight
+        }
+        val w2 = when {
+            !isSplitOpen -> 0f
+            isFocusSinglePane -> if (activeIsSecondary) 1f else 0f
+            else -> (1f - splitWeight)
+        }
+
+        primaryContainer.isVisible = !isSplitOpen || !isFocusSinglePane || !activeIsSecondary
+        secondaryContainer.isVisible = isSplitOpen && (!isFocusSinglePane || activeIsSecondary)
+
         val paneLp1 = if (isLandscape) {
-            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, w1)
         } else {
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, w1)
         }
         val paneLp2 = if (isLandscape) {
-            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, w2)
         } else {
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, w2)
         }
+        val gripSize = dpToDimensionPixelSize(28)
         val dividerLp = if (isLandscape) {
-            LinearLayout.LayoutParams(dpToDimensionPixelSize(42), ViewGroup.LayoutParams.MATCH_PARENT)
+            LinearLayout.LayoutParams(gripSize, ViewGroup.LayoutParams.MATCH_PARENT)
         } else {
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dpToDimensionPixelSize(38))
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, gripSize)
         }
 
         primaryContainer.layoutParams = paneLp1
@@ -229,6 +396,9 @@ class FileListActivity : AppActivity() {
         if (!isSplitOpen) {
             isSplitOpen = true
             isSwapped = false
+            isFocusSinglePane = false
+            splitWeight = 0.5f
+            activeIsSecondary = true
             secondaryContainer.isVisible = true
             dividerBar.isVisible = true
             arrangeSplitChildren(isLandscape, reorder = false)
@@ -239,14 +409,28 @@ class FileListActivity : AppActivity() {
             supportFragmentManager.commit(allowStateLoss = true) {
                 replace(R.id.split_pane_secondary, sec, TAG_SECONDARY)
             }
-            showToast(R.string.split_window_opened)
+            DualWindowCoordinator.setSplitOpen(true)
+            DualWindowCoordinator.setActivePane(true)
+            updateActivePaneVisuals()
+            Snackbar.make(
+                splitRootLayout,
+                "Windows synced • Drag divider to resize",
+                Snackbar.LENGTH_SHORT
+            ).show()
         } else {
             secondaryFragment?.navigateToRoot(initialPath)
+            setActivePane(true)
         }
     }
 
     fun swapSplitPanes() {
         if (!isSplitOpen || isFinishing || isDestroyed) return
+        if (isFocusSinglePane) {
+            setActivePane(!activeIsSecondary)
+            val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+            arrangeSplitChildren(isLandscape, reorder = false)
+            return
+        }
         isSwapped = !isSwapped
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         arrangeSplitChildren(isLandscape, reorder = true)
@@ -257,6 +441,8 @@ class FileListActivity : AppActivity() {
         val wasSwapped = isSwapped
         isSplitOpen = false
         isSwapped = false
+        isFocusSinglePane = false
+        activeIsSecondary = false
         val sec = secondaryFragment
         secondaryFragment = null
         if (sec != null) {
@@ -264,8 +450,10 @@ class FileListActivity : AppActivity() {
         }
         secondaryContainer.isVisible = false
         dividerBar.isVisible = false
+        DualWindowCoordinator.setSplitOpen(false)
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         arrangeSplitChildren(isLandscape, reorder = wasSwapped)
+        updateActivePaneVisuals()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -290,6 +478,9 @@ class FileListActivity : AppActivity() {
         private const val TAG_SECONDARY = "split_secondary"
         private const val STATE_SPLIT_OPEN = "state_split_open"
         private const val STATE_SPLIT_SWAPPED = "state_split_swapped"
+        private const val STATE_SPLIT_FOCUS = "state_split_focus"
+        private const val STATE_ACTIVE_SECONDARY = "state_active_secondary"
+        private const val STATE_SPLIT_WEIGHT = "state_split_weight"
 
         fun createViewIntent(path: Path): Intent =
             FileListActivity::class.createIntent()
@@ -331,7 +522,11 @@ class FileListActivity : AppActivity() {
         override fun createIntent(context: Context, input: Path?): Intent =
             FileListActivity::class.createIntent()
                 .setAction(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                .apply { input?.let { extraPath = it } }
+                .apply {
+                    if (input != null) {
+                        extraPath = input
+                    }
+                }
 
         override fun parseResult(resultCode: Int, intent: Intent?): Path? =
             if (resultCode == RESULT_OK) intent?.extraPath else null

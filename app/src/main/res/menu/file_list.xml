@@ -12,6 +12,22 @@
     tools:ignore="AlwaysShowAction">
 
     <item
+        android:id="@+id/action_swap_split_panes"
+        android:icon="@drawable/swap_vert_icon_control_normal_24dp"
+        android:orderInCategory="90"
+        android:title="@string/split_window_swap"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_close_split_pane"
+        android:icon="@drawable/close_icon_control_normal_24dp"
+        android:orderInCategory="95"
+        android:title="@string/split_window_close"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_search"
         android:icon="@drawable/search_icon_control_normal_24dp"
         android:orderInCategory="100"

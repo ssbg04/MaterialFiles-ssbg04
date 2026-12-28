@@ -275,6 +275,16 @@ class FileListAdapter(
             }
         }
         holder.iconLayout.setOnClickListener { selectFile(file) }
+        holder.iconLayout.setOnLongClickListener {
+            if (DualWindowCoordinator.isSplitOpen) {
+                it.performSelectionHaptic()
+                listener.startDragFile(file, holder.itemLayout)
+                true
+            } else {
+                selectFile(file)
+                true
+            }
+        }
         val iconRes = file.mimeType.iconRes
         holder.iconImage.apply {
             isVisible = true
@@ -591,5 +601,6 @@ class FileListAdapter(
         fun copyFileToOtherWindow(file: FileItem)
         fun moveFileToOtherWindow(file: FileItem)
         fun moveFileToSafeVault(file: FileItem)
+        fun startDragFile(file: FileItem, anchorView: View) {}
     }
 }
