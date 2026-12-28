@@ -426,7 +426,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                             binding.speedDialView.layoutParams = lp
                         }
                     }
-                    val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(24)
+                    val listBottomPad = navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(36)
+                    binding.recyclerView.clipToPadding = false
                     if (binding.recyclerView.paddingBottom != listBottomPad) {
                         binding.recyclerView.setPaddingRelative(
                             binding.recyclerView.paddingStart,
@@ -494,6 +495,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     startActivitySafe(FileRuleListActivity::class.createIntent())
                     false
                 }
+                R.id.nav_settings -> {
+                    startActivitySafe(SettingsActivity::class.createIntent())
+                    false
+                }
                 else -> false
             }
         }
@@ -515,6 +520,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             when (it.id) {
                 R.id.action_create_file -> showCreateFileDialog()
                 R.id.action_create_directory -> showCreateDirectoryDialog()
+                R.id.action_add_cloud_storage -> startActivitySafe(
+                    AddStorageDialogActivity::class.createIntent()
+                )
             }
             // Returning false causes the speed dial to close without animation.
             //return false
@@ -845,6 +853,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 }
                 true
             }
+            R.id.action_toggle_view -> {
+                viewModel.viewType = when (viewModel.viewType) {
+                    FileViewType.LIST -> FileViewType.GRID
+                    FileViewType.GRID -> FileViewType.LIST
+                }
+                true
+            }
             R.id.action_view_list -> {
                 viewModel.viewType = FileViewType.LIST
                 true
@@ -1170,11 +1185,21 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             return
         }
         val searchViewExpanded = viewModel.isSearchViewExpanded
+        menuBinding.toggleViewItem?.isVisible = !searchViewExpanded
         menuBinding.viewSortItem.isVisible = !searchViewExpanded
         if (searchViewExpanded) {
             return
         }
         val viewType = viewModel.viewType
+        menuBinding.toggleViewItem?.apply {
+            if (viewType == FileViewType.LIST) {
+                setIcon(R.drawable.view_grid_icon_control_normal_24dp)
+                setTitle(R.string.file_list_action_view_grid)
+            } else {
+                setIcon(R.drawable.view_list_icon_control_normal_24dp)
+                setTitle(R.string.file_list_action_view_list)
+            }
+        }
         val checkedViewTypeItem = when (viewType) {
             FileViewType.LIST -> menuBinding.viewListItem
             FileViewType.GRID -> menuBinding.viewGridItem
@@ -2452,6 +2477,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private class MenuBinding private constructor(
         val menu: Menu,
         val searchItem: MenuItem,
+        val toggleViewItem: MenuItem?,
         val viewSortItem: MenuItem,
         val viewListItem: MenuItem,
         val viewGridItem: MenuItem,
@@ -2469,7 +2495,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             fun inflate(menu: Menu, inflater: MenuInflater): MenuBinding {
                 inflater.inflate(R.menu.file_list, menu)
                 return MenuBinding(
-                    menu, menu.findItem(R.id.action_search), menu.findItem(R.id.action_view_sort),
+                    menu, menu.findItem(R.id.action_search),
+                    menu.findItem(R.id.action_toggle_view),
+                    menu.findItem(R.id.action_view_sort),
                     menu.findItem(R.id.action_view_list), menu.findItem(R.id.action_view_grid),
                     menu.findItem(R.id.action_sort_by_name),
                     menu.findItem(R.id.action_sort_by_type),

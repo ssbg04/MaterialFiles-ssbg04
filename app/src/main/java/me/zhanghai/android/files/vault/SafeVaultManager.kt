@@ -67,6 +67,27 @@ class SafeVaultStore(
     }
 
     @Synchronized
+    fun lockBytes(displayName: String, originalPath: String, plainBytes: ByteArray): VaultEntry {
+        blobsDir.mkdirs()
+        val id = UUID.randomUUID().toString()
+        val vaultFileName = "$id.vault"
+        val dest = File(blobsDir, vaultFileName)
+        val encrypted = encryptBytes(plainBytes)
+        dest.writeBytes(encrypted)
+
+        val entry = VaultEntry(
+            id = id,
+            originalPath = originalPath,
+            vaultFileName = vaultFileName,
+            displayName = displayName,
+            sizeBytes = plainBytes.size.toLong(),
+            lockedAtMillis = System.currentTimeMillis()
+        )
+        writeIndex(readIndex() + entry)
+        return entry
+    }
+
+    @Synchronized
     fun restoreFile(entry: VaultEntry): File? {
         val blob = File(blobsDir, entry.vaultFileName)
         if (!blob.exists()) {
@@ -205,6 +226,14 @@ object SafeVaultManager {
     fun lockFile(file: File): VaultEntry? =
         try {
             store.lockFile(file)
+        } catch (e: Throwable) {
+            e.printStackTrace()
+            null
+        }
+
+    fun lockBytes(displayName: String, originalPath: String, plainBytes: ByteArray): VaultEntry? =
+        try {
+            store.lockBytes(displayName, originalPath, plainBytes)
         } catch (e: Throwable) {
             e.printStackTrace()
             null

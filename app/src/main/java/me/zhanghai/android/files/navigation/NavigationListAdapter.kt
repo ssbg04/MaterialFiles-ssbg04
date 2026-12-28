@@ -9,11 +9,17 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.RippleDrawable
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.annotation.Px
 import androidx.annotation.StyleRes
 import androidx.core.content.res.ResourcesCompat
@@ -33,6 +39,8 @@ import me.zhanghai.android.files.databinding.NavigationDividerItemBinding
 import me.zhanghai.android.files.databinding.NavigationItemBinding
 import me.zhanghai.android.files.ui.AutoMirrorDrawable
 import me.zhanghai.android.files.ui.SimpleAdapter
+import me.zhanghai.android.files.util.dpToDimensionPixelSize
+import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.util.getColorStateListByAttr
 import me.zhanghai.android.files.util.layoutInflater
 
@@ -149,12 +157,87 @@ class NavigationListAdapter(
         getItem(position)?.id ?: list.subList(0, position).count { it == null }.toLong()
 
     override fun getItemViewType(position: Int): Int {
-        val viewType = if (getItem(position) != null) ViewType.ITEM else ViewType.DIVIDER
+        val item = getItem(position)
+        val viewType = when {
+            item == null -> ViewType.DIVIDER
+            item.isDrawerHeader -> ViewType.HEADER
+            item.isSectionHeader -> ViewType.SECTION
+            else -> ViewType.ITEM
+        }
         return viewType.ordinal
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when (ViewType.entries[viewType]) {
+            ViewType.HEADER -> {
+                val ctx = parent.context
+                val root = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = RecyclerView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                    val hPad = ctx.dpToDimensionPixelSize(20)
+                    setPadding(hPad, ctx.dpToDimensionPixelSize(16), hPad, ctx.dpToDimensionPixelSize(10))
+                }
+                val topRow = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                }
+                val logo = ImageView(ctx).apply {
+                    setImageResource(R.mipmap.launcher_icon)
+                    val sz = ctx.dpToDimensionPixelSize(36)
+                    layoutParams = LinearLayout.LayoutParams(sz, sz).apply {
+                        marginEnd = ctx.dpToDimensionPixelSize(12)
+                    }
+                }
+                val titleCol = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                }
+                val titleView = TextView(ctx).apply {
+                    textSize = 18f
+                    typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                    setTextColor(ctx.getColorByAttr(android.R.attr.textColorPrimary))
+                }
+                val subtitleView = TextView(ctx).apply {
+                    textSize = 12f
+                    setTextColor(ctx.getColorByAttr(android.R.attr.textColorSecondary))
+                }
+                titleCol.addView(titleView)
+                titleCol.addView(subtitleView)
+                topRow.addView(logo)
+                topRow.addView(titleCol)
+                root.addView(topRow)
+
+                val progress = ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal).apply {
+                    max = 100
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ctx.dpToDimensionPixelSize(6)
+                    ).apply { topMargin = ctx.dpToDimensionPixelSize(10) }
+                }
+                root.addView(progress)
+                HeaderHolder(root, titleView, subtitleView, progress)
+            }
+            ViewType.SECTION -> {
+                val ctx = parent.context
+                val label = TextView(ctx).apply {
+                    layoutParams = RecyclerView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                    textSize = 11.5f
+                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                    isAllCaps = true
+                    letterSpacing = 0.08f
+                    setTextColor(ctx.getColorByAttr(android.R.attr.textColorSecondary))
+                    alpha = 0.85f
+                    val hPad = ctx.dpToDimensionPixelSize(20)
+                    setPadding(hPad, ctx.dpToDimensionPixelSize(10), hPad, ctx.dpToDimensionPixelSize(4))
+                }
+                SectionHolder(label)
+            }
             ViewType.ITEM ->
                 ItemHolder(
                     NavigationItemBinding.inflate(parent.context.layoutInflater, parent, false)
@@ -217,6 +300,24 @@ class NavigationListAdapter(
         payloads: List<Any>
     ) {
         when (ViewType.entries[getItemViewType(position)]) {
+            ViewType.HEADER -> {
+                val item = getItem(position)!!
+                val h = holder as HeaderHolder
+                h.titleText.text = item.getTitle(h.titleText.context)
+                val sub = item.getSubtitle(h.subtitleText.context)
+                h.subtitleText.text = sub
+                h.subtitleText.isVisible = !sub.isNullOrEmpty()
+                val pct = item.getQuotaProgress()
+                h.progressBar.isVisible = pct != null
+                if (pct != null) {
+                    h.progressBar.progress = pct
+                }
+            }
+            ViewType.SECTION -> {
+                val item = getItem(position)!!
+                val h = holder as SectionHolder
+                h.titleText.text = item.getTitle(h.titleText.context)
+            }
             ViewType.ITEM -> {
                 val item = getItem(position)!!
                 val binding = (holder as ItemHolder).binding
@@ -275,9 +376,20 @@ class NavigationListAdapter(
     )
 
     private enum class ViewType {
+        HEADER,
+        SECTION,
         ITEM,
         DIVIDER
     }
+
+    private class HeaderHolder(
+        root: ViewGroup,
+        val titleText: TextView,
+        val subtitleText: TextView,
+        val progressBar: ProgressBar
+    ) : RecyclerView.ViewHolder(root)
+
+    private class SectionHolder(val titleText: TextView) : RecyclerView.ViewHolder(titleText)
 
     private class ItemHolder(val binding: NavigationItemBinding) : RecyclerView.ViewHolder(
         binding.root

@@ -16,4 +16,9 @@
         android:id="@+id/action_create_file"
         android:icon="@drawable/file_icon_white_24dp"
         android:title="@string/file_list_action_create_file" />
+
+    <item
+        android:id="@+id/action_add_cloud_storage"
+        android:icon="@drawable/cloud_icon_white_24dp"
+        android:title="@string/navigation_add_storage" />
 </menu>

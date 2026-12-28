@@ -50,28 +50,94 @@ import me.zhanghai.android.files.util.valueCompat
 val navigationItems: List<NavigationItem?>
     get() =
         mutableListOf<NavigationItem?>().apply {
-            addAll(storageItems)
+            add(DrawerHeaderItem())
+
+            val allStorages = Settings.STORAGES.valueCompat.filter { it.isVisible }
+            val localStorages = allStorages.filter { it.linuxPath != null }.map {
+                if (it.path != null) PathStorageItem(it) else IntentStorageItem(it)
+            }
+            val remoteStorages = allStorages.filter { it.linuxPath == null }.map {
+                if (it.path != null) PathStorageItem(it) else IntentStorageItem(it)
+            }
+
+            // Storage section (Internal storage, Root, SD/USB)
+            add(SectionHeaderItem("Storage"))
+            addAll(localStorages)
             if (Environment::class.supportsExternalStorageManager()) {
-                // Starting with R, we can get read/write access to non-primary storage volumes with
-                // MANAGE_EXTERNAL_STORAGE. However before R, we only have read-only access to them
-                // and need to use the Storage Access Framework instead, so hide them in this case
-                // to avoid confusion.
                 addAll(storageVolumeItems)
             }
+
+            // Cloud & Network section
+            add(null)
+            add(SectionHeaderItem("Cloud"))
+            addAll(remoteStorages)
             add(AddStorageItem())
+
+            // Categories section
             val standardDirectoryItems = standardDirectoryItems
             if (standardDirectoryItems.isNotEmpty()) {
                 add(null)
+                add(SectionHeaderItem("Categories"))
                 addAll(standardDirectoryItems)
             }
+
+            // Bookmarks section (if any)
             val bookmarkDirectoryItems = bookmarkDirectoryItems
             if (bookmarkDirectoryItems.isNotEmpty()) {
                 add(null)
+                add(SectionHeaderItem("Bookmarks"))
                 addAll(bookmarkDirectoryItems)
             }
+
+            // Tools section
             add(null)
-            addAll(menuItems)
+            add(SectionHeaderItem("Tools"))
+            addAll(toolMenuItems)
+
+            // File sharing section
+            add(null)
+            add(SectionHeaderItem("File sharing"))
+            addAll(sharingMenuItems)
+
+            // System section
+            add(null)
+            add(SectionHeaderItem("System"))
+            addAll(systemMenuItems)
         }
+
+private class DrawerHeaderItem : NavigationItem() {
+    override val id: Long = -1001L
+    override val isDrawerHeader: Boolean = true
+    override val iconRes: Int? = null
+
+    override fun getTitle(context: Context): String = context.getString(R.string.app_name)
+
+    override fun getSubtitle(context: Context): String? {
+        val path = Environment.getExternalStorageDirectory().path
+        return getStorageSubtitle(path, context)
+    }
+
+    override fun getQuotaProgress(): Int? {
+        val path = Environment.getExternalStorageDirectory().path
+        val total = JavaFile.getTotalSpace(path)
+        if (total <= 0L) return null
+        val free = JavaFile.getFreeSpace(path)
+        val used = (total - free).coerceAtLeast(0L)
+        return ((used * 100L) / total).toInt().coerceIn(0, 100)
+    }
+
+    override fun onClick(listener: Listener) {}
+}
+
+private class SectionHeaderItem(private val title: String) : NavigationItem() {
+    override val id: Long = -2000L - title.hashCode().toLong()
+    override val isSectionHeader: Boolean = true
+    override val iconRes: Int? = null
+
+    override fun getTitle(context: Context): String = title
+
+    override fun onClick(listener: Listener) {}
+}
 
 private val storageItems: List<NavigationItem>
     @Size(min = 0)
@@ -388,8 +454,7 @@ private class BookmarkDirectoryItem(
     }
 }
 
-private val menuItems: List<NavigationItem>
-    @Size(7)
+private val toolMenuItems: List<NavigationItem>
     get() = listOf(
         IntentMenuItem(
             R.drawable.device_icon_white_24dp, R.string.storage_analyzer_title,
@@ -400,12 +465,11 @@ private val menuItems: List<NavigationItem>
             R.drawable.lock_icon_white_24dp, R.string.safe_vault_title,
             SafeVaultActivity::class.createIntent(),
             subtitleProvider = { context -> context.getString(R.string.safe_vault_subtitle) }
-        ),
-        IntentMenuItem(
-            R.drawable.delete_icon_control_normal_24dp, R.string.recycle_bin_title,
-            RecycleBinActivity::class.createIntent(),
-            subtitleProvider = { context -> RecycleBinManager.getSummaryCount(context) }
-        ),
+        )
+    )
+
+private val sharingMenuItems: List<NavigationItem>
+    get() = listOf(
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.shared_links_title,
             SharedLinksActivity::class.createIntent(),
@@ -414,6 +478,15 @@ private val menuItems: List<NavigationItem>
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.navigation_ftp_server,
             FtpServerActivity::class.createIntent()
+        )
+    )
+
+private val systemMenuItems: List<NavigationItem>
+    get() = listOf(
+        IntentMenuItem(
+            R.drawable.delete_icon_control_normal_24dp, R.string.recycle_bin_title,
+            RecycleBinActivity::class.createIntent(),
+            subtitleProvider = { context -> RecycleBinManager.getSummaryCount(context) }
         ),
         IntentMenuItem(
             R.drawable.settings_icon_white_24dp, R.string.navigation_settings,

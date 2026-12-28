@@ -4,6 +4,7 @@
 
 package me.zhanghai.android.files.storage.analyzer
 
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Environment
 import android.text.format.Formatter
@@ -341,6 +342,76 @@ class StorageAnalyzerActivity : AppActivity() {
         col.addView(headerCard)
 
         val totalScanned = report.scannedBytes.coerceAtLeast(1L)
+        fun categoryColor(cat: StorageAnalyzerEngine.Category): Int = when (cat) {
+            StorageAnalyzerEngine.Category.VIDEOS -> 0xFF42A5F5.toInt()
+            StorageAnalyzerEngine.Category.PHOTOS -> 0xFF66BB6A.toInt()
+            StorageAnalyzerEngine.Category.AUDIO -> 0xFFAB47BC.toInt()
+            StorageAnalyzerEngine.Category.DOCUMENTS -> 0xFFFFA726.toInt()
+            StorageAnalyzerEngine.Category.APPS -> 0xFFEF5350.toInt()
+            StorageAnalyzerEngine.Category.ARCHIVES -> 0xFF26C6DA.toInt()
+            StorageAnalyzerEngine.Category.OTHER -> 0xFF78909C.toInt()
+        }
+
+        // Stacked visual category breakdown bar inside header card
+        val nonEmptyCats = report.categories.filter { it.bytes > 0L }
+        if (nonEmptyCats.isNotEmpty()) {
+            val stackedBar = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    dpToDimensionPixelSize(12)
+                ).apply { topMargin = dpToDimensionPixelSize(12) }
+                clipToOutline = true
+                background = GradientDrawable().apply {
+                    cornerRadius = dpToDimensionPixelSize(6).toFloat()
+                    setColor(0x22FFFFFF)
+                }
+            }
+            for (stat in nonEmptyCats) {
+                val weight = (stat.bytes.toFloat() / totalScanned.toFloat()).coerceAtLeast(0.02f)
+                stackedBar.addView(View(this).apply {
+                    setBackgroundColor(categoryColor(stat.category))
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, weight)
+                })
+            }
+            headerCard.addView(stackedBar)
+
+            val legendRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dpToDimensionPixelSize(8) }
+            }
+            for (stat in nonEmptyCats.take(4)) {
+                val chip = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    ).apply { marginEnd = dpToDimensionPixelSize(10) }
+                }
+                val dotSz = dpToDimensionPixelSize(8)
+                chip.addView(View(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(dotSz, dotSz).apply {
+                        marginEnd = dpToDimensionPixelSize(4)
+                    }
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(categoryColor(stat.category))
+                    }
+                })
+                chip.addView(TextView(this).apply {
+                    text = stat.category.label
+                    textSize = 11f
+                    setTextColor(getColorByAttr(android.R.attr.textColorSecondary))
+                })
+                legendRow.addView(chip)
+            }
+            headerCard.addView(legendRow)
+        }
+
         for (stat in report.categories) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -356,7 +427,20 @@ class StorageAnalyzerActivity : AppActivity() {
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = dpToDimensionPixelSize(8) }
             }
-            val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val top = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            val dotSz = dpToDimensionPixelSize(10)
+            top.addView(View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(dotSz, dotSz).apply {
+                    marginEnd = dpToDimensionPixelSize(8)
+                }
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(categoryColor(stat.category))
+                }
+            })
             top.addView(TextView(this).apply {
                 text = "${stat.category.label} (${stat.count})"
                 textSize = 14f

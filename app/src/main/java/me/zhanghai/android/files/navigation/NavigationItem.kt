@@ -15,6 +15,10 @@ import me.zhanghai.android.files.compat.getDrawableCompat
 abstract class NavigationItem {
     abstract val id: Long
 
+    open val isDrawerHeader: Boolean get() = false
+
+    open val isSectionHeader: Boolean get() = false
+
     fun getIcon(context: Context): Drawable = context.getDrawableCompat(iconRes!!)
 
     @get:DrawableRes

@@ -13,13 +13,13 @@
     android:layout_height="@dimen/two_line_list_item_height"
     android:layout_marginStart="12dp"
     android:layout_marginEnd="12dp"
-    android:layout_marginTop="2dp"
-    android:layout_marginBottom="2dp"
+    android:layout_marginTop="1.5dp"
+    android:layout_marginBottom="1.5dp"
     android:foreground="@drawable/soft_solid_press_selector"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="6dp"
-    android:paddingEnd="6dp">
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp">
 
     <FrameLayout
         android:id="@+id/iconLayout"
@@ -93,20 +93,23 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:duplicateParentState="true"
+            android:fontFamily="sans-serif-medium"
             android:marqueeRepeatLimit="marquee_forever"
             android:singleLine="true"
-            android:textAppearance="?textAppearanceListItem" />
+            android:textAppearance="?textAppearanceListItem"
+            android:textSize="15sp" />
 
         <me.zhanghai.android.files.ui.AutoGoneTextView
             android:id="@+id/descriptionText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="1dp"
             android:duplicateParentState="true"
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="?textAppearanceListItemSecondary"
-            android:textColor="?android:textColorSecondary" />
+            android:textColor="?android:textColorSecondary"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <!--
