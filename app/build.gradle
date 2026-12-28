@@ -5,6 +5,7 @@
 
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-parcelize'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 apply from: '../signing.gradle'
 
@@ -16,7 +17,7 @@ android {
     ndkVersion '30.0.16248370'
     defaultConfig {
         applicationId 'com.crischarles.android.files'
-        minSdk 23
+        minSdk 24
         // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
         //noinspection OldTargetApi
         targetSdk 36
@@ -46,6 +47,7 @@ android {
     buildFeatures {
         aidl true
         buildConfig true
+        compose true
         resValues true
         viewBinding true
     }
@@ -157,6 +159,16 @@ dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.4.0'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
     implementation 'com.google.android.material:material:1.14.0'
+
+    // Jetpack Compose + Material 3 Expressive (stable 1.5.x via 2026.12.00 BOM)
+    implementation platform('androidx.compose:compose-bom:2026.12.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.animation:animation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.compose.runtime:runtime-livedata'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
 
     implementation 'com.caverock:androidsvg-aar:1.4'
     implementation 'com.davemorrissey.labs:subsampling-scale-image-view-androidx:3.10.0'

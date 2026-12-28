@@ -47,6 +47,58 @@ import me.zhanghai.android.files.util.putArgs
 import me.zhanghai.android.files.util.supportsExternalStorageManager
 import me.zhanghai.android.files.util.valueCompat
 
+data class ExpressiveDrawerSections(
+    val header: NavigationItem,
+    val storageItems: List<NavigationItem>,
+    val cloudItems: List<NavigationItem>,
+    val addStorageItem: NavigationItem,
+    val categoryItems: List<NavigationItem>,
+    val bookmarkItems: List<NavigationItem>,
+    val toolItems: List<NavigationItem>,
+    val sharingItems: List<NavigationItem>,
+    val recycleBinItem: NavigationItem,
+    val settingsItem: NavigationItem,
+    val aboutItem: NavigationItem,
+    val downloadsItem: NavigationItem?,
+    val safeVaultItem: NavigationItem
+)
+
+fun buildExpressiveDrawerSections(): ExpressiveDrawerSections {
+    val allStorages = Settings.STORAGES.valueCompat.filter { it.isVisible }
+    val localStorages = mutableListOf<NavigationItem>()
+    allStorages.filter { it.linuxPath != null }.mapTo(localStorages) {
+        if (it.path != null) PathStorageItem(it) else IntentStorageItem(it)
+    }
+    if (Environment::class.supportsExternalStorageManager()) {
+        localStorages.addAll(storageVolumeItems)
+    }
+    val remoteStorages = allStorages.filter { it.linuxPath == null }.map {
+        if (it.path != null) PathStorageItem(it) else IntentStorageItem(it)
+    }
+    val stdDirs = standardDirectoryItems
+    val downloads = stdDirs.firstOrNull {
+        it is StandardDirectoryItem && it.id == R.string.navigation_standard_directory_downloads.toLong()
+    } ?: stdDirs.firstOrNull()
+    val tools = toolMenuItems
+    val sharing = sharingMenuItems
+    val sys = systemMenuItems
+    return ExpressiveDrawerSections(
+        header = DrawerHeaderItem(),
+        storageItems = localStorages,
+        cloudItems = remoteStorages,
+        addStorageItem = AddStorageItem(),
+        categoryItems = stdDirs,
+        bookmarkItems = bookmarkDirectoryItems,
+        toolItems = tools,
+        sharingItems = sharing,
+        recycleBinItem = sys[0],
+        settingsItem = sys[1],
+        aboutItem = sys[2],
+        downloadsItem = downloads,
+        safeVaultItem = tools[1]
+    )
+}
+
 val navigationItems: List<NavigationItem?>
     get() =
         mutableListOf<NavigationItem?>().apply {

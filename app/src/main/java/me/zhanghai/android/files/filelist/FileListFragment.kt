@@ -75,7 +75,9 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import android.widget.HorizontalScrollView
@@ -248,8 +250,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private val progressHandler = Handler(Looper.getMainLooper())
     private var showProgressRunnable: Runnable? = null
     private var transferModalController: TransferProgressModalController? = null
-    private var bottomDockContainer: View? = null
     private var syncBottomDockAndFab: (() -> Unit)? = null
+    private val expressiveSelectedTab = mutableStateOf(ExpressiveBottomTab.BROWSE)
+    private val expressiveShowNavBar = mutableStateOf(true)
+    private val expressiveShowFab = mutableStateOf(true)
+    private val expressiveBarVisible = mutableStateOf(true)
+    private val expressiveHasActiveTransfers = mutableStateOf(false)
+    private val expressiveFabExpanded = mutableStateOf(false)
+    private var expressiveFabBackCallback: OnBackPressedCallback? = null
     private val paneInstanceId: String = UUID.randomUUID().toString()
     private var searchFilterScrollView: HorizontalScrollView? = null
     private var activeQuickFilter: QuickFilter = QuickFilter.ALL
@@ -365,95 +373,133 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.recyclerView.setOnApplyWindowInsetsListener(
             ScrollingViewOnApplyWindowInsetsListener(binding.recyclerView, fastScroller)
         )
-        val bottomNavBlurView = binding.root.findViewById<BlurView>(R.id.bottomNavBlurView)
-        binding.bottomNavigationView?.let { bottomNav ->
-            val dockContainer: View = bottomNavBlurView ?: bottomNav
-            bottomDockContainer = dockContainer
-            if (args.isSecondarySplitPane) {
-                dockContainer.isVisible = false
-            } else {
-                if (bottomNavBlurView != null) {
-                    FrostedGlassHelper.setupOneUiBlur(
-                        blurView = bottomNavBlurView,
-                        blurRoot = binding.persistentBarLayout,
-                        cornerRadiusPx = resources.getDimension(R.dimen.corner_dock),
-                        blurRadius = 26f
+        val composeChrome = binding.expressiveBottomChrome
+        if (composeChrome != null) {
+            binding.speedDialView.isVisible = false
+            var currentNavInsetBottom = 0
+            fun syncComposeChromeAndListClearance() {
+                val isSplit = DualWindowCoordinator.isSplitOpen
+                val isBottomBarActive = bottomActionMode.isActive
+                val isPickMode = viewModel.pickOptions != null
+                val isActivePane = !isSplit ||
+                    (DualWindowCoordinator.activePaneIsSecondary == args.isSecondarySplitPane)
+                val showNav = !args.isSecondarySplitPane && !isBottomBarActive && !isSplit && !isPickMode
+                val showFab = isActivePane && !isBottomBarActive && !isPickMode
+                expressiveShowNavBar.value = showNav
+                expressiveShowFab.value = showFab
+                if (!showFab && expressiveFabExpanded.value) {
+                    expressiveFabExpanded.value = false
+                    expressiveFabBackCallback?.isEnabled = false
+                    FrostedGlassHelper.clearBlur(binding.contentLayout)
+                }
+                val listBottomPad = when {
+                    isBottomBarActive -> requireContext().dpToDimensionPixelSize(16)
+                    showNav -> requireContext().dpToDimensionPixelSize(104) + currentNavInsetBottom
+                    showFab -> requireContext().dpToDimensionPixelSize(84) + currentNavInsetBottom
+                    else -> currentNavInsetBottom
+                }
+                binding.recyclerView.clipToPadding = false
+                if (binding.recyclerView.paddingBottom != listBottomPad) {
+                    binding.recyclerView.setPaddingRelative(
+                        binding.recyclerView.paddingStart,
+                        binding.recyclerView.paddingTop,
+                        binding.recyclerView.paddingEnd,
+                        listBottomPad
                     )
-                } else {
-                    bottomNav.background = FrostedGlassHelper.createFrostedGlassDrawable(
-                        requireContext(),
-                        cornerRadiusDp = -1f,
-                        fillAlpha = 200,
-                        strokeAlpha = 20
-                    )
-                    bottomNav.clipToOutline = true
                 }
-                val baseBottomMargin = requireContext().dpToDimensionPixelSize(12)
-                val defaultNavHeight = requireContext().dpToDimensionPixelSize(68)
-                var currentNavInsetBottom = 0
-                fun syncDockAndListClearance() {
-                    val isSplit = DualWindowCoordinator.isSplitOpen
-                    val isBottomBarActive = bottomActionMode.isActive
-                    dockContainer.isVisible = !isBottomBarActive && !isSplit
-                    val navHeight = dockContainer.height.takeIf { it > 0 } ?: defaultNavHeight
-                    val dockBottomMargin = baseBottomMargin + currentNavInsetBottom
-                    (dockContainer.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                        if (lp.bottomMargin != dockBottomMargin) {
-                            lp.bottomMargin = dockBottomMargin
-                            dockContainer.layoutParams = lp
-                        }
-                    }
-                    (binding.speedDialView.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
-                        // SpeedDialView parent already applies fitsSystemWindows bottom inset and
-                        // SpeedDialView has 16dp internal shadow padding around its 56dp main FAB.
-                        val fabInternalPad = requireContext().dpToDimensionPixelSize(16)
-                        val fabSize = requireContext().dpToDimensionPixelSize(56)
-                        val fabBottom = if (isBottomBarActive || isSplit) {
-                            0
-                        } else {
-                            (baseBottomMargin + ((navHeight - fabSize) / 2) - fabInternalPad)
-                                .coerceAtLeast(0)
-                        }
-                        if (lp.bottomMargin != fabBottom) {
-                            lp.bottomMargin = fabBottom
-                            binding.speedDialView.layoutParams = lp
-                        }
-                    }
-                    val listBottomPad = if (isSplit) {
-                        requireContext().dpToDimensionPixelSize(80)
-                    } else {
-                        navHeight + dockBottomMargin + requireContext().dpToDimensionPixelSize(36)
-                    }
-                    binding.recyclerView.clipToPadding = false
-                    if (binding.recyclerView.paddingBottom != listBottomPad) {
-                        binding.recyclerView.setPaddingRelative(
-                            binding.recyclerView.paddingStart,
-                            binding.recyclerView.paddingTop,
-                            binding.recyclerView.paddingEnd,
-                            listBottomPad
-                        )
-                    }
-                }
-                syncBottomDockAndFab = ::syncDockAndListClearance
-                ViewCompat.setOnApplyWindowInsetsListener(dockContainer) { _, insets ->
-                    currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-                    syncDockAndListClearance()
-                    insets
-                }
-                dockContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                    syncDockAndListClearance()
-                }
-                binding.bottomBarLayout.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                    if (bottomActionMode.isActive) {
-                        syncDockAndListClearance()
-                    }
-                }
-                syncDockAndListClearance()
             }
-        }
-        binding.root.findViewById<View>(R.id.navigationFragment)?.let { navContainer ->
-            navContainer.background = FrostedGlassHelper.createFrostedDrawerDrawable(requireContext())
-            navContainer.clipToOutline = true
+            syncBottomDockAndFab = ::syncComposeChromeAndListClearance
+            ViewCompat.setOnApplyWindowInsetsListener(composeChrome) { _, insets ->
+                currentNavInsetBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+                syncComposeChromeAndListClearance()
+                insets
+            }
+            binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    if (dy > 14 && expressiveBarVisible.value && !expressiveFabExpanded.value) {
+                        expressiveBarVisible.value = false
+                    } else if ((dy < -10 || !recyclerView.canScrollVertically(-1)) &&
+                        !expressiveBarVisible.value
+                    ) {
+                        expressiveBarVisible.value = true
+                    }
+                }
+            })
+            val fabBackCb = object : OnBackPressedCallback(false) {
+                override fun handleOnBackPressed() {
+                    expressiveFabExpanded.value = false
+                    isEnabled = false
+                    FrostedGlassHelper.clearBlur(binding.contentLayout)
+                }
+            }
+            expressiveFabBackCallback = fabBackCb
+            addOnBackPressedCallback(fabBackCb)
+
+            composeChrome.setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
+            composeChrome.setContent {
+                ExpressiveBottomChrome(
+                    selectedTab = expressiveSelectedTab.value,
+                    showNavBar = expressiveShowNavBar.value,
+                    showFab = expressiveShowFab.value,
+                    isBarVisible = expressiveBarVisible.value,
+                    hasActiveTransfers = expressiveHasActiveTransfers.value,
+                    fabExpanded = expressiveFabExpanded.value,
+                    onFabExpandedChange = { expanded ->
+                        expressiveFabExpanded.value = expanded
+                        fabBackCb.isEnabled = expanded
+                        if (expanded) {
+                            FrostedGlassHelper.applySoftBlur(binding.contentLayout, 22f)
+                        } else {
+                            FrostedGlassHelper.clearBlur(binding.contentLayout)
+                        }
+                    },
+                    onTabClick = { tab ->
+                        composeChrome.performSubtleTick()
+                        when (tab) {
+                            ExpressiveBottomTab.BROWSE -> {
+                                expressiveSelectedTab.value = ExpressiveBottomTab.BROWSE
+                                navigateToDefaultRoot()
+                            }
+                            ExpressiveBottomTab.CLOUD -> {
+                                val cloudServers = Settings.STORAGES.valueCompat
+                                    .filterIsInstance<CloudServer>()
+                                CloudStoragePickerBottomSheet.show(
+                                    context = requireContext(),
+                                    cloudServers = cloudServers,
+                                    onSelectServer = { server ->
+                                        expressiveSelectedTab.value = ExpressiveBottomTab.CLOUD
+                                        navigateToRoot(server.path)
+                                    },
+                                    onAddCloud = {
+                                        startActivitySafe(AddStorageDialogActivity::class.createIntent())
+                                    }
+                                )
+                            }
+                            ExpressiveBottomTab.RULES -> {
+                                startActivitySafe(FileRuleListActivity::class.createIntent())
+                            }
+                            ExpressiveBottomTab.SEARCH -> {
+                                if (this@FileListFragment::menuBinding.isInitialized) {
+                                    menuBinding.searchItem.expandActionView()
+                                }
+                            }
+                        }
+                    },
+                    onCreateFolder = { showCreateDirectoryDialog() },
+                    onCreateFile = { showCreateFileDialog() },
+                    onAddCloudStorage = {
+                        startActivitySafe(AddStorageDialogActivity::class.createIntent())
+                    }
+                )
+            }
+            binding.bottomBarLayout.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                if (bottomActionMode.isActive) {
+                    syncComposeChromeAndListClearance()
+                }
+            }
+            syncComposeChromeAndListClearance()
         }
         val drawerContent = binding.root.findViewById<View>(R.id.drawerContentLayout)
         binding.drawerLayout?.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
@@ -465,66 +511,30 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 FrostedGlassHelper.clearBlur(drawerContent)
             }
         })
-        binding.bottomNavigationView?.setOnItemSelectedListener { item ->
-            binding.bottomNavigationView?.let {
-                it.performSubtleTick()
-                MotionHelper.animateExpressiveSpringPop(it, 0.98f)
-            }
-            when (item.itemId) {
-                R.id.nav_browse -> {
-                    navigateToDefaultRoot()
-                    true
-                }
-                R.id.nav_cloud -> {
-                    val cloudServers = Settings.STORAGES.valueCompat
-                        .filterIsInstance<CloudServer>()
-                    CloudStoragePickerBottomSheet.show(
-                        context = requireContext(),
-                        cloudServers = cloudServers,
-                        onSelectServer = { server -> navigateToRoot(server.path) },
-                        onAddCloud = {
-                            startActivitySafe(AddStorageDialogActivity::class.createIntent())
-                        }
-                    )
-                    false
-                }
-                R.id.nav_rules -> {
-                    startActivitySafe(FileRuleListActivity::class.createIntent())
-                    false
-                }
-                R.id.nav_settings -> {
-                    startActivitySafe(SettingsActivity::class.createIntent())
-                    false
-                }
-                else -> false
-            }
-        }
-        binding.speedDialView.inflate(R.menu.file_list_speed_dial)
-        binding.speedDialView.setOnChangeListener(object : SpeedDialView.OnChangeListener {
-            override fun onMainActionSelected(): Boolean = false
+        if (composeChrome == null) {
+            binding.speedDialView.inflate(R.menu.file_list_speed_dial)
+            binding.speedDialView.setOnChangeListener(object : SpeedDialView.OnChangeListener {
+                override fun onMainActionSelected(): Boolean = false
 
-            override fun onToggleChanged(isOpen: Boolean) {
-                if (isOpen) {
-                    FrostedGlassHelper.applySoftBlur(binding.contentLayout, 24f)
-                    FrostedGlassHelper.applySoftBlur(bottomDockContainer, 20f)
-                } else {
-                    FrostedGlassHelper.clearBlur(binding.contentLayout)
-                    FrostedGlassHelper.clearBlur(bottomDockContainer)
+                override fun onToggleChanged(isOpen: Boolean) {
+                    if (isOpen) {
+                        FrostedGlassHelper.applySoftBlur(binding.contentLayout, 24f)
+                    } else {
+                        FrostedGlassHelper.clearBlur(binding.contentLayout)
+                    }
                 }
+            })
+            binding.speedDialView.setOnActionSelectedListener {
+                when (it.id) {
+                    R.id.action_create_file -> showCreateFileDialog()
+                    R.id.action_create_directory -> showCreateDirectoryDialog()
+                    R.id.action_add_cloud_storage -> startActivitySafe(
+                        AddStorageDialogActivity::class.createIntent()
+                    )
+                }
+                binding.speedDialView.close()
+                true
             }
-        })
-        binding.speedDialView.setOnActionSelectedListener {
-            when (it.id) {
-                R.id.action_create_file -> showCreateFileDialog()
-                R.id.action_create_directory -> showCreateDirectoryDialog()
-                R.id.action_add_cloud_storage -> startActivitySafe(
-                    AddStorageDialogActivity::class.createIntent()
-                )
-            }
-            // Returning false causes the speed dial to close without animation.
-            //return false
-            binding.speedDialView.close()
-            true
         }
 
         val viewLifecycleOwner = viewLifecycleOwner
@@ -663,7 +673,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         fun syncActiveSplitPaneUi() {
             val splitOpen = DualWindowCoordinator.isSplitOpen
             val isActive = !splitOpen || (DualWindowCoordinator.activePaneIsSecondary == args.isSecondarySplitPane)
-            binding.speedDialView.isVisible = isActive && viewModel.pickOptions == null
+            if (binding.expressiveBottomChrome == null) {
+                binding.speedDialView.isVisible = isActive && viewModel.pickOptions == null
+            }
             binding.breadcrumbLayout.alpha = if (isActive) 1f else 0.62f
             syncBottomDockAndFab?.invoke()
             updateViewSortMenuItems()
@@ -683,6 +695,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
             transferModalController = modalController
             FileJobProgressBus.activeJobsLiveData.observe(viewLifecycleOwner) { states ->
+                expressiveHasActiveTransfers.value = states.isNotEmpty()
                 modalController.render(states)
             }
             viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
@@ -2472,7 +2485,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val bottomToolbar: Toolbar,
         val bottomCreateFileNameEdit: EditText,
         val speedDialView: SpeedDialView,
-        val bottomNavigationView: BottomNavigationView? = null
+        val expressiveBottomChrome: ComposeView? = null
     ) {
         companion object {
             fun inflate(
@@ -2497,7 +2510,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     contentBinding.swipeRefreshLayout, contentBinding.recyclerView,
                     bottomBarBinding.bottomBarLayout, bottomBarBinding.bottomToolbar,
                     bottomBarBinding.bottomCreateFileNameEdit, speedDialBinding.speedDialView,
-                    includeBinding.bottomNavigationView
+                    includeBinding.expressiveBottomChrome
                 )
             }
         }

@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
+ * Copyright (c) 2026 Filetalino
  * All Rights Reserved.
  */
 
@@ -10,53 +11,44 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
-import androidx.recyclerview.widget.LinearLayoutManager
 import java8.nio.file.Path
-import me.zhanghai.android.files.databinding.NavigationFragmentBinding
-import me.zhanghai.android.files.ui.SpringOverscrollEdgeEffectFactory
 import me.zhanghai.android.files.util.startActivitySafe
 
 class NavigationFragment : Fragment(), NavigationItem.Listener {
-    private lateinit var binding: NavigationFragmentBinding
-
-    private lateinit var adapter: NavigationListAdapter
-
     lateinit var listener: Listener
+
+    private val currentPathState = mutableStateOf<Path?>(null)
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View =
-        NavigationFragmentBinding.inflate(inflater, container, false)
-            .also { binding = it }
-            .root
+    ): View {
+        val isPersistentTablet = resources.configuration.smallestScreenWidthDp >= 600 &&
+            resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                ExpressiveNavigationDrawerContent(
+                    listener = this@NavigationFragment,
+                    currentPath = currentPathState.value,
+                    isPersistentTablet = isPersistentTablet
+                )
+            }
+        }
+    }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        binding.recyclerView.setHasFixedSize(true)
-        // TODO: Needed?
-        //binding.recyclerView.setItemAnimator(new NoChangeAnimationItemAnimator())
-        val context = requireContext()
-        binding.recyclerView.layoutManager = LinearLayoutManager(context)
-        binding.recyclerView.edgeEffectFactory = SpringOverscrollEdgeEffectFactory()
-        adapter = NavigationListAdapter(this, context)
-        binding.recyclerView.adapter = adapter
-
-        val viewLifecycleOwner = viewLifecycleOwner
-        NavigationItemListLiveData.observe(viewLifecycleOwner) { onNavigationItemsChanged(it) }
-        listener.observeCurrentPath(viewLifecycleOwner) { onCurrentPathChanged(it) }
-    }
-
-    private fun onNavigationItemsChanged(navigationItems: List<NavigationItem?>) {
-        adapter.replace(navigationItems)
-    }
-
-    private fun onCurrentPathChanged(path: Path) {
-        adapter.notifyCheckedChanged()
+        listener.observeCurrentPath(viewLifecycleOwner) { path ->
+            currentPathState.value = path
+        }
     }
 
     override val currentPath: Path

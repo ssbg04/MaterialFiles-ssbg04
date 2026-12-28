@@ -19,6 +19,10 @@ abstract class NavigationItem {
 
     open val isSectionHeader: Boolean get() = false
 
+    @get:DrawableRes
+    val iconDrawableRes: Int?
+        get() = iconRes
+
     fun getIcon(context: Context): Drawable = context.getDrawableCompat(iconRes!!)
 
     @get:DrawableRes
